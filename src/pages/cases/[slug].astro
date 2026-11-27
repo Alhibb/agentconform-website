@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@/lib/url';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import VerdictBadge from '@/components/ui/VerdictBadge.astro';
 import CopyCommand from '@/components/ui/CopyCommand';
@@ -168,7 +169,7 @@ const variants = PUBLIC_MANIFEST.variants.filter((v) => v.caseFamily === caseIte
       <div class="flex flex-wrap items-center justify-between gap-3">
         <h2 class="text-lg font-semibold">Approved Reproduction Commands</h2>
         <a
-          href={caseItem.approvedDownloadFile}
+          href={withBase(caseItem.approvedDownloadFile)}
           download
           class="inline-flex items-center rounded-lg border px-3.5 py-1.5 text-xs font-semibold hover:border-[var(--brand-accent)]"
           style="border-color: var(--border-strong); color: var(--brand-primary); background-color: var(--bg-surface);"

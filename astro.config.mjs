@@ -2,9 +2,12 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import starlight from '@astrojs/starlight';
 import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  site: 'https://alhibb.github.io',
+  base: '/agentconform-website',
   output: 'static',
   integrations: [
     starlight({
@@ -41,18 +44,10 @@ export default defineConfig({
           ],
         },
       ],
-      head: [
-        {
-          tag: 'meta',
-          attrs: {
-            name: 'robots',
-            content: 'noindex, nofollow',
-          },
-        },
-      ],
     }),
     react(),
     mdx(),
+    sitemap(),
   ],
   vite: {
     plugins: [tailwindcss()],
@@ -63,4 +58,3 @@ export default defineConfig({
     },
   },
 });
-

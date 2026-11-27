@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@/lib/url';
 import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
 ---
 
@@ -9,16 +10,16 @@ import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
     <div class="grid gap-10 md:grid-cols-4">
       <div class="space-y-3 md:col-span-1">
-        <a href="/" class="inline-block" aria-label="AgentConform home">
+        <a href={withBase('/')} class="inline-block" aria-label="AgentConform home">
           <img
-            src="/approved-assets/AgentConform.svg"
+            src={withBase('/approved-assets/AgentConform.svg')}
             alt="AgentConform — Open Agent Security Verification"
             class="h-8 w-auto dark:hidden"
             width="160"
             height="44"
           />
           <img
-            src="/approved-assets/AgentConform-dark.svg"
+            src={withBase('/approved-assets/AgentConform-dark.svg')}
             alt="AgentConform — Open Agent Security Verification"
             class="hidden h-8 w-auto dark:block"
             width="160"
@@ -37,11 +38,11 @@ import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
           Research
         </h2>
         <ul class="mt-3 space-y-2 text-sm" style="color: var(--ink-secondary);">
-          <li><a href="/research" class="hover:underline">Research Overview</a></li>
-          <li><a href="/research/formal-model" class="hover:underline">Formal Model &amp; Equations</a></li>
-          <li><a href="/research/literature" class="hover:underline">Literature &amp; Prior Art</a></li>
-          <li><a href="/methodology" class="hover:underline">Methodology &amp; Controls</a></li>
-          <li><a href="/architecture" class="hover:underline">Five-Layer Architecture</a></li>
+          <li><a href={withBase('/research')} class="hover:underline">Research Overview</a></li>
+          <li><a href={withBase('/research/formal-model')} class="hover:underline">Formal Model &amp; Equations</a></li>
+          <li><a href={withBase('/research/literature')} class="hover:underline">Literature &amp; Prior Art</a></li>
+          <li><a href={withBase('/methodology')} class="hover:underline">Methodology &amp; Controls</a></li>
+          <li><a href={withBase('/architecture')} class="hover:underline">Five-Layer Architecture</a></li>
         </ul>
       </div>
 
@@ -50,12 +51,12 @@ import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
           Evidence &amp; Docs
         </h2>
         <ul class="mt-3 space-y-2 text-sm" style="color: var(--ink-secondary);">
-          <li><a href="/benchmarks" class="hover:underline">Recorded Evidence Corpus</a></li>
-          <li><a href="/cases/ac-001" class="hover:underline">Case AC-001 (Codex)</a></li>
-          <li><a href="/cases/ac-002" class="hover:underline">Case AC-002 (Goose)</a></li>
-          <li><a href="/cases/ac-003" class="hover:underline">Case AC-003 (Codex)</a></li>
-          <li><a href="/lab" class="hover:underline">Permission Repair Lab</a></li>
-          <li><a href="/docs" class="hover:underline">Documentation</a></li>
+          <li><a href={withBase('/benchmarks')} class="hover:underline">Recorded Evidence Corpus</a></li>
+          <li><a href={withBase('/cases/ac-001')} class="hover:underline">Case AC-001 (Codex)</a></li>
+          <li><a href={withBase('/cases/ac-002')} class="hover:underline">Case AC-002 (Goose)</a></li>
+          <li><a href={withBase('/cases/ac-003')} class="hover:underline">Case AC-003 (Codex)</a></li>
+          <li><a href={withBase('/lab')} class="hover:underline">Permission Repair Lab</a></li>
+          <li><a href={withBase('/docs')} class="hover:underline">Documentation</a></li>
         </ul>
       </div>
 
@@ -64,11 +65,11 @@ import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
           Governance
         </h2>
         <ul class="mt-3 space-y-2 text-sm" style="color: var(--ink-secondary);">
-          <li><a href="/roadmap" class="hover:underline">Roadmap</a></li>
-          <li><a href="/about" class="hover:underline">About &amp; Sole Author</a></li>
-          <li><a href="/contribute" class="hover:underline">Contribute &amp; Citation</a></li>
-          <li><a href="/changelog" class="hover:underline">Verified Changelog</a></li>
-          <li><a href="/privacy" class="hover:underline">Privacy Notice</a></li>
+          <li><a href={withBase('/roadmap')} class="hover:underline">Roadmap</a></li>
+          <li><a href={withBase('/about')} class="hover:underline">About &amp; Sole Author</a></li>
+          <li><a href={withBase('/contribute')} class="hover:underline">Contribute &amp; Citation</a></li>
+          <li><a href={withBase('/changelog')} class="hover:underline">Verified Changelog</a></li>
+          <li><a href={withBase('/privacy')} class="hover:underline">Privacy Notice</a></li>
         </ul>
       </div>
     </div>

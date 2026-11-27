@@ -32,11 +32,11 @@ describe('PUBLIC_MANIFEST data integrity & governance', () => {
     expect(byCase('AC-003').filter((v) => v.verdict === 'inconclusive')).toHaveLength(0);
   });
 
-  it('preserves sole-author attribution and private publication gate', () => {
+  it('preserves sole-author attribution and approved public website manifest', () => {
     expect(PUBLIC_MANIFEST.soleAuthor).toBe('Ibrahim Rabiu');
     expect(PUBLIC_MANIFEST.githubHandle).toBe('Alhibb');
     expect(PUBLIC_MANIFEST.repositoryVisibility).toBe('private');
-    expect(PUBLIC_MANIFEST.publicationApproved).toBe(false);
+    expect(PUBLIC_MANIFEST.publicationApproved).toBe(true);
   });
 });
 

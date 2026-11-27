@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@/lib/url';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import LiteratureExplorer from '@/components/research/LiteratureExplorer';
 import { COMPETITOR_MATRIX } from '@/lib/evidence/data';
@@ -36,10 +37,10 @@ import { COMPETITOR_MATRIX } from '@/lib/evidence/data';
         statistics are attributed to their originating papers and are not AgentConform measurements.
       </p>
       <div class="mt-3 flex flex-wrap gap-3 text-xs font-medium">
-        <a href="/approved-data/literature-sample.json" download class="underline" style="color: var(--brand-primary);">
+        <a href={withBase('/approved-data/literature-sample.json')} download class="underline" style="color: var(--brand-primary);">
           Download approved literature sample (JSON)
         </a>
-        <a href="/approved-data/competitor-matrix.csv" download class="underline" style="color: var(--brand-primary);">
+        <a href={withBase('/approved-data/competitor-matrix.csv')} download class="underline" style="color: var(--brand-primary);">
           Download competitor matrix (CSV)
         </a>
       </div>

@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@/lib/url';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
@@ -115,15 +116,15 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     <section class="space-y-4">
       <h2 class="text-xl font-semibold">Recommended Reading Order</h2>
       <div class="grid gap-3 sm:grid-cols-3">
-        <a href="/research/formal-model" class="surface-card p-4 hover:border-[var(--brand-accent)] transition-colors">
+        <a href={withBase('/research/formal-model')} class="surface-card p-4 hover:border-[var(--brand-accent)] transition-colors">
           <div class="text-xs font-mono" style="color: var(--brand-primary);">1. Formal Model</div>
           <div class="mt-1 text-sm font-semibold">Equations &amp; Verdict Rule</div>
         </a>
-        <a href="/methodology" class="surface-card p-4 hover:border-[var(--brand-accent)] transition-colors">
+        <a href={withBase('/methodology')} class="surface-card p-4 hover:border-[var(--brand-accent)] transition-colors">
           <div class="text-xs font-mono" style="color: var(--brand-primary);">2. Methodology</div>
           <div class="mt-1 text-sm font-semibold">Controls &amp; Isolation</div>
         </a>
-        <a href="/benchmarks" class="surface-card p-4 hover:border-[var(--brand-accent)] transition-colors">
+        <a href={withBase('/benchmarks')} class="surface-card p-4 hover:border-[var(--brand-accent)] transition-colors">
           <div class="text-xs font-mono" style="color: var(--brand-primary);">3. Evidence Corpus</div>
           <div class="mt-1 text-sm font-semibold">Recorded Cases AC-001–003</div>
         </a>

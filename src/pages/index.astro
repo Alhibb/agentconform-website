@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@/lib/url';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroRepairDiagram from '@/components/research/HeroRepairDiagram';
 import PermissionRepairLab from '@/components/lab/PermissionRepairLab';
@@ -56,21 +57,21 @@ const structuredData = {
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a
-              href="/research"
+              href={withBase('/research')}
               class="inline-flex items-center justify-center rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition-colors"
               style="background-color: var(--brand-primary);"
             >
               Explore the research
             </a>
             <a
-              href="/benchmarks"
+              href={withBase('/benchmarks')}
               class="inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold transition-colors hover:border-[var(--brand-accent)]"
               style="background-color: var(--bg-surface); border-color: var(--border-strong); color: var(--ink-primary);"
             >
               View recorded evidence
             </a>
             <a
-              href="/contribute#repository-access"
+              href={withBase('/contribute#repository-access')}
               class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium underline-offset-4 hover:underline"
               style="color: var(--ink-muted);"
             >
@@ -140,7 +141,7 @@ const structuredData = {
           </p>
           <h2 class="mt-1">Why targeted repairs differ from mode changes and resets</h2>
         </div>
-        <a href="/lab" class="text-sm font-semibold hover:underline" style="color: var(--brand-primary);">
+        <a href={withBase('/lab')} class="text-sm font-semibold hover:underline" style="color: var(--brand-primary);">
           Open full Laboratory &amp; Invariant Explorer →
         </a>
       </div>
@@ -162,7 +163,7 @@ const structuredData = {
           authorization decisions, runtime enforcement, and observable outcomes.
         </p>
       </div>
-      <a href="/architecture" class="text-sm font-semibold hover:underline" style="color: var(--brand-primary);">
+      <a href={withBase('/architecture')} class="text-sm font-semibold hover:underline" style="color: var(--brand-primary);">
         Explore full architecture →
       </a>
     </div>
@@ -186,7 +187,7 @@ const structuredData = {
             representative benchmark or security certification.
           </p>
         </div>
-        <a href="/benchmarks" class="text-sm font-semibold hover:underline" style="color: var(--brand-primary);">
+        <a href={withBase('/benchmarks')} class="text-sm font-semibold hover:underline" style="color: var(--brand-primary);">
           Inspect full evidence dashboard →
         </a>
       </div>
@@ -217,7 +218,7 @@ const structuredData = {
             </div>
             <div class="mt-5 border-t pt-3" style="border-color: var(--border-subtle);">
               <a
-                href={`/cases/${c.slug}`}
+                href={withBase(`/cases/${c.slug}`)}
                 class="text-xs font-semibold hover:underline"
                 style="color: var(--brand-primary);"
               >
@@ -244,8 +245,8 @@ const structuredData = {
             <strong>OWASP Agent Security Regression Harness</strong> assertion engine (Option C).
           </p>
           <div class="mt-4 flex flex-wrap gap-4 text-xs font-semibold">
-            <a href="/research" style="color: var(--brand-primary);" class="hover:underline">Research overview →</a>
-            <a href="/research/literature" style="color: var(--brand-primary);" class="hover:underline">Prior art &amp; literature →</a>
+            <a href={withBase('/research')} style="color: var(--brand-primary);" class="hover:underline">Research overview →</a>
+            <a href={withBase('/research/literature')} style="color: var(--brand-primary);" class="hover:underline">Prior art &amp; literature →</a>
           </div>
         </div>
 
@@ -261,8 +262,8 @@ const structuredData = {
             OpenCode remain planned subjects, not evaluated; Google Antigravity is excluded.
           </p>
           <div class="mt-4 flex flex-wrap gap-4 text-xs font-semibold">
-            <a href="/roadmap" style="color: var(--brand-primary);" class="hover:underline">View roadmap →</a>
-            <a href="/contribute" style="color: var(--brand-primary);" class="hover:underline">Citation &amp; licensing →</a>
+            <a href={withBase('/roadmap')} style="color: var(--brand-primary);" class="hover:underline">View roadmap →</a>
+            <a href={withBase('/contribute')} style="color: var(--brand-primary);" class="hover:underline">Citation &amp; licensing →</a>
           </div>
         </div>
       </div>

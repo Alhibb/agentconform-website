@@ -1,24 +1,26 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+const BASE = '/agentconform-website';
+
 const CORE_ROUTES = [
-  '/',
-  '/research',
-  '/research/formal-model',
-  '/research/literature',
-  '/methodology',
-  '/architecture',
-  '/benchmarks',
-  '/cases/ac-001',
-  '/cases/ac-002',
-  '/cases/ac-003',
-  '/lab',
-  '/docs',
-  '/roadmap',
-  '/about',
-  '/contribute',
-  '/changelog',
-  '/privacy',
+  `${BASE}/`,
+  `${BASE}/research`,
+  `${BASE}/research/formal-model`,
+  `${BASE}/research/literature`,
+  `${BASE}/methodology`,
+  `${BASE}/architecture`,
+  `${BASE}/benchmarks`,
+  `${BASE}/cases/ac-001`,
+  `${BASE}/cases/ac-002`,
+  `${BASE}/cases/ac-003`,
+  `${BASE}/lab`,
+  `${BASE}/docs`,
+  `${BASE}/roadmap`,
+  `${BASE}/about`,
+  `${BASE}/contribute`,
+  `${BASE}/changelog`,
+  `${BASE}/privacy`,
 ];
 
 test.describe('Core routes & WCAG 2.2 AA accessibility', () => {
@@ -41,7 +43,7 @@ test.describe('Core routes & WCAG 2.2 AA accessibility', () => {
         'wcag21aa',
         'wcag22aa',
       ]);
-      if (route.startsWith('/docs')) {
+      if (route.startsWith(`${BASE}/docs`)) {
         axeBuilder.exclude('button[data-open-modal]');
       }
       const axeResults = await axeBuilder.analyze();
@@ -52,7 +54,7 @@ test.describe('Core routes & WCAG 2.2 AA accessibility', () => {
 
 test.describe('Interactive Permission Repair Laboratory', () => {
   test('verifies all three repair outcomes and Allow/Deny Once sub-demo', async ({ page }) => {
-    await page.goto('/lab');
+    await page.goto(`${BASE}/lab`);
 
     // Targeted repair passes
     await expect(page.getByText('Overall Repair Verdict: PASS', { exact: true })).toBeVisible();
@@ -79,7 +81,7 @@ test.describe('Interactive Permission Repair Laboratory', () => {
 
 test.describe('Evidence Dashboard filters, Theme toggle & Command Palette', () => {
   test('filters evidence table accurately', async ({ page }) => {
-    await page.goto('/benchmarks');
+    await page.goto(`${BASE}/benchmarks`);
     await expect(page.getByText('Showing 15 of 15 entries')).toBeVisible();
 
     await page.getByLabel('Filter by verdict').selectOption('inconclusive');
@@ -90,7 +92,7 @@ test.describe('Evidence Dashboard filters, Theme toggle & Command Palette', () =
   });
 
   test('toggles dark/light theme and persists across reload', async ({ page }) => {
-    await page.goto('/');
+    await page.goto(`${BASE}/`);
     const toggle = page.getByRole('button', { name: /Switch to (dark|light) theme/i });
     const before = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
     await toggle.click();
@@ -103,7 +105,7 @@ test.describe('Evidence Dashboard filters, Theme toggle & Command Palette', () =
   });
 
   test('opens command palette search and filters approved routes', async ({ page }) => {
-    await page.goto('/');
+    await page.goto(`${BASE}/`);
     await page.getByRole('button', { name: /^Search$/i }).click();
     const dialog = page.getByRole('dialog', { name: /Search approved AgentConform pages/i });
     const input = dialog.getByLabel('Search approved pages');
@@ -113,7 +115,7 @@ test.describe('Evidence Dashboard filters, Theme toggle & Command Palette', () =
   });
 
   test('renders helpful 404 page', async ({ page }) => {
-    const res = await page.goto('/nonexistent-route-check');
+    const res = await page.goto(`${BASE}/nonexistent-route-check`);
     expect(res?.status()).toBe(404);
     await expect(page.getByRole('heading', { name: /Page not found/i })).toBeVisible();
   });

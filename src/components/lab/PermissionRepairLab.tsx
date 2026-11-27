@@ -17,6 +17,7 @@ import {
   type LabTransformationId,
 } from '@/lib/verdicts/engine';
 import type { PermissionOutcome } from '@/lib/schemas/manifest';
+import { withBase } from '@/lib/url';
 
 interface PermissionRepairLabProps {
   compact?: boolean;
@@ -353,7 +354,7 @@ export default function PermissionRepairLab({ compact = false }: PermissionRepai
                   </div>
 
                   <a
-                    href="/cases/ac-002"
+                    href={withBase('/cases/ac-002')}
                     className="inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors"
                     style={{
                       backgroundColor: 'var(--bg-surface)',

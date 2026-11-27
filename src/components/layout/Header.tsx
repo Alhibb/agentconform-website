@@ -13,6 +13,7 @@ import {
   FileCheck2,
 } from 'lucide-react';
 import { SITE_SEARCH_INDEX } from '@/lib/evidence/data';
+import { withBase } from '@/lib/url';
 
 interface HeaderProps {
   currentPath: string;
@@ -124,19 +125,19 @@ export default function Header({ currentPath }: HeaderProps) {
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <a
-            href="/"
+            href={withBase('/')}
             className="flex items-center gap-2 rounded-md focus-visible:outline-2"
             aria-label="AgentConform home"
           >
             <img
-              src="/approved-assets/AgentConform.svg"
+              src={withBase('/approved-assets/AgentConform.svg')}
               alt="AgentConform — Open Agent Security Verification"
               className="h-9 w-auto dark:hidden"
               width={180}
               height={50}
             />
             <img
-              src="/approved-assets/AgentConform-dark.svg"
+              src={withBase('/approved-assets/AgentConform-dark.svg')}
               alt="AgentConform — Open Agent Security Verification"
               className="hidden h-9 w-auto dark:block"
               width={180}
@@ -148,7 +149,7 @@ export default function Header({ currentPath }: HeaderProps) {
           <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
             {NAV_GROUPS.map((group) => {
               const isOpen = openDropdown === group.label;
-              const groupActive = group.items.some((item) => currentPath.startsWith(item.href));
+              const groupActive = group.items.some((item) => currentPath.startsWith(withBase(item.href)));
               return (
                 <div
                   key={group.label}
@@ -189,7 +190,7 @@ export default function Header({ currentPath }: HeaderProps) {
                         {group.items.map((item) => (
                           <a
                             key={item.href}
-                            href={item.href}
+                            href={withBase(item.href)}
                             role="menuitem"
                             className="block rounded-lg px-3 py-2 transition-colors hover:bg-[var(--bg-subtle)]"
                           >
@@ -197,7 +198,7 @@ export default function Header({ currentPath }: HeaderProps) {
                               className="text-sm font-medium"
                               style={{
                                 color:
-                                  currentPath === item.href
+                                  currentPath === withBase(item.href)
                                     ? 'var(--brand-primary)'
                                     : 'var(--ink-primary)',
                               }}
@@ -217,10 +218,10 @@ export default function Header({ currentPath }: HeaderProps) {
             })}
 
             <a
-              href="/lab"
+              href={withBase('/lab')}
               className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-[var(--bg-subtle)]"
               style={{
-                color: currentPath === '/lab' ? 'var(--brand-primary)' : 'var(--ink-secondary)',
+                color: currentPath === withBase('/lab') ? 'var(--brand-primary)' : 'var(--ink-secondary)',
               }}
             >
               <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
@@ -228,10 +229,10 @@ export default function Header({ currentPath }: HeaderProps) {
             </a>
 
             <a
-              href="/docs"
+              href={withBase('/docs')}
               className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-[var(--bg-subtle)]"
               style={{
-                color: currentPath.startsWith('/docs') ? 'var(--brand-primary)' : 'var(--ink-secondary)',
+                color: currentPath.startsWith(withBase('/docs')) ? 'var(--brand-primary)' : 'var(--ink-secondary)',
               }}
             >
               <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
@@ -286,7 +287,7 @@ export default function Header({ currentPath }: HeaderProps) {
             </button>
 
             <a
-              href="/contribute#repository-access"
+              href={withBase('/contribute#repository-access')}
               className="hidden items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors hover:border-[var(--brand-accent)] sm:inline-flex"
               style={{
                 borderColor: 'var(--border-subtle)',
@@ -358,7 +359,7 @@ export default function Header({ currentPath }: HeaderProps) {
             <div className="mt-4 space-y-5">
               <div className="flex flex-col gap-1">
                 <a
-                  href="/lab"
+                  href={withBase('/lab')}
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold"
                   style={{ backgroundColor: 'var(--brand-tint)', color: 'var(--brand-primary)' }}
@@ -367,7 +368,7 @@ export default function Header({ currentPath }: HeaderProps) {
                   Permission Repair Lab
                 </a>
                 <a
-                  href="/docs"
+                  href={withBase('/docs')}
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium hover:bg-[var(--bg-subtle)]"
                   style={{ color: 'var(--ink-primary)' }}
@@ -389,12 +390,12 @@ export default function Header({ currentPath }: HeaderProps) {
                     {group.items.map((item) => (
                       <a
                         key={item.href}
-                        href={item.href}
+                        href={withBase(item.href)}
                         onClick={() => setMobileOpen(false)}
                         className="block rounded-lg px-3 py-2 text-sm transition-colors hover:bg-[var(--bg-subtle)]"
                         style={{
                           color:
-                            currentPath === item.href
+                            currentPath === withBase(item.href)
                               ? 'var(--brand-primary)'
                               : 'var(--ink-primary)',
                         }}
@@ -467,7 +468,7 @@ export default function Header({ currentPath }: HeaderProps) {
                   {filteredResults.map((item) => (
                     <li key={item.href}>
                       <a
-                        href={item.href}
+                        href={withBase(item.href)}
                         onClick={() => setSearchOpen(false)}
                         className="flex items-start justify-between gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-[var(--bg-subtle)]"
                       >
@@ -499,7 +500,7 @@ export default function Header({ currentPath }: HeaderProps) {
             >
               <span>Searches approved static pages only — no private repository data.</span>
               <a
-                href="/docs"
+                href={withBase('/docs')}
                 className="inline-flex items-center gap-0.5 font-medium hover:underline"
                 style={{ color: 'var(--brand-primary)' }}
               >

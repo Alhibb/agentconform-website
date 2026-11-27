@@ -9,7 +9,7 @@ import { PublicManifestSchema, type PublicManifest } from '../schemas/manifest';
  */
 const rawManifest: PublicManifest = {
   schemaVersion: '1.0.0',
-  publicationApproved: false,
+  publicationApproved: true,
   repositoryVisibility: 'private',
   asOfDate: '2026-11-27',
   sourceCommit: '86d516d64d26ebc24fad7ada6ee46acf82fed620',

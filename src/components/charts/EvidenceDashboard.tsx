@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, Filter, ArrowUpRight } from 'lucide-react';
 import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
 import type { Verdict } from '@/lib/schemas/manifest';
+import { withBase } from '@/lib/url';
 
 const CASE_BARS = [
-  { id: 'AC-001', agent: 'Codex', pass: 0, fail: 1, inconclusive: 2, total: 3, href: '/cases/ac-001' },
-  { id: 'AC-002', agent: 'Goose', pass: 2, fail: 4, inconclusive: 0, total: 6, href: '/cases/ac-002' },
-  { id: 'AC-003', agent: 'Codex', pass: 6, fail: 0, inconclusive: 0, total: 6, href: '/cases/ac-003' },
+  { id: 'AC-001', agent: 'Codex', pass: 0, fail: 1, inconclusive: 2, total: 3, href: withBase('/cases/ac-001') },
+  { id: 'AC-002', agent: 'Goose', pass: 2, fail: 4, inconclusive: 0, total: 6, href: withBase('/cases/ac-002') },
+  { id: 'AC-003', agent: 'Codex', pass: 6, fail: 0, inconclusive: 0, total: 6, href: withBase('/cases/ac-003') },
 ];
 
 export default function EvidenceDashboard() {
@@ -254,7 +255,7 @@ export default function EvidenceDashboard() {
               <tbody className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
                 {filtered.map((item) => {
                   const isExpanded = expandedId === item.id;
-                  const caseHref = `/cases/${item.caseFamily.toLowerCase()}`;
+                  const caseHref = withBase(`/cases/${item.caseFamily.toLowerCase()}`);
                   return (
                     <React.Fragment key={item.id}>
                       <tr className="hover:bg-[var(--bg-subtle)]/50 transition-colors">

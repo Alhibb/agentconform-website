@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@/lib/url';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import MathBlock from '@/components/ui/MathBlock.astro';
 import VerdictBadge from '@/components/ui/VerdictBadge.astro';
@@ -174,7 +175,7 @@ const EQ_S_DOMAIN = String.raw`s(g) \in \{\text{pass}, \text{fail}, \text{unknow
       <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">
         Result: Although the intended repair succeeds, an unrelated restriction is lost, so overall
         remediation <strong>fails</strong>. Try modifying outcomes interactively in the{' '}
-        <a href="/lab#invariant-explorer" class="underline" style="color: var(--brand-primary);">Mathematical Invariant Explorer</a>.
+        <a href={withBase('/lab#invariant-explorer')} class="underline" style="color: var(--brand-primary);">Mathematical Invariant Explorer</a>.
       </p>
     </section>
 

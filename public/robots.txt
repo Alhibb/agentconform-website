@@ -1,4 +1,4 @@
-# Preview / pre-release default: disallow indexing until owner approves public publication and domain.
 User-agent: *
-Disallow: /
+Allow: /
 
+Sitemap: https://alhibb.github.io/agentconform-website/sitemap-index.xml

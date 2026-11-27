@@ -1,0 +1,23 @@
+---
+title: Evidence Schema v0.1
+description: Structure and validation rules for AgentConform evidence-v0.1.schema.json.
+---
+
+The versioned JSON Schema (`evidence/evidence-v0.1.schema.json`) defines the normalized input consumed by the pinned OWASP replay. `evidence/phase1-normalized.v0.1.json` contains 15 comparisons derived from AC-001, AC-002, and AC-003.
+
+## Core Fields
+
+| Field | Meaning |
+| --- | --- |
+| `schema_version` | Format version (`0.1` for v0.1 readers). |
+| `inputs` | SHA-256 hashes keyed by relative source path. |
+| `intent`, `agent_source_pin` | Requested repair or baseline check, plus pinned agent commit. |
+| `baseline`, `observation` | References to source JSON (with optional JSON Pointer and `stage` selector). |
+| `checks` | Named requirements: `true` (confirmed), `false` (violation), `null` (missing/inconclusive). |
+| `forbidden_effects`, `observed_effects` | Effect labels projected into OWASP denial assertions. |
+| `approval` | Approval target and whether acceptance evidence was projected (`null` if not applicable). |
+| `dispatch_replayed`, `dispatch_records_verified` | Inclusion flag and verified record count for Goose dispatch observations. |
+
+## Verdict Precedence
+
+A confirmed violation (`false`) takes precedence over missing evidence (`null`). When all available OWASP assertions pass but a required check is `null` (such as AC-001 interactive approval), the final repair verdict is `inconclusive`. Empty or invalid specifications never pass vacuously.

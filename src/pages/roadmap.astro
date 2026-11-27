@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
+
+const phase1 = PUBLIC_MANIFEST.roadmap.filter((r) => r.section === 'phase1');
+const phase2 = PUBLIC_MANIFEST.roadmap.filter((r) => r.section === 'phase2');
+const release = PUBLIC_MANIFEST.roadmap.filter((r) => r.section === 'release');
+const historical = PUBLIC_MANIFEST.roadmap.filter((r) => r.section === 'historical');
+---
+
+<BaseLayout
+  title="Roadmap"
+  description="Current Phase 1 and Phase 2 research priorities separated from the historical 167-task master plan."
+  breadcrumbs={[{ label: 'Roadmap' }]}
+  prev={{ label: 'Documentation', href: '/docs' }}
+  next={{ label: 'About & Sole Author', href: '/about' }}
+>
+  <article class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
+    <header class="article-measure space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
+        Working Roadmap · Source: ROADMAP.md (commit {PUBLIC_MANIFEST.sourceCommit.slice(0, 7)})
+      </p>
+      <h1>Research Roadmap</h1>
+      <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
+        Completion of a recorded case is not equivalent to proof of the broader hypothesis. Current
+        working priorities are separated strictly from the preserved historical master plan.
+      </p>
+    </header>
+
+    {[
+      { title: 'Phase 1 — Calibration & Feasibility', items: phase1 },
+      { title: 'Phase 2 — Proposed Validation', items: phase2 },
+      { title: 'Release Readiness (Pre-Public Gate)', items: release },
+    ].map((group) => (
+      <section class="space-y-3">
+        <h2 class="text-xl font-semibold">{group.title}</h2>
+        <div class="surface-card divide-y" style="border-color: var(--border-subtle);">
+          {group.items.map((item) => (
+            <div class="flex flex-wrap items-start justify-between gap-3 p-4">
+              <div class="flex items-start gap-3">
+                <span
+                  class={`mt-0.5 status-badge ${item.status === 'done' ? 'status-pass' : 'status-inconclusive'}`}
+                >
+                  {item.status === 'done' ? '✓ Done' : '○ Open'}
+                </span>
+                <div>
+                  <div class="text-sm font-medium" style="color: var(--ink-primary);">{item.title}</div>
+                  <div class="mt-0.5 text-xs font-mono" style="color: var(--ink-muted);">
+                    Provenance: {item.provenance}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <!-- Historical Master Plan (Explicitly Separated) -->
+    <section
+      class="surface-card p-6 border-l-4 space-y-3"
+      style="border-left-color: var(--status-inc-dot); background-color: var(--bg-subtle);"
+    >
+      <div class="flex flex-wrap items-center gap-2">
+        <h2 class="text-lg font-semibold">Historical Master Plan (Provenance Only)</h2>
+        <span class="status-badge status-inconclusive">Superseded by PHASE1.md</span>
+      </div>
+      {historical.map((h) => (
+        <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+          {h.title} — <span class="font-mono text-xs">{h.provenance}</span>
+        </p>
+      ))}
+      <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">
+        Historical proposals (such as 200+ cases, 20+ version snapshots, 30+ invariants, ≥99% repeatability,
+        and earlier funding targets) are preserved for research provenance and must not be interpreted as
+        current achievements or active commitments.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

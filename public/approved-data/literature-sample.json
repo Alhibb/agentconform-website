@@ -1,0 +1,205 @@
+{
+  "sourceCommit": "86d516d64d26ebc24fad7ada6ee46acf82fed620",
+  "asOfDate": "2026-11-27",
+  "status": "Initial structured screening sample (20 logged records); full systematic review open",
+  "records": [
+    {
+      "id": "S01",
+      "title": "Margrave: Verification and Change-Impact Analysis of Access-Control Policies (2005)",
+      "year": "2005",
+      "url": "https://doi.org/10.1109/ICSE.2005.1553562",
+      "evidenceLevel": "Publisher abstract",
+      "role": "Direct methodology — policy semantic differencing",
+      "category": "authorization-change",
+      "decision": "included",
+      "notes": "Establishes semantic differencing between policy revisions; shows before/after policy comparison is established prior art."
+    },
+    {
+      "id": "S02",
+      "title": "ACtests: Executable Authorization-Change Testing (2025)",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2505.12770",
+      "evidenceLevel": "Author abstract",
+      "role": "Closest general methodological prior art",
+      "category": "authorization-change",
+      "decision": "included",
+      "notes": "Evaluates authorization change impact through executable miniature environments. Third-party reported figures (historical register): 193 public configurations, 168 reported vulnerabilities, 54 maintainer-confirmed findings, 44 fixes."
+    },
+    {
+      "id": "S03",
+      "title": "HarnessSecurity-Bench: Evaluating Native Coding-Agent Security Mechanisms (2026)",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2610.07639",
+      "evidenceLevel": "Author abstract + project page",
+      "role": "Closest agent-specific benchmark",
+      "category": "agent-evaluation",
+      "decision": "included",
+      "notes": "Directly compares enabled/disabled native security settings with separate security/utility oracles and explicit unknown handling. Project page reports 40 surveyed harnesses, 400 mechanism assessments, 23 tasks, 2,500 trials across 6 harnesses."
+    },
+    {
+      "id": "S04",
+      "title": "OWASP Agent Security Regression Harness",
+      "year": "2025",
+      "url": "https://github.com/OWASP/Agent-Security-Regression-Harness",
+      "evidenceLevel": "Official repo & pinned source (970158c1)",
+      "role": "Reused assertion engine substrate (Option C)",
+      "category": "policy-tooling",
+      "decision": "included",
+      "notes": "Executable trace assertions reused unchanged by AgentConform replay."
+    },
+    {
+      "id": "S05",
+      "title": "Cedar Policy Authorization Language",
+      "year": "2024",
+      "url": "https://github.com/cedar-policy",
+      "evidenceLevel": "Official project description",
+      "role": "Verified policy semantics & differential testing",
+      "category": "policy-tooling",
+      "decision": "included",
+      "notes": "Complementary formal policy engine; requires faithful mapping from native agent configuration."
+    },
+    {
+      "id": "S06",
+      "title": "SymCert: Verifying SMT-Based Policy Analyses",
+      "year": "2024",
+      "url": "https://www.amazon.science/publications/symcert-verifying-smt-based-policy-analyses",
+      "evidenceLevel": "Author institution summary",
+      "role": "Symbolic policy verification",
+      "category": "policy-tooling",
+      "decision": "included",
+      "notes": "Complementary symbolic verification approach."
+    },
+    {
+      "id": "S07",
+      "title": "Open Policy Agent (OPA) Policy Testing",
+      "year": "2024",
+      "url": "https://www.openpolicyagent.org/docs/policy-testing",
+      "evidenceLevel": "Official documentation",
+      "role": "Declarative policy unit testing",
+      "category": "policy-tooling",
+      "decision": "included",
+      "notes": "Complementary policy testing framework."
+    },
+    {
+      "id": "S08",
+      "title": "AgentDojo: Dynamic Environment for Prompt Injection & Utility Evaluation",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2406.13352",
+      "evidenceLevel": "Author abstract",
+      "role": "Agent evaluation — separate security & utility",
+      "category": "agent-evaluation",
+      "decision": "included",
+      "notes": "Third-party reported figures: 97 benchmark tasks, 629 security cases."
+    },
+    {
+      "id": "S09",
+      "title": "AgentHarm: Benchmark for Measuring Harmfulness of LLM Agents",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2410.09024",
+      "evidenceLevel": "Author abstract",
+      "role": "Adversarial agent evaluation",
+      "category": "agent-evaluation",
+      "decision": "included",
+      "notes": "Complementary adversarial benchmark; distinct objective from configuration-repair preservation."
+    },
+    {
+      "id": "S10",
+      "title": "ToolSandbox: Stateful Conversational Tool-Use Benchmark",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2408.04682",
+      "evidenceLevel": "Author abstract",
+      "role": "Stateful tool-use evaluation",
+      "category": "agent-evaluation",
+      "decision": "included",
+      "notes": "Demonstrates stateful observable outcomes in tool-using agents."
+    },
+    {
+      "id": "S11",
+      "title": "AgentSpec: Customizable Runtime Enforcement Rules for LLM Agents",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2503.18666",
+      "evidenceLevel": "Author abstract",
+      "role": "Runtime policy enforcement",
+      "category": "runtime-enforcement",
+      "decision": "included",
+      "notes": "Enforces user-defined runtime constraints; related mechanism, not a proposed replacement."
+    },
+    {
+      "id": "S12",
+      "title": "Progent: Programmable Privilege Control for LLM Agents",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2504.11703",
+      "evidenceLevel": "Author abstract",
+      "role": "Runtime privilege enforcement",
+      "category": "runtime-enforcement",
+      "decision": "included",
+      "notes": "Programmable tool privilege enforcement at runtime."
+    },
+    {
+      "id": "S13",
+      "title": "AuthBench: File-Level Permission Inference & Executable Validators",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2605.14859",
+      "evidenceLevel": "Author abstract",
+      "role": "Least-privilege inference & over-grant controls",
+      "category": "agent-evaluation",
+      "decision": "included",
+      "notes": "Evaluates both task completion and attack effects; distinguishes over-granting from insufficient authorization."
+    },
+    {
+      "id": "S14",
+      "title": "CapScope: Capability-Scoped Coding-Agent Authorization",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2609.08371",
+      "evidenceLevel": "Author abstract",
+      "role": "Coding-agent authorization comparison",
+      "category": "runtime-enforcement",
+      "decision": "included",
+      "notes": "Evaluates task-scoped per-agent capabilities in coding repair workflows."
+    },
+    {
+      "id": "S15",
+      "title": "FAVA: Graph-Based Evidence & SMT Authorization",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2607.27267",
+      "evidenceLevel": "Author abstract",
+      "role": "Evidence-backed runtime enforcement",
+      "category": "runtime-enforcement",
+      "decision": "included",
+      "notes": "Proposes graph-based evidence and SMT checks before effectful actions."
+    },
+    {
+      "id": "S16",
+      "title": "Authorization Architectures for Tool-Using AI Agents",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2609.15906",
+      "evidenceLevel": "Author abstract",
+      "role": "Contextual review of agent authorization",
+      "category": "runtime-enforcement",
+      "decision": "contextual",
+      "notes": "Reviews identity, delegation, enforcement, and auditability across agent architectures."
+    },
+    {
+      "id": "X03",
+      "title": "A Case Study of LLM for Automated Vulnerability Repair",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2405.15690",
+      "evidenceLevel": "Screening record",
+      "role": "Excluded — code vulnerability repair",
+      "category": "excluded",
+      "decision": "excluded",
+      "notes": "Excluded: concerns source-code vulnerability patching rather than authorization configuration change evaluation."
+    },
+    {
+      "id": "X04",
+      "title": "Authorization assurance for tool-using LLM agents",
+      "year": "2026",
+      "url": "https://doi.org/10.1007/s10207-026-01343-w",
+      "evidenceLevel": "Unretrieved publisher page",
+      "role": "Deferred pending full-text retrieval",
+      "category": "excluded",
+      "decision": "deferred",
+      "notes": "Deferred: publisher page could not be retrieved during initial screening; must be verified before relying on it."
+    }
+  ]
+}

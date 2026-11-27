@@ -1,0 +1,36 @@
+---
+import { renderMath } from '@/lib/math/katex';
+
+interface Props {
+  tex: string;
+  display?: boolean;
+  caption?: string;
+  statusTag?: string;
+}
+
+const { tex, display = true, caption, statusTag } = Astro.props;
+const html = renderMath(tex, display);
+---
+
+{display ? (
+  <figure class="my-5 rounded-xl border p-4 sm:p-5" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+    {statusTag && (
+      <div class="mb-2 flex items-center justify-between gap-2">
+        <span
+          class="rounded-full border px-2.5 py-0.5 text-[11px] font-medium"
+          style="border-color: var(--border-strong); color: var(--ink-secondary); background-color: var(--bg-subtle);"
+        >
+          {statusTag}
+        </span>
+      </div>
+    )}
+    <div class="overflow-x-auto text-center" tabindex="0" set:html={html} />
+    {caption && (
+      <figcaption class="mt-3 text-xs leading-relaxed" style="color: var(--ink-muted);">
+        {caption}
+      </figcaption>
+    )}
+  </figure>
+) : (
+  <span set:html={html} />
+)}

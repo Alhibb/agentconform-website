@@ -1,0 +1,52 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
+---
+
+<BaseLayout
+  title="Verified Changelog"
+  description="Verified repository pull requests and milestone changes from Alhibb/AgentConform."
+  breadcrumbs={[{ label: 'Changelog' }]}
+  prev={{ label: 'Contribute & Citation', href: '/contribute' }}
+  next={{ label: 'Privacy Notice', href: '/privacy' }}
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
+    <header class="space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
+        Verified History · Snapshot {PUBLIC_MANIFEST.sourceCommit.slice(0, 7)} ({PUBLIC_MANIFEST.asOfDate})
+      </p>
+      <h1>Verified Project Changelog</h1>
+      <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
+        Only verified pull requests observed in <code>Alhibb/AgentConform</code> are listed below. No
+        public versioned release or DOI is claimed. Open pull requests are explicitly marked as unmerged.
+      </p>
+    </header>
+
+    <ol class="space-y-4">
+      {PUBLIC_MANIFEST.changelog.map((entry) => (
+        <li class="surface-card p-5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs font-bold" style="color: var(--brand-primary);">
+                PR #{entry.pr}
+              </span>
+              <span class={`status-badge ${entry.state === 'merged' ? 'status-pass' : 'status-inconclusive'}`}>
+                {entry.state === 'merged' ? '✓ Merged to main' : '○ Open (not merged)'}
+              </span>
+            </div>
+            <time class="font-mono text-xs tabular-nums" style="color: var(--ink-muted);">
+              {entry.date}
+            </time>
+          </div>
+          <h2 class="text-base font-semibold">{entry.title}</h2>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">
+            {entry.summary}
+          </p>
+          <div class="text-[11px] font-mono" style="color: var(--ink-muted);">
+            Branch: {entry.branch}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </article>
+</BaseLayout>

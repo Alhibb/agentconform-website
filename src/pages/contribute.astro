@@ -1,0 +1,74 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CopyCommand from '@/components/ui/CopyCommand';
+import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
+
+const bibtex = `@software{rabiu_agentconform,
+  author  = {Rabiu, Ibrahim},
+  title   = {AgentConform: Evidence-Driven Evaluation of Agent Permission Repairs},
+  url     = {https://github.com/Alhibb/AgentConform},
+  license = {Apache-2.0},
+  note    = {Private research prototype; cite exact commit (${PUBLIC_MANIFEST.sourceCommit.slice(0, 7)}) and evidence used. No DOI claimed.}
+}`;
+---
+
+<BaseLayout
+  title="Contribute & Citation"
+  description="Contribution workflow, upstream integration goals, responsible disclosure, Apache-2.0 license, and software citation."
+  breadcrumbs={[{ label: 'Contribute' }]}
+  prev={{ label: 'About', href: '/about' }}
+  next={{ label: 'Verified Changelog', href: '/changelog' }}
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
+    <header class="space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
+        Open Research Governance
+      </p>
+      <h1>Contributing, Licensing &amp; Citation</h1>
+      <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
+        AgentConform prioritizes small, reproducible contributions with explicit claim boundaries and
+        upstream integration over redundant security engines.
+      </p>
+    </header>
+
+    <section id="repository-access" class="surface-card p-6 border-l-4 space-y-2" style="border-left-color: var(--status-inc-dot); background-color: var(--bg-subtle);">
+      <h2 class="text-base font-semibold">Repository Access Status: Private (Access Restricted)</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        The primary source repository (<code>github.com/Alhibb/AgentConform</code>) is currently{' '}
+        <strong>private</strong>. This website does not grant repository access or publish private raw
+        logs. Public release requires explicit owner approval of a reviewed publication manifest,
+        third-party redistribution checks, and a public contribution policy.
+      </p>
+    </section>
+
+    <section class="surface-card p-6 space-y-3">
+      <h2 class="text-lg font-semibold">Contribution Guidelines (From CONTRIBUTING.md)</h2>
+      <ul class="list-disc pl-5 space-y-2 text-sm" style="color: var(--ink-secondary);">
+        <li>Use a separate branch and clearly describe expected versus observed behavior.</li>
+        <li>For new repair cases, document the pinned agent version/commit, baseline, intended change, unrelated restrictions, legitimate utility, controls, required observations, and missing-evidence handling.</li>
+        <li>Use harmless disposable fixtures only. Never submit real credentials, personal files, or production endpoints.</li>
+        <li>Distinguish new runtime results from recorded evidence replay, and preserve prior evidence and SHA-256 digests.</li>
+        <li>Prefer upstream integration with existing assertion engines (Option C) rather than duplicating engines.</li>
+      </ul>
+    </section>
+
+    <section class="surface-card p-6 space-y-3">
+      <h2 class="text-lg font-semibold">Responsible Disclosure (From SECURITY.md)</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        Do not publicly disclose exploitable vulnerabilities, real credentials, or sensitive logs.
+        Coordinate upstream vulnerabilities with the affected project&apos;s security policy before publishing
+        details. Never treat a passing AgentConform replay or case as a security certification.
+      </p>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-lg font-semibold">License &amp; Citation (CITATION.cff)</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        Original AgentConform material is licensed under <strong>{PUBLIC_MANIFEST.license}</strong>,
+        subject to third-party licensing notices. Cite the exact commit and evidence artifacts used; no
+        DOI or formal public release is currently claimed.
+      </p>
+      <CopyCommand client:visible label="BibTeX citation (from CITATION.cff)" command={bibtex} />
+    </section>
+  </article>
+</BaseLayout>

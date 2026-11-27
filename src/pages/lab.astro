@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PermissionRepairLab from '@/components/lab/PermissionRepairLab';
+import InvariantExplorer from '@/components/lab/InvariantExplorer';
+---
+
+<BaseLayout
+  title="Permission Repair Laboratory"
+  description="Deterministic client-side Permission Repair Laboratory grounded in AC-002 and interactive mathematical invariant explorer."
+  breadcrumbs={[{ label: 'Permission Repair Lab' }]}
+  prev={{ label: 'Case AC-003 (Codex)', href: '/cases/ac-003' }}
+  next={{ label: 'Documentation', href: '/docs' }}
+>
+  <article class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 space-y-14">
+    <header class="max-w-3xl space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
+        Interactive Research Demonstrator · 100% Client-Side
+      </p>
+      <h1>Permission Repair Laboratory</h1>
+      <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
+        Explore how configuration transformations affect intended objectives and unrelated restrictions
+        using deterministic, pure functions grounded in recorded case <strong>AC-002 (Goose)</strong>.
+        This laboratory performs <strong>no</strong> real filesystem writes, shell execution, model
+        calls, or network probing.
+      </p>
+    </header>
+
+    <PermissionRepairLab client:load compact={false} />
+
+    <div id="invariant-explorer" class="pt-4 space-y-4">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
+          Formal Verdict Precedence Explorer
+        </p>
+        <h2 class="mt-1">Mathematical Invariant Explorer</h2>
+        <p class="mt-2 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+          Test how baseline outcomes <code>P(C, a, v, e)</code> and modified outcomes{' '}
+          <code>P(T(C), a, v, e)</code> interact under the evidence-aware verdict rule{' '}
+          <code>V(G)</code>. Missing required observations produce <code>inconclusive</code> unless
+          another required property fails.
+        </p>
+      </div>
+      <InvariantExplorer client:visible />
+    </div>
+  </article>
+</BaseLayout>

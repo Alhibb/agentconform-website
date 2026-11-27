@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
+---
+
+<BaseLayout
+  title="About"
+  description="About AgentConform, sole researcher Ibrahim Rabiu (Alhibb), independent research status, and contact policy."
+  breadcrumbs={[{ label: 'About' }]}
+  prev={{ label: 'Roadmap', href: '/roadmap' }}
+  next={{ label: 'Contribute & Citation', href: '/contribute' }}
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
+    <header class="space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
+        Project Identity &amp; Attribution
+      </p>
+      <h1>About AgentConform</h1>
+      <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
+        AgentConform is an independent research project investigating configuration-induced semantic
+        permission drift and security remediation correctness in autonomous coding agents.
+      </p>
+    </header>
+
+    <section class="surface-card p-6 space-y-4">
+      <h2 class="text-lg font-semibold">Sole Author &amp; Researcher</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        Project founder, sole author, and researcher: <strong>{PUBLIC_MANIFEST.soleAuthor}</strong>{' '}
+        (GitHub:{' '}
+        <a
+          href="https://github.com/Alhibb"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline font-medium"
+          style="color: var(--brand-primary);"
+        >
+          Alhibb
+        </a>
+        ).
+      </p>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        AgentConform is conducted independently without institutional endorsement, commercial backing, or
+        external certification authority. Its strategic direction is{' '}
+        <strong>{PUBLIC_MANIFEST.strategy}</strong>: contributing reproducible repair cases, agent-specific
+        collectors, and a versioned evidence projection layer while reusing existing upstream assertion
+        engines such as the OWASP Agent Security Regression Harness.
+      </p>
+    </section>
+
+    <section class="surface-card p-6 space-y-3" style="background-color: var(--bg-subtle);">
+      <h2 class="text-lg font-semibold">Contact &amp; Disclosure Policy</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        No personal email address, telephone number, or public contact form is published on this site.
+        While the source repository remains private, authorized collaborators and reviewers should contact
+        the repository owner privately through existing authorized GitHub channels.
+      </p>
+      <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">
+        For security findings affecting upstream coding agents (such as Codex or Goose), coordinate
+        disclosures through the affected project&apos;s own responsible disclosure policy before publishing details.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

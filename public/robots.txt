@@ -1,0 +1,4 @@
+# Preview / pre-release default: disallow indexing until owner approves public publication and domain.
+User-agent: *
+Disallow: /
+

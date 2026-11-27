@@ -1,0 +1,22 @@
+:root {
+  --sl-font: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --sl-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sl-color-accent-low: #0c3b33;
+  --sl-color-accent: #168c78;
+  --sl-color-accent-high: #78e0cb;
+  --sl-color-bg: #0B1211;
+  --sl-color-bg-nav: #0F1917;
+  --sl-color-bg-sidebar: #0F1917;
+  --sl-color-hairline-light: #243632;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #dff4ef;
+  --sl-color-accent: #117463;
+  --sl-color-accent-high: #0a473c;
+  --sl-color-bg: #F7F8F7;
+  --sl-color-bg-nav: #FFFFFF;
+  --sl-color-bg-sidebar: #FFFFFF;
+  --sl-color-hairline-light: #D9E2DF;
+}
+

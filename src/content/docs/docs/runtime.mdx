@@ -1,0 +1,35 @@
+---
+title: Runtime Reproduction
+description: Collect fresh runtime observations in an isolated Linux x86-64 laboratory.
+---
+
+Run all commands from the repository root inside an authorized, disposable Linux x86-64 lab with Bubblewrap and nested user namespaces enabled.
+
+## Phase 1 Runtime Commands
+
+```sh
+python3 runner.py preflight
+python3 runner.py codex
+python3 run_ac002_dispatch.py --runtime "$PWD" --toolchain "$(rustup run 1.99.0 rustc --print sysroot)"
+python3 ac003_codex_approval.py --runtime "$PWD"
+```
+
+### Preparing Goose Dependencies
+
+Before running Goose inspector or dispatch tests, prepare its pinned source and locked dependencies:
+
+```sh
+python3 runner.py goose-prepare --toolchain "$(rustup run 1.99.0 rustc --print sysroot)"
+python3 runner.py goose --toolchain "$(rustup run 1.99.0 rustc --print sysroot)"
+```
+
+Goose preparation fetches locked dependencies over the network. The Goose runtime tests execute offline. Codex AC-003 reuses the verified Codex `0.167.0` binary cached by AC-001 with a scripted provider on isolated loopback.
+
+## Phase 2 Extensions (AC-004 & AC-005)
+
+- **AC-004 (Goose restart):** `python3 phase1_replay.py --owasp-src audit/owasp/src --normalized evidence/ac004/normalized.v0.1.json`
+- **AC-005 (Codex approval & integration comparison):**
+  ```sh
+  python3 ac005_fifo_pilot.py --runtime "$PWD"
+  python3 ac005_collect.py --runtime "$PWD" --pilot-summary <pilot-run>/summary.json
+  ```

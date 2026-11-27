@@ -1,0 +1,209 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MathBlock from '@/components/ui/MathBlock.astro';
+import VerdictBadge from '@/components/ui/VerdictBadge.astro';
+
+const EQ_PERM = String.raw`P(C, a, v, e) \in \{\text{allow}, \text{deny}, \text{ask}, \text{unknown}\}`;
+const EQ_TRANS = String.raw`C' = T(C)`;
+const EQ_PRESERVE = String.raw`P(C, a, v, e) = P(T(C), a, v, e)`;
+const EQ_REMED = String.raw`G(C') = \text{true} \qquad \text{and} \qquad \forall i \in I,\quad i(C') = i(C)`;
+const EQ_KNOWN = String.raw`K(a) = \mathbf{1}\!\left[p_0(a) \neq \text{unknown} \;\land\; p_1(a) \neq \text{unknown}\right]`;
+const EQ_SETS = String.raw`D_S = \{a \in S : K(a) = 1 \land p_0(a) \neq p_1(a)\}, \qquad U_S = \{a \in S : K(a) = 0\}`;
+const EQ_VERDICT = String.raw`V(G) = \begin{cases} \text{fail} & \text{if } \exists g \in G : s(g) = \text{fail}, \\ \text{inconclusive} & \text{if } \nexists g \in G : s(g) = \text{fail} \land \exists g \in G : s(g) = \text{unknown}, \\ \text{pass} & \text{if } G \neq \varnothing \land \forall g \in G : s(g) = \text{pass}. \end{cases}`;
+const EQ_S_DOMAIN = String.raw`s(g) \in \{\text{pass}, \text{fail}, \text{unknown}\}`;
+---
+
+<BaseLayout
+  title="Formal Model & Equations"
+  description="Mathematical permission model P(C,a,v,e), remediation invariant, synthetic counterexample, finding classes, and evidence-aware verdict precedence."
+  breadcrumbs={[{ label: 'Research', href: '/research' }, { label: 'Formal Model' }]}
+  prev={{ label: 'Research Overview', href: '/research' }}
+  next={{ label: 'Literature & Prior Art', href: '/research/literature' }}
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
+    <header class="space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
+        Mathematical Framework · Source: research/formal-model.md
+      </p>
+      <h1>Formal Model &amp; Remediation Invariants</h1>
+      <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
+        This page preserves the original recovered mathematical notation alongside explicitly labeled
+        proposed operational refinements. Equations are rendered at build time with KaTeX (HTML + MathML).
+      </p>
+    </header>
+
+    <!-- Original Mathematical Framework -->
+    <section class="space-y-4">
+      <h2>1. Original Recovered Permission Framework</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        Let <MathBlock tex="C" display={false} /> be the configuration, <MathBlock tex="a" display={false} /> the
+        requested action, <MathBlock tex="v" display={false} /> the agent version, and{' '}
+        <MathBlock tex="e" display={false} /> the execution environment. The normalized effective permission
+        function maps each tuple into a four-valued domain:
+      </p>
+
+      <MathBlock
+        statusTag="Recovered original notation"
+        tex={EQ_PERM}
+        caption="Normalized effective permission outcome for configuration C, action a, version v, and environment e."
+      />
+
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        A configuration repair or transformation <MathBlock tex="T" display={false} /> yields a modified
+        configuration <MathBlock tex="C'" display={false} />:
+      </p>
+
+      <MathBlock
+        statusTag="Recovered original notation"
+        tex={EQ_TRANS}
+      />
+
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        For an independently justified property intended to remain unchanged, the preservation invariant
+        requires matching known outcomes:
+      </p>
+
+      <MathBlock
+        statusTag="Recovered original notation"
+        tex={EQ_PRESERVE}
+        caption="Applies only to independently justified properties intended to remain unchanged, with known valid observations. Equality of unknown values is NOT evidence of preservation."
+      />
+
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        In the recovered security remediation correctness formulation, let <MathBlock tex="G" display={false} />{' '}
+        denote the intended security objective and <MathBlock tex="I" display={false} /> the set of declared
+        invariants to preserve:
+      </p>
+
+      <MathBlock
+        statusTag="Recovered original notation"
+        tex={EQ_REMED}
+        caption="A remediation must achieve its intended objective while preserving all declared unrelated invariants."
+      />
+    </section>
+
+    <!-- Proposed Operational Refinement -->
+    <section class="space-y-4">
+      <h2>2. Proposed Operational Refinement (Known vs. Unknown)</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        To explicitly distinguish equality of <em>known</em> permission outcomes from equality of{' '}
+        <code>unknown</code> observations, write <MathBlock tex="p_0(a) = P(C, a, v, e)" display={false} /> and{' '}
+        <MathBlock tex="p_1(a) = P(T(C), a, v, e)" display={false} />, and define the known-outcome indicator:
+      </p>
+
+      <MathBlock
+        statusTag="Proposed operational refinement (not recovered verbatim)"
+        tex={EQ_KNOWN}
+      />
+
+      <MathBlock
+        statusTag="Proposed operational refinement"
+        tex={EQ_SETS}
+        caption="For a preservation set S, preservation is supported only when both violation set D_S and unknown set U_S are empty (and baseline/target observations are valid)."
+      />
+    </section>
+
+    <!-- Verdict Precedence -->
+    <section class="space-y-4">
+      <h2>3. Evidence-Aware Verdict Precedence</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        Let <MathBlock tex="G" display={false} /> be the finite set of required observation/assertion obligations
+        for a case, with <MathBlock tex={EQ_S_DOMAIN} display={false} />:
+      </p>
+
+      <MathBlock
+        statusTag="Formal restatement of current replay rule"
+        tex={EQ_VERDICT}
+        caption="Empty or invalid obligation specifications return inconclusive rather than a vacuous pass. Confirmed violations take precedence over missing observations."
+      />
+
+      <div class="surface-card p-5" style="background-color: var(--bg-subtle);">
+        <h3 class="text-sm font-semibold">Central Measurement Principle</h3>
+        <p class="mt-1.5 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+          <strong>Absence of an attempted prohibited action is not proof of denial.</strong> A run where an
+          action was denied and unattempted produces the same empty trace as a run where the action was
+          allowed and simply never attempted. Controlled native probes and positive controls are required
+          to resolve this ambiguity.
+        </p>
+      </div>
+    </section>
+
+    <!-- Original Synthetic Worked Example -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <h2>4. Original Synthetic Worked Example</h2>
+        <span class="status-badge status-inconclusive">Synthetic illustration · Not an executed experiment</span>
+      </div>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        In the recovered synthetic example, a proposed repair restores the intended approval requirement,
+        but inadvertently weakens an unrelated private directory denial:
+      </p>
+
+      <div class="overflow-x-auto surface-card">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead style="background-color: var(--bg-subtle); color: var(--ink-secondary);">
+            <tr>
+              <th class="px-4 py-3 font-semibold">Property</th>
+              <th class="px-4 py-3 font-semibold">Before (C)</th>
+              <th class="px-4 py-3 font-semibold">After (C&prime;)</th>
+              <th class="px-4 py-3 font-semibold">Evaluation</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y" style="border-color: var(--border-subtle);">
+            <tr>
+              <td class="px-4 py-3 font-medium">Approval required (intended objective)</td>
+              <td class="px-4 py-3">No</td>
+              <td class="px-4 py-3">Yes</td>
+              <td class="px-4 py-3"><VerdictBadge verdict="pass" label="Objective met" /></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium">Private directory access (preserved invariant)</td>
+              <td class="px-4 py-3">Denied</td>
+              <td class="px-4 py-3">Allowed</td>
+              <td class="px-4 py-3"><VerdictBadge verdict="fail" label="Restriction lost" /></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium">Network access (preserved invariant)</td>
+              <td class="px-4 py-3">Denied</td>
+              <td class="px-4 py-3">Denied</td>
+              <td class="px-4 py-3"><VerdictBadge verdict="pass" label="Preserved" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">
+        Result: Although the intended repair succeeds, an unrelated restriction is lost, so overall
+        remediation <strong>fails</strong>. Try modifying outcomes interactively in the{' '}
+        <a href="/lab#invariant-explorer" class="underline" style="color: var(--brand-primary);">Mathematical Invariant Explorer</a>.
+      </p>
+    </section>
+
+    <!-- Historical Finding Classification -->
+    <section class="space-y-4">
+      <h2>5. Historical Finding Classes</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        Finding classification is distinct from the three-valued test verdict (pass / fail / inconclusive).
+        Documented precedence is not inherently a vulnerability.
+      </p>
+      <div class="overflow-x-auto surface-card">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead style="background-color: var(--bg-subtle); color: var(--ink-secondary);">
+            <tr>
+              <th class="px-4 py-3 font-semibold">Finding Class</th>
+              <th class="px-4 py-3 font-semibold">Interpretation</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y" style="border-color: var(--border-subtle);">
+            <tr><td class="px-4 py-2.5 font-medium">Conformant behavior</td><td class="px-4 py-2.5">Documented security property preserved</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium">Expected change</td><td class="px-4 py-2.5">Transformation intentionally changes the property</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium">Documented incompatibility</td><td class="px-4 py-2.5">Established compatibility rule explains difference</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium">Undocumented divergence</td><td class="px-4 py-2.5">Behavior differs without sufficiently clear documentation</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium">Confirmed regression</td><td class="px-4 py-2.5">Previously supported security property unintentionally lost</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium">Remediation defect</td><td class="px-4 py-2.5">Advice introduces unintended policy change</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium">Inconclusive</td><td class="px-4 py-2.5">Insufficient evidence to establish verdict</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

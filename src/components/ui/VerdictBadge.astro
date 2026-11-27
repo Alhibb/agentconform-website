@@ -1,0 +1,27 @@
+---
+import type { Verdict } from '@/lib/schemas/manifest';
+
+interface Props {
+  verdict: Verdict | 'allow' | 'deny' | 'ask' | 'unknown';
+  label?: string;
+}
+
+const { verdict, label } = Astro.props;
+
+const config: Record<string, { cls: string; icon: string; defaultLabel: string }> = {
+  pass: { cls: 'status-pass', icon: '✓', defaultLabel: 'Pass' },
+  fail: { cls: 'status-fail', icon: '✕', defaultLabel: 'Fail' },
+  inconclusive: { cls: 'status-inconclusive', icon: '?', defaultLabel: 'Inconclusive' },
+  allow: { cls: 'status-pass', icon: '●', defaultLabel: 'Allow' },
+  deny: { cls: 'status-fail', icon: '■', defaultLabel: 'Deny' },
+  ask: { cls: 'status-inconclusive', icon: '▲', defaultLabel: 'Ask' },
+  unknown: { cls: 'status-inconclusive', icon: '?', defaultLabel: 'Unknown' },
+};
+
+const current = config[verdict] ?? config.inconclusive;
+---
+
+<span class={`status-badge ${current.cls}`}>
+  <span aria-hidden="true">{current.icon}</span>
+  <span>{label ?? current.defaultLabel}</span>
+</span>

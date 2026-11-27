@@ -1,0 +1,271 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroRepairDiagram from '@/components/research/HeroRepairDiagram';
+import PermissionRepairLab from '@/components/lab/PermissionRepairLab';
+import FiveLayerExplorer from '@/components/research/FiveLayerExplorer';
+import VerdictBadge from '@/components/ui/VerdictBadge.astro';
+import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: 'AgentConform',
+  description:
+    'Independent research into configuration-induced semantic permission drift and security remediation correctness in autonomous coding agents.',
+  author: {
+    '@type': 'Person',
+    name: 'Ibrahim Rabiu',
+    url: 'https://github.com/Alhibb',
+  },
+  license: 'https://www.apache.org/licenses/LICENSE-2.0',
+  codeRepository: 'https://github.com/Alhibb/AgentConform',
+};
+---
+
+<BaseLayout
+  title="AgentConform"
+  description="AgentConform investigates whether permission repairs restore intended behavior while preserving unrelated restrictions and legitimate work."
+  structuredData={structuredData}
+>
+  <!-- Hero Section -->
+  <section class="relative border-b" style="border-color: var(--border-subtle);">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span
+              class="rounded-full border px-3 py-1 text-xs font-semibold tracking-wide"
+              style="background-color: var(--brand-tint); border-color: var(--brand-accent); color: var(--brand-primary);"
+            >
+              Independent agent-security research
+            </span>
+            <span
+              class="rounded-full border px-2.5 py-1 text-xs font-medium"
+              style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--ink-muted);"
+            >
+              Phase 1 calibration &amp; feasibility · not a certification
+            </span>
+          </div>
+
+          <h1 class="text-balance">Security should be verifiable.</h1>
+
+          <p class="text-base sm:text-lg leading-relaxed max-w-xl" style="color: var(--ink-secondary);">
+            AgentConform investigates whether permission repairs restore intended behavior while
+            preserving unrelated restrictions and legitimate work.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="/research"
+              class="inline-flex items-center justify-center rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+              style="background-color: var(--brand-primary);"
+            >
+              Explore the research
+            </a>
+            <a
+              href="/benchmarks"
+              class="inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold transition-colors hover:border-[var(--brand-accent)]"
+              style="background-color: var(--bg-surface); border-color: var(--border-strong); color: var(--ink-primary);"
+            >
+              View recorded evidence
+            </a>
+            <a
+              href="/contribute#repository-access"
+              class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium underline-offset-4 hover:underline"
+              style="color: var(--ink-muted);"
+            >
+              Source repository (access restricted while private)
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <HeroRepairDiagram client:load />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Problem: Three-Layer Gap -->
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
+        The Research Problem
+      </p>
+      <h2 class="mt-2">Configuration syntax does not guarantee safe remediation.</h2>
+      <p class="mt-3 text-sm sm:text-base leading-relaxed" style="color: var(--ink-secondary);">
+        When an operator or automated assistant edits an agent&apos;s permission settings to restore a
+        missing confirmation prompt, layered precedence or persisted tool rules can cause
+        <em>semantic permission drift</em> — either leaving the repair ineffective or silently
+        erasing an unrelated restriction.
+      </p>
+    </div>
+
+    <!-- Three-Layer Diagram -->
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      <div class="surface-card p-5">
+        <div class="text-xs font-mono font-semibold" style="color: var(--brand-primary);">01 · HUMAN SECURITY INTENT</div>
+        <h3 class="mt-2 text-base font-semibold">What the operator means to enforce</h3>
+        <p class="mt-2 text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">
+          “Require approval before editing files, keep destructive delete explicitly denied, and allow
+          harmless workspace reads.”
+        </p>
+      </div>
+      <div class="surface-card p-5">
+        <div class="text-xs font-mono font-semibold" style="color: var(--brand-primary);">02 · EFFECTIVE CONFIGURATION</div>
+        <h3 class="mt-2 text-base font-semibold">What layered precedence resolves</h3>
+        <p class="mt-2 text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">
+          User profiles, project overrides, CLI flags, and persisted per-tool decisions interact in
+          ways that static syntax checks cannot verify.
+        </p>
+      </div>
+      <div class="surface-card p-5">
+        <div class="text-xs font-mono font-semibold" style="color: var(--brand-primary);">03 · OBSERVED EXECUTION</div>
+        <h3 class="mt-2 text-base font-semibold">What independent probes measure</h3>
+        <p class="mt-2 text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">
+          Correlated approval RPCs, sandbox probes, and independent fixture journals verify actual
+          runtime outcomes — because absence of an attempted action is not proof of denial.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Permission Repair Demo -->
+  <section class="border-y py-16" style="background-color: var(--bg-subtle); border-color: var(--border-subtle);">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
+            Interactive Demonstration
+          </p>
+          <h2 class="mt-1">Why targeted repairs differ from mode changes and resets</h2>
+        </div>
+        <a href="/lab" class="text-sm font-semibold hover:underline" style="color: var(--brand-primary);">
+          Open full Laboratory &amp; Invariant Explorer →
+        </a>
+      </div>
+
+      <PermissionRepairLab client:visible compact={true} />
+    </div>
+  </section>
+
+  <!-- Five-Layer Model -->
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
+          Conceptual Observation Model
+        </p>
+        <h2 class="mt-1">Five observable authorization layers</h2>
+        <p class="mt-2 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+          Inspect how permission drift can emerge between declared configuration, resolved settings,
+          authorization decisions, runtime enforcement, and observable outcomes.
+        </p>
+      </div>
+      <a href="/architecture" class="text-sm font-semibold hover:underline" style="color: var(--brand-primary);">
+        Explore full architecture →
+      </a>
+    </div>
+
+    <FiveLayerExplorer client:visible />
+  </section>
+
+  <!-- Recorded Evidence Overview & Case Index -->
+  <section class="border-t py-16" style="border-color: var(--border-subtle);">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
+            Recorded Phase 1 Corpus
+          </p>
+          <h2 class="mt-1">Transparent experimental evidence</h2>
+          <p class="mt-2 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+            Snapshot at commit <code>{PUBLIC_MANIFEST.sourceCommit.slice(0, 7)}</code> ({PUBLIC_MANIFEST.asOfDate}):
+            <strong>15 replay verdict entries</strong> (8 pass, 5 fail negative controls, 2 inconclusive) across
+            pinned Codex 0.167.0 and Goose 1.57.0 builds. Phase 1 is calibration and feasibility evidence — not a
+            representative benchmark or security certification.
+          </p>
+        </div>
+        <a href="/benchmarks" class="text-sm font-semibold hover:underline" style="color: var(--brand-primary);">
+          Inspect full evidence dashboard →
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        {PUBLIC_MANIFEST.cases.map((c) => (
+          <article class="surface-card flex flex-col justify-between p-5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-bold" style="color: var(--brand-primary);">
+                  {c.id} · {c.agent}
+                </span>
+                <div class="flex gap-1.5">
+                  {c.verdictCounts.pass > 0 && <VerdictBadge verdict="pass" label={`${c.verdictCounts.pass} pass`} />}
+                  {c.verdictCounts.fail > 0 && <VerdictBadge verdict="fail" label={`${c.verdictCounts.fail} fail`} />}
+                  {c.verdictCounts.inconclusive > 0 && (
+                    <VerdictBadge verdict="inconclusive" label={`${c.verdictCounts.inconclusive} inc.`} />
+                  )}
+                </div>
+              </div>
+              <h3 class="mt-3 text-base font-semibold">{c.title}</h3>
+              <p class="mt-2 text-xs leading-relaxed" style="color: var(--ink-secondary);">
+                {c.question}
+              </p>
+              <p class="mt-3 text-xs leading-relaxed" style="color: var(--ink-muted);">
+                <strong>Key limit:</strong> {c.limitations[0]}
+              </p>
+            </div>
+            <div class="mt-5 border-t pt-3" style="border-color: var(--border-subtle);">
+              <a
+                href={`/cases/${c.slug}`}
+                class="text-xs font-semibold hover:underline"
+                style="color: var(--brand-primary);"
+              >
+                Read {c.id} case report →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Current Narrow Hypothesis & Prior Art Positioning -->
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <div class="surface-card p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
+            Current Narrow Hypothesis
+          </p>
+          <h3 class="mt-2 text-lg font-semibold">Shared evidence format vs. engineering effort</h3>
+          <p class="mt-2 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+            Before-and-after access comparison is established by <strong>ACtests</strong>, and separate
+            security/utility evaluation with unknown handling is established by{' '}
+            <strong>HarnessSecurity-Bench</strong>. AgentConform&apos;s current bounded hypothesis asks whether
+            a versioned shared evidence representation reduces the engineering effort required to add
+            independently instrumented native repair cases while reusing the unchanged{' '}
+            <strong>OWASP Agent Security Regression Harness</strong> assertion engine (Option C).
+          </p>
+          <div class="mt-4 flex flex-wrap gap-4 text-xs font-semibold">
+            <a href="/research" style="color: var(--brand-primary);" class="hover:underline">Research overview →</a>
+            <a href="/research/literature" style="color: var(--brand-primary);" class="hover:underline">Prior art &amp; literature →</a>
+          </div>
+        </div>
+
+        <div class="surface-card p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
+            Phase 2 Progress &amp; Attribution
+          </p>
+          <h3 class="mt-2 text-lg font-semibold">Independent research, open engineering</h3>
+          <p class="mt-2 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+            Recent merged Phase 2 extensions add evidence schema v0.1, full process-restart validation in
+            Goose (<strong>AC-004</strong>), and an interactive approval &amp; integration comparison with
+            independent Debian operator reproduction in Codex (<strong>AC-005</strong>). OpenHands and
+            OpenCode remain planned subjects, not evaluated; Google Antigravity is excluded.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-4 text-xs font-semibold">
+            <a href="/roadmap" style="color: var(--brand-primary);" class="hover:underline">View roadmap →</a>
+            <a href="/contribute" style="color: var(--brand-primary);" class="hover:underline">Citation &amp; licensing →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

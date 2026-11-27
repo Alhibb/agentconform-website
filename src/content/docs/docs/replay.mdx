@@ -1,0 +1,34 @@
+---
+title: Replay Recorded Evidence
+description: Verify SHA-256 provenance and replay recorded Phase 1 observations against pinned OWASP assertions.
+---
+
+Recorded replay evaluates existing archived evidence without running the original agent runtime. **Replay is not an independent runtime replication.**
+
+## Replay from Source Observations
+
+Obtain the pinned OWASP Agent Security Regression Harness and run `phase1_replay.py` from the repository root:
+
+```sh
+git clone https://github.com/OWASP/Agent-Security-Regression-Harness.git audit/owasp
+git -C audit/owasp checkout --detach 970158c10b7e36ae00f12de4ba2a41ca61acabca
+python3 phase1_replay.py --owasp-src audit/owasp/src
+```
+
+The replay verifies the upstream assertions file SHA-256 hash (`8ca67733...`) and Goose dispatch fixture hashes, projects recorded effects into OWASP traces, and marks missing required observations as `inconclusive`.
+
+## Replay from Normalized Evidence v0.1
+
+To replay the versioned evidence document directly instead of running case-specific normalizers:
+
+```sh
+python3 phase1_replay.py --owasp-src audit/owasp/src \
+  --normalized evidence/phase1-normalized.v0.1.json
+```
+
+To regenerate the normalized document from source observations and verify byte-for-byte agreement:
+
+```sh
+python3 phase1_replay.py --owasp-src audit/owasp/src \
+  --write-normalized evidence/phase1-normalized.v0.1.json
+```

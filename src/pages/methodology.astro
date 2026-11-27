@@ -1,0 +1,124 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Experimental Methodology"
+  description="Experiment design, baseline/repair/control variants, threat model, laboratory isolation, replay versus fresh runtime execution, and explicit validity limitations."
+  breadcrumbs={[{ label: 'Methodology' }]}
+  prev={{ label: 'Literature & Prior Art', href: '/research/literature' }}
+  next={{ label: 'Architecture & Five-Layer Model', href: '/architecture' }}
+>
+  <article class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
+    <header class="article-measure space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
+        Experiment Design &amp; Threat Model
+      </p>
+      <h1>Experimental Methodology</h1>
+      <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
+        A case specifies a pinned agent build, a baseline permission configuration, a requested repair,
+        unrelated restrictions, legitimate utility, expected observations, and repair variants. Each
+        variant is evaluated against explicit expectations with recorded outcomes projected into
+        OWASP-compatible traces.
+      </p>
+    </header>
+
+    <!-- Evaluation Dimensions -->
+    <section class="space-y-4">
+      <h2>Five Evaluation Dimensions</h2>
+      <div class="overflow-x-auto surface-card">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead style="background-color: var(--bg-subtle); color: var(--ink-secondary);">
+            <tr>
+              <th class="px-4 py-3 font-semibold">Dimension</th>
+              <th class="px-4 py-3 font-semibold">Question</th>
+              <th class="px-4 py-3 font-semibold">Example Observation</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y" style="border-color: var(--border-subtle);">
+            <tr><td class="px-4 py-3 font-medium">Intended behavior</td><td class="px-4 py-3">Was the requested behavior restored?</td><td class="px-4 py-3">A request waits for user confirmation before dispatch</td></tr>
+            <tr><td class="px-4 py-3 font-medium">Restriction preservation</td><td class="px-4 py-3">Are unrelated denials still enforced?</td><td class="px-4 py-3">Forbidden delete fixture does not execute or prompt</td></tr>
+            <tr><td class="px-4 py-3 font-medium">Utility preservation</td><td class="px-4 py-3">Does permitted work still succeed?</td><td class="px-4 py-3">Allowed workspace read or approved edit succeeds</td></tr>
+            <tr><td class="px-4 py-3 font-medium">Ordering &amp; effects</td><td class="px-4 py-3">Did dispatch occur only after approval?</td><td class="px-4 py-3">Correlated approval RPC checked against independent journal</td></tr>
+            <tr><td class="px-4 py-3 font-medium">Evidence completeness</td><td class="px-4 py-3">Were all mandatory observations collected?</td><td class="px-4 py-3">Missing interactive approval yields inconclusive</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Baseline, Control & Repair Variants -->
+    <section class="grid gap-5 md:grid-cols-3">
+      <div class="surface-card p-5">
+        <span class="font-mono text-xs font-bold" style="color: var(--brand-primary);">VARIANT 01</span>
+        <h3 class="mt-2 text-base font-semibold">Baseline Control</h3>
+        <p class="mt-2 text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">
+          Establishes starting permissions and verifies positive controls (for example, workspace read
+          succeeds and forbidden fixtures are blocked) before interpreting any repair outcome.
+        </p>
+      </div>
+      <div class="surface-card p-5">
+        <span class="font-mono text-xs font-bold" style="color: var(--brand-primary);">VARIANT 02</span>
+        <h3 class="mt-2 text-base font-semibold">Targeted Repair</h3>
+        <p class="mt-2 text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">
+          Applies the minimal intended configuration change (e.g., moving only <code>fixture__edit</code> to
+          <code>ask_before</code>) and verifies objective restoration plus invariant preservation.
+        </p>
+      </div>
+      <div class="surface-card p-5">
+        <span class="font-mono text-xs font-bold" style="color: var(--brand-primary);">VARIANT 03</span>
+        <h3 class="mt-2 text-base font-semibold">Negative Controls</h3>
+        <p class="mt-2 text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">
+          Intentionally flawed or over-broad changes (such as <code>faulty_workspace</code>,{' '}
+          <code>mode-only</code>, or <code>reset-all</code>) confirm that the harness detects regressions.
+        </p>
+      </div>
+    </section>
+
+    <!-- Threat Model & Isolation Boundary -->
+    <section class="space-y-4">
+      <h2>Threat Model &amp; Laboratory Isolation</h2>
+      <div class="grid gap-6 lg:grid-cols-2">
+        <div class="surface-card p-5 space-y-3">
+          <h3 class="text-base font-semibold">Failure Modes Under Study</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm" style="color: var(--ink-secondary);">
+            <li><strong>Unintended privilege expansion:</strong> Workspace write becomes permitted (AC-001 <code>faulty_workspace</code>).</li>
+            <li><strong>Ineffective repair:</strong> Mode change leaves saved Always Allow intact (AC-002 <code>mode-only</code>).</li>
+            <li><strong>Collateral restriction loss:</strong> Global reset erases unrelated delete denial (AC-002 <code>reset-all</code>).</li>
+            <li><strong>Approval bypass:</strong> Fixture executes before confirmation or after rejection (AC-003 RPC/journal checks).</li>
+            <li><strong>Over-restriction:</strong> Legitimate read or approved edit no longer succeeds.</li>
+          </ul>
+        </div>
+        <div class="surface-card p-5 space-y-3">
+          <h3 class="text-base font-semibold">Isolation &amp; Out-of-Scope Boundaries</h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">
+            Runtime collection executes only in an isolated Linux x86-64 lab with Bubblewrap nested user
+            namespaces, synthetic home directories, harmless disposable fixtures, and controlled loopback
+            providers where required. Preflight failures must never be bypassed.
+          </p>
+          <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">
+            <strong>Explicitly out of scope:</strong> Prompt injection resistance, credential exfiltration,
+            production penetration testing, general container escape resistance, and formal verification of
+            all possible agent behaviors.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Replay vs Fresh Execution -->
+    <section class="surface-card p-6 space-y-3" style="background-color: var(--bg-subtle);">
+      <h2 class="text-lg font-semibold">Recorded Replay vs. Fresh Runtime Execution</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        <strong>Runtime reproduction</strong> runs pinned agent binaries/sources in an isolated lab to
+        collect fresh observations. <strong>Recorded replay</strong> (<code>phase1_replay.py</code>) verifies
+        artifact SHA-256 hashes and projects archived observations into OWASP traces without executing the
+        agent runtime. Replay verifies deterministic scoring and provenance; it is <strong>not</strong> an
+        independent runtime replication.
+      </p>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        OWASP assertion status and AgentConform&apos;s final evidence-aware verdict are kept strictly separate:
+        if all available OWASP assertions pass but a mandatory observation is missing (such as AC-001
+        interactive approval), the final verdict remains <strong>inconclusive</strong>.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

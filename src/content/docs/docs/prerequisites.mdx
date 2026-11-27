@@ -1,0 +1,31 @@
+---
+title: Prerequisites & Isolation
+description: Required software versions, pinned commits, and laboratory isolation boundaries for AgentConform.
+---
+
+## Pinned Component Versions
+
+| Component | Version / Pin |
+| --- | --- |
+| Codex | `0.167.0` · `086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a` |
+| Goose | `1.57.0` · `30bba95105e59bc3e7df624cf6b4d433690cfe12` |
+| Rust | `1.99.0` |
+| OWASP assertions | `970158c10b7e36ae00f12de4ba2a41ca61acabca` |
+
+## Recorded Replay Prerequisites
+
+- Python 3.11 or later
+- `PyYAML` and `jsonschema` installed in a virtual environment
+- Pinned checkout of `OWASP/Agent-Security-Regression-Harness` at `970158c10b7e36ae00f12de4ba2a41ca61acabca`
+
+## Runtime Reproduction Prerequisites
+
+- Isolated Linux x86-64 laboratory environment
+- Python 3.12 or later
+- Bubblewrap (`bwrap`) with working nested user namespaces
+- Rust `1.99.0` toolchain and native build dependencies (for Goose inspector and dispatch tests)
+- Synthetic home directories and harmless disposable fixtures only
+
+:::caution[Safety Boundary]
+Never supply real credentials, personal files, or production endpoints. Respect preflight failures — do not disable sandbox or isolation controls to obtain a passing result.
+:::

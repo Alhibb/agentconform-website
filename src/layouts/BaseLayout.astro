@@ -1,0 +1,135 @@
+---
+import '@/styles/global.css';
+import Header from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer.astro';
+
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface NextPrevLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  breadcrumbs?: BreadcrumbItem[];
+  prev?: NextPrevLink;
+  next?: NextPrevLink;
+  structuredData?: Record<string, unknown>;
+}
+
+const { title, description, breadcrumbs, prev, next, structuredData } = Astro.props;
+const currentPath = Astro.url.pathname;
+const fullTitle = title === 'AgentConform' ? 'AgentConform — Independent Agent Security Research' : `${title} · AgentConform`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="author" content="Ibrahim Rabiu" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#168C78" />
+    <link rel="icon" type="image/svg+xml" href="/approved-assets/AgentConform.svg" />
+
+    <!-- Prevent theme flash before paint -->
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('agentconform-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = stored === 'dark' || stored === 'light' ? stored : (prefersDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+
+    {structuredData && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    )}
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <Header client:load currentPath={currentPath} />
+
+    <main id="main-content" class="flex-1" data-pagefind-body>
+      {breadcrumbs && breadcrumbs.length > 0 && (
+        <div class="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8 no-print">
+          <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs" style="color: var(--ink-muted);">
+            <a href="/" class="hover:underline">Home</a>
+            {breadcrumbs.map((crumb) => (
+              <>
+                <span aria-hidden="true">/</span>
+                {crumb.href ? (
+                  <a href={crumb.href} class="hover:underline">{crumb.label}</a>
+                ) : (
+                  <span aria-current="page" style="color: var(--ink-primary); font-weight: 500;">
+                    {crumb.label}
+                  </span>
+                )}
+              </>
+            ))}
+          </nav>
+        </div>
+      )}
+
+      <slot />
+
+      {(prev || next) && (
+        <div class="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8 no-print">
+          <nav
+            aria-label="Contextual reading navigation"
+            class="grid gap-4 border-t pt-8 sm:grid-cols-2"
+            style="border-color: var(--border-subtle);"
+          >
+            <div>
+              {prev && (
+                <a
+                  href={prev.href}
+                  class="surface-card block p-4 transition-colors hover:border-[var(--brand-accent)]"
+                >
+                  <span class="text-xs uppercase tracking-wider" style="color: var(--ink-muted);">
+                    ← Previous
+                  </span>
+                  <div class="mt-1 font-medium" style="color: var(--ink-primary);">
+                    {prev.label}
+                  </div>
+                </a>
+              )}
+            </div>
+            <div class="sm:text-right">
+              {next && (
+                <a
+                  href={next.href}
+                  class="surface-card block p-4 transition-colors hover:border-[var(--brand-accent)]"
+                >
+                  <span class="text-xs uppercase tracking-wider" style="color: var(--ink-muted);">
+                    Next →
+                  </span>
+                  <div class="mt-1 font-medium" style="color: var(--ink-primary);">
+                    {next.label}
+                  </div>
+                </a>
+              )}
+            </div>
+          </nav>
+        </div>
+      )}
+    </main>
+
+    <Footer />
+  </body>
+</html>

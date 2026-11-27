@@ -1,0 +1,275 @@
+@import "tailwindcss";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Light theme semantic tokens (WCAG 2.2 AA+ verified) */
+  --bg-canvas: #F7F8F7;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EEF2F0;
+  --bg-code: #F1F5F3;
+  --border-subtle: #D9E2DF;
+  --border-strong: #B6C7C1;
+
+  --ink-primary: #17211F;
+  --ink-secondary: #41544E;
+  --ink-muted: #586B65;
+
+  --brand-primary: #117463;
+  --brand-primary-hover: #0D5D4F;
+  --brand-accent: #168C78;
+  --brand-tint: rgba(22, 140, 120, 0.09);
+  --brand-ring: rgba(22, 140, 120, 0.45);
+
+  --status-pass-bg: #E7F6EF;
+  --status-pass-border: #9DD8BD;
+  --status-pass-text: #0F6447;
+  --status-pass-dot: #26A779;
+
+  --status-fail-bg: #FCECEB;
+  --status-fail-border: #EAB1AE;
+  --status-fail-text: #9A2829;
+  --status-fail-dot: #D96868;
+
+  --status-inc-bg: #FCF4E2;
+  --status-inc-border: #E5C88B;
+  --status-inc-text: #7A5208;
+  --status-inc-dot: #D5A34B;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+
+  --shadow-subtle: 0 1px 2px rgba(23, 33, 31, 0.04);
+  --shadow-elevated: 0 8px 24px -4px rgba(23, 33, 31, 0.08), 0 2px 6px rgba(23, 33, 31, 0.04);
+
+  --measure-article: 72ch;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0B1211;
+  --bg-surface: #131F1D;
+  --bg-subtle: #1A2926;
+  --bg-code: #0F1917;
+  --border-subtle: #243632;
+  --border-strong: #37514B;
+
+  --ink-primary: #F1F6F4;
+  --ink-secondary: #B8CAC4;
+  --ink-muted: #8FA69F;
+
+  --brand-primary: #39C8AE;
+  --brand-primary-hover: #58DAC2;
+  --brand-accent: #168C78;
+  --brand-tint: rgba(57, 200, 174, 0.12);
+  --brand-ring: rgba(57, 200, 174, 0.5);
+
+  --status-pass-bg: rgba(38, 167, 121, 0.15);
+  --status-pass-border: rgba(38, 167, 121, 0.42);
+  --status-pass-text: #6AE3B5;
+  --status-pass-dot: #26A779;
+
+  --status-fail-bg: rgba(217, 104, 104, 0.15);
+  --status-fail-border: rgba(217, 104, 104, 0.42);
+  --status-fail-text: #F9A1A1;
+  --status-fail-dot: #D96868;
+
+  --status-inc-bg: rgba(213, 163, 75, 0.15);
+  --status-inc-border: rgba(213, 163, 75, 0.42);
+  --status-inc-text: #F4CD82;
+  --status-inc-dot: #D5A34B;
+
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-elevated: 0 12px 32px -4px rgba(0, 0, 0, 0.48);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--ink-primary);
+  }
+
+  h1 {
+    font-size: clamp(2rem, 3.8vw, 3.25rem);
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+    font-weight: 600;
+  }
+
+  code, pre, kbd, samp {
+    font-family: var(--font-mono);
+  }
+
+  pre {
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-code);
+    padding: 1rem 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.article-measure {
+  max-width: var(--measure-article);
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-subtle);
+}
+
+.subtle-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.status-pass {
+  background-color: var(--status-pass-bg);
+  border-color: var(--status-pass-border);
+  color: var(--status-pass-text);
+}
+
+.status-fail {
+  background-color: var(--status-fail-bg);
+  border-color: var(--status-fail-border);
+  color: var(--status-fail-text);
+}
+
+.status-inconclusive {
+  background-color: var(--status-inc-bg);
+  border-color: var(--status-inc-border);
+  color: var(--status-inc-text);
+}
+
+.katex-display {
+  padding: 0.5rem 0;
+  margin: 0.5rem 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  background-color: var(--brand-primary);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: top 150ms ease-out;
+}
+
+[data-theme="dark"] .skip-link {
+  color: #0B1211;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header, footer, nav, .no-print {
+    display: none !important;
+  }
+
+  body, html {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  .surface-card {
+    border: 1px solid #CCCCCC !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: #444444;
+  }
+}
+

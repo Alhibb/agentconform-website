@@ -1,0 +1,133 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Research Overview"
+  description="Research questions, hypotheses, current narrow hypothesis, prior art positioning, and explicit limitations of AgentConform."
+  breadcrumbs={[{ label: 'Research' }]}
+  prev={{ label: 'Home', href: '/' }}
+  next={{ label: 'Formal Model & Equations', href: '/research/formal-model' }}
+>
+  <article class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
+    <header class="article-measure space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
+        Research Agenda &amp; Positioning
+      </p>
+      <h1>Permission Repair Correctness in Autonomous Coding Agents</h1>
+      <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
+        When a human operator or automated assistant modifies an agent&apos;s permission configuration to
+        restore an intended behavior, does the change also preserve unrelated restrictions and legitimate
+        utility? Configuration validity or a successful prompt is not sufficient evidence of a safe repair.
+      </p>
+    </header>
+
+    <!-- Current Narrow Hypothesis -->
+    <section class="surface-card p-6 sm:p-7 space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="status-badge status-inconclusive">Current Active Hypothesis</span>
+        <span class="text-xs" style="color: var(--ink-muted);">From PHASE1.md decision memo</span>
+      </div>
+      <h2 class="text-xl font-semibold">Shared Evidence Format &amp; Upstream Integration (Option C)</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        AgentConform does <strong>not</strong> claim discovery of a novel testing methodology, superiority to
+        existing security projects, or generalization across all agents. Before-and-after access comparison is
+        established by <strong>ACtests</strong>, and separate security/utility measurement with explicit
+        handling of unknown outcomes is established by <strong>HarnessSecurity-Bench</strong>.
+      </p>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        The defensible, falsifiable hypothesis is whether a versioned shared evidence representation
+        (<code>evidence-v0.1.schema.json</code>) paired with agent-specific collectors reduces the
+        engineering effort required to add independently instrumented native repair cases while reusing
+        the unchanged <strong>OWASP Agent Security Regression Harness</strong> assertion engine. If
+        equivalent prior work already covers this workflow or measured effort does not improve, the
+        hypothesis must be narrowed or rejected.
+      </p>
+    </section>
+
+    <!-- Historical Research Questions -->
+    <section class="space-y-4">
+      <div>
+        <h2 class="text-xl font-semibold">Historical Research Questions (RQ1–RQ6)</h2>
+        <p class="mt-1 text-sm" style="color: var(--ink-secondary);">
+          Recovered from the Phase 1 research agenda (<code>research/research-agenda.md</code>). These preserve
+          the broader research framing and are <strong>not</strong> established findings.
+        </p>
+      </div>
+      <div class="overflow-x-auto surface-card">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead style="background-color: var(--bg-subtle); color: var(--ink-secondary);">
+            <tr>
+              <th class="px-4 py-3 font-semibold w-20">ID</th>
+              <th class="px-4 py-3 font-semibold">Question</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y" style="border-color: var(--border-subtle);">
+            <tr><td class="px-4 py-3 font-mono font-semibold">RQ1</td><td class="px-4 py-3">How frequently do effective permissions diverge from explicitly declared operator intent?</td></tr>
+            <tr><td class="px-4 py-3 font-mono font-semibold">RQ2</td><td class="px-4 py-3">Which configuration interactions introduce unexpected permission changes?</td></tr>
+            <tr><td class="px-4 py-3 font-mono font-semibold">RQ3</td><td class="px-4 py-3">Can model-independent execution probes reliably detect enforcement discrepancies?</td></tr>
+            <tr><td class="px-4 py-3 font-mono font-semibold">RQ4</td><td class="px-4 py-3">Do security properties remain stable across agent versions and interfaces?</td></tr>
+            <tr><td class="px-4 py-3 font-mono font-semibold">RQ5</td><td class="px-4 py-3">Can metamorphic and differential testing detect regressions that conventional scanners miss?</td></tr>
+            <tr><td class="px-4 py-3 font-mono font-semibold">RQ6</td><td class="px-4 py-3">Can a shared conformance specification capture comparable security guarantees across different agent implementations?</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Historical Hypotheses -->
+    <section class="space-y-4">
+      <div>
+        <h2 class="text-xl font-semibold">Historical Hypotheses (H1–H6)</h2>
+        <p class="mt-1 text-sm" style="color: var(--ink-secondary);">
+          Phase 1 provides calibration examples relevant to H1, H3, and H6 but does not establish them
+          generally; no comparative claims for H2, H4, or H5 are validated.
+        </p>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {[
+          ['H1', 'Interacting agent configuration layers can introduce unintended security permission changes.'],
+          ['H2', 'Some permission changes cannot be detected using syntax validation or conventional static security rules alone.'],
+          ['H3', 'Documented security invariants can be translated into reproducible metamorphic tests.'],
+          ['H4', 'Model-independent runtime probes can reduce evaluation variability.'],
+          ['H5', 'Configuration-aware testing can identify regressions not covered by existing agent security test suites.'],
+          ['H6', 'Security remediation recommendations can be validated for preservation of unrelated security properties.'],
+        ].map(([id, text]) => (
+          <div class="surface-card p-4">
+            <span class="font-mono text-xs font-bold" style="color: var(--brand-primary);">{id}</span>
+            <p class="mt-1 text-sm" style="color: var(--ink-secondary);">{text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Scope & Explicit Limitations -->
+    <section class="surface-card p-6 space-y-3" style="background-color: var(--bg-subtle);">
+      <h2 class="text-lg font-semibold">Subject Scope &amp; Explicit Limitations</h2>
+      <ul class="list-disc pl-5 space-y-2 text-sm" style="color: var(--ink-secondary);">
+        <li><strong>Evaluated P0 subjects:</strong> Pinned builds of <strong>Codex (0.167.0)</strong> and <strong>Goose (1.57.0)</strong> in isolated Linux environments.</li>
+        <li><strong>Planned P1 subjects (not evaluated):</strong> <strong>OpenHands</strong> and <strong>OpenCode</strong> remain planned subjects pending feasibility review.</li>
+        <li><strong>Excluded subject:</strong> <strong>Google Antigravity</strong> is explicitly excluded from the agreed research scope.</li>
+        <li><strong>Not a certification:</strong> Passing recorded cases or replays does not certify an agent, prevent prompt injection, or establish population-level statistics.</li>
+      </ul>
+    </section>
+
+    <!-- Recommended Reading Order -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-semibold">Recommended Reading Order</h2>
+      <div class="grid gap-3 sm:grid-cols-3">
+        <a href="/research/formal-model" class="surface-card p-4 hover:border-[var(--brand-accent)] transition-colors">
+          <div class="text-xs font-mono" style="color: var(--brand-primary);">1. Formal Model</div>
+          <div class="mt-1 text-sm font-semibold">Equations &amp; Verdict Rule</div>
+        </a>
+        <a href="/methodology" class="surface-card p-4 hover:border-[var(--brand-accent)] transition-colors">
+          <div class="text-xs font-mono" style="color: var(--brand-primary);">2. Methodology</div>
+          <div class="mt-1 text-sm font-semibold">Controls &amp; Isolation</div>
+        </a>
+        <a href="/benchmarks" class="surface-card p-4 hover:border-[var(--brand-accent)] transition-colors">
+          <div class="text-xs font-mono" style="color: var(--brand-primary);">3. Evidence Corpus</div>
+          <div class="mt-1 text-sm font-semibold">Recorded Cases AC-001–003</div>
+        </a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

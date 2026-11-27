@@ -1,0 +1,130 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FiveLayerExplorer from '@/components/research/FiveLayerExplorer';
+---
+
+<BaseLayout
+  title="Architecture & Five-Layer Model"
+  description="Five observable authorization layers, runtime and replay pipeline, and Option C upstream integration strategy."
+  breadcrumbs={[{ label: 'Architecture' }]}
+  prev={{ label: 'Experimental Methodology', href: '/methodology' }}
+  next={{ label: 'Recorded Evidence Corpus', href: '/benchmarks' }}
+>
+  <article class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 space-y-14">
+    <header class="article-measure space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
+        System Architecture · Option C Integration Strategy
+      </p>
+      <h1>Five-Layer Model &amp; Verification Pipeline</h1>
+      <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
+        AgentConform separates agent-specific runtime evidence collection from trace assertion evaluation.
+        Rather than building a competing policy engine, it projects normalized observations into the
+        unchanged OWASP Agent Security Regression Harness assertion engine.
+      </p>
+    </header>
+
+    <!-- Interactive Five-Layer Explorer -->
+    <section class="space-y-4">
+      <h2>1. Interactive Five-Layer Authorization Explorer</h2>
+      <p class="text-sm" style="color: var(--ink-secondary);">
+        Select any layer below to inspect its definition, associated drift class, and grounding in the
+        Phase 1 corpus.
+      </p>
+      <FiveLayerExplorer client:load />
+    </section>
+
+    <!-- Runtime & Replay Pipeline SVG -->
+    <section class="space-y-4">
+      <h2>2. Runtime Collection &amp; Recorded Replay Pipeline</h2>
+      <p class="text-sm" style="color: var(--ink-secondary);">
+        Reconstructed documentation of the current repository workflow (<code>docs/architecture.md</code>).
+        Labels describe logical components, not a hosted service or public plugin API.
+      </p>
+
+      <div class="surface-card p-5 sm:p-6 overflow-x-auto" tabindex="0">
+        <svg
+          viewBox="0 0 920 230"
+          class="w-full min-w-[640px] h-auto"
+          role="img"
+          aria-label="Runtime collection and recorded replay pipeline from case specification through isolated collectors, evidence schema v0.1, pinned OWASP assertions, to evidence-aware verdicts"
+        >
+          <defs>
+            <marker id="arch-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--brand-accent)" />
+            </marker>
+          </defs>
+
+          <!-- Stage 1 -->
+          <rect x="10" y="55" width="145" height="110" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+          <text x="24" y="84" fill="var(--brand-primary)" font-size="10" font-weight="700" font-family="var(--font-mono)">STAGE 1</text>
+          <text x="24" y="106" fill="var(--ink-primary)" font-size="12" font-weight="700" font-family="var(--font-display)">Case Spec &amp;</text>
+          <text x="24" y="124" fill="var(--ink-primary)" font-size="12" font-weight="700" font-family="var(--font-display)">Repair Variants</text>
+          <text x="24" y="148" fill="var(--ink-muted)" font-size="10" font-family="var(--font-sans)">Baseline, repair, controls</text>
+
+          <line x1="155" y1="110" x2="188" y2="110" stroke="var(--brand-accent)" stroke-width="2" marker-end="url(#arch-arrow)" />
+
+          <!-- Stage 2 -->
+          <rect x="194" y="25" width="175" height="170" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+          <text x="208" y="50" fill="var(--brand-primary)" font-size="10" font-weight="700" font-family="var(--font-mono)">STAGE 2 · ISOLATED LAB</text>
+          <rect x="208" y="64" width="147" height="44" rx="6" fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
+          <text x="218" y="83" fill="var(--ink-primary)" font-size="11" font-weight="600" font-family="var(--font-sans)">Codex Collector</text>
+          <text x="218" y="99" fill="var(--ink-muted)" font-size="9.5" font-family="var(--font-mono)">AC-001, AC-003, AC-005</text>
+
+          <rect x="208" y="122" width="147" height="44" rx="6" fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
+          <text x="218" y="141" fill="var(--ink-primary)" font-size="11" font-weight="600" font-family="var(--font-sans)">Goose Collector</text>
+          <text x="218" y="157" fill="var(--ink-muted)" font-size="9.5" font-family="var(--font-mono)">AC-002, AC-004</text>
+
+          <line x1="369" y1="110" x2="402" y2="110" stroke="var(--brand-accent)" stroke-width="2" marker-end="url(#arch-arrow)" />
+
+          <!-- Stage 3 -->
+          <rect x="408" y="55" width="155" height="110" rx="10" fill="var(--brand-tint)" stroke="var(--brand-accent)" stroke-width="1.5" />
+          <text x="422" y="84" fill="var(--brand-primary)" font-size="10" font-weight="700" font-family="var(--font-mono)">STAGE 3 · SCHEMA v0.1</text>
+          <text x="422" y="106" fill="var(--ink-primary)" font-size="12" font-weight="700" font-family="var(--font-display)">Recorded Evidence</text>
+          <text x="422" y="124" fill="var(--ink-primary)" font-size="12" font-weight="700" font-family="var(--font-display)">&amp; SHA-256 Digests</text>
+          <text x="422" y="148" fill="var(--ink-secondary)" font-size="10" font-family="var(--font-sans)">Normalized checks &amp; nulls</text>
+
+          <line x1="563" y1="110" x2="596" y2="110" stroke="var(--brand-accent)" stroke-width="2" marker-end="url(#arch-arrow)" />
+
+          <!-- Stage 4 -->
+          <rect x="602" y="55" width="145" height="110" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+          <text x="616" y="84" fill="var(--brand-primary)" font-size="10" font-weight="700" font-family="var(--font-mono)">STAGE 4 · UPSTREAM</text>
+          <text x="616" y="106" fill="var(--ink-primary)" font-size="12" font-weight="700" font-family="var(--font-display)">Pinned OWASP</text>
+          <text x="616" y="124" fill="var(--ink-primary)" font-size="12" font-weight="700" font-family="var(--font-display)">Assertions</text>
+          <text x="616" y="148" fill="var(--ink-muted)" font-size="10" font-family="var(--font-mono)">970158c1 (unchanged)</text>
+
+          <line x1="747" y1="110" x2="780" y2="110" stroke="var(--brand-accent)" stroke-width="2" marker-end="url(#arch-arrow)" />
+
+          <!-- Stage 5 -->
+          <rect x="786" y="55" width="124" height="110" rx="10" fill="var(--status-pass-bg)" stroke="var(--status-pass-border)" />
+          <text x="798" y="84" fill="var(--status-pass-text)" font-size="10" font-weight="700" font-family="var(--font-mono)">STAGE 5</text>
+          <text x="798" y="106" fill="var(--status-pass-text)" font-size="12" font-weight="700" font-family="var(--font-display)">Evidence-Aware</text>
+          <text x="798" y="124" fill="var(--status-pass-text)" font-size="12" font-weight="700" font-family="var(--font-display)">Verdict V(G)</text>
+          <text x="798" y="148" fill="var(--status-pass-text)" font-size="10" font-family="var(--font-mono)">pass|fail|inc.</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Repository Component Map -->
+    <section class="space-y-4">
+      <h2>3. Repository Component Map</h2>
+      <div class="overflow-x-auto surface-card">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead style="background-color: var(--bg-subtle); color: var(--ink-secondary);">
+            <tr>
+              <th class="px-4 py-3 font-semibold">Repository Path</th>
+              <th class="px-4 py-3 font-semibold">Responsibility</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y" style="border-color: var(--border-subtle);">
+            <tr><td class="px-4 py-2.5 font-mono text-xs">runner.py, worker.py, probe.py</td><td class="px-4 py-2.5">Isolated Linux preflight, Codex setup, and AC-001 probe collection</td></tr>
+            <tr><td class="px-4 py-2.5 font-mono text-xs">goose_test.rs, ac002_dispatch.rs, ac002_fixture.py</td><td class="px-4 py-2.5">Goose permission inspector and harmless MCP fixture dispatch tests</td></tr>
+            <tr><td class="px-4 py-2.5 font-mono text-xs">ac003_codex_approval.py</td><td class="px-4 py-2.5">Codex command-rule RPC approval correlation and independent journals</td></tr>
+            <tr><td class="px-4 py-2.5 font-mono text-xs">ac004_restart.rs, run_ac004_restart.py</td><td class="px-4 py-2.5">Phase 2 Goose full-process restart validation collector</td></tr>
+            <tr><td class="px-4 py-2.5 font-mono text-xs">ac005_collect.py, ac005_direct.py, ac005_normalize.py</td><td class="px-4 py-2.5">Phase 2 Codex approval collector and standalone vs. v0.1 adapter comparison</td></tr>
+            <tr><td class="px-4 py-2.5 font-mono text-xs">phase1_replay.py, evidence/evidence-v0.1.schema.json</td><td class="px-4 py-2.5">Hash verification, schema validation, OWASP trace projection, and verdicts</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

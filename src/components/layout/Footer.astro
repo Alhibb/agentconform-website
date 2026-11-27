@@ -1,0 +1,91 @@
+---
+import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
+---
+
+<footer
+  class="mt-24 border-t no-print"
+  style="background-color: var(--bg-surface); border-color: var(--border-subtle);"
+>
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-4">
+      <div class="space-y-3 md:col-span-1">
+        <a href="/" class="inline-block" aria-label="AgentConform home">
+          <img
+            src="/approved-assets/AgentConform.svg"
+            alt="AgentConform — Open Agent Security Verification"
+            class="h-8 w-auto dark:hidden"
+            width="160"
+            height="44"
+          />
+          <img
+            src="/approved-assets/AgentConform-dark.svg"
+            alt="AgentConform — Open Agent Security Verification"
+            class="hidden h-8 w-auto dark:block"
+            width="160"
+            height="44"
+          />
+        </a>
+        <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">
+          Independent research into configuration-induced semantic permission drift and security
+          remediation correctness in autonomous coding agents. Phase 1 calibration and feasibility
+          — not a security certification.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-primary);">
+          Research
+        </h2>
+        <ul class="mt-3 space-y-2 text-sm" style="color: var(--ink-secondary);">
+          <li><a href="/research" class="hover:underline">Research Overview</a></li>
+          <li><a href="/research/formal-model" class="hover:underline">Formal Model &amp; Equations</a></li>
+          <li><a href="/research/literature" class="hover:underline">Literature &amp; Prior Art</a></li>
+          <li><a href="/methodology" class="hover:underline">Methodology &amp; Controls</a></li>
+          <li><a href="/architecture" class="hover:underline">Five-Layer Architecture</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-primary);">
+          Evidence &amp; Docs
+        </h2>
+        <ul class="mt-3 space-y-2 text-sm" style="color: var(--ink-secondary);">
+          <li><a href="/benchmarks" class="hover:underline">Recorded Evidence Corpus</a></li>
+          <li><a href="/cases/ac-001" class="hover:underline">Case AC-001 (Codex)</a></li>
+          <li><a href="/cases/ac-002" class="hover:underline">Case AC-002 (Goose)</a></li>
+          <li><a href="/cases/ac-003" class="hover:underline">Case AC-003 (Codex)</a></li>
+          <li><a href="/lab" class="hover:underline">Permission Repair Lab</a></li>
+          <li><a href="/docs" class="hover:underline">Documentation</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-primary);">
+          Governance
+        </h2>
+        <ul class="mt-3 space-y-2 text-sm" style="color: var(--ink-secondary);">
+          <li><a href="/roadmap" class="hover:underline">Roadmap</a></li>
+          <li><a href="/about" class="hover:underline">About &amp; Sole Author</a></li>
+          <li><a href="/contribute" class="hover:underline">Contribute &amp; Citation</a></li>
+          <li><a href="/changelog" class="hover:underline">Verified Changelog</a></li>
+          <li><a href="/privacy" class="hover:underline">Privacy Notice</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="mt-10 flex flex-col gap-3 border-t pt-6 text-xs sm:flex-row sm:items-center sm:justify-between"
+      style="border-color: var(--border-subtle); color: var(--ink-muted);"
+    >
+      <p>
+        Sole author &amp; researcher: <strong style="color: var(--ink-primary);">{PUBLIC_MANIFEST.soleAuthor}</strong>
+        (<a href="https://github.com/Alhibb" target="_blank" rel="noopener noreferrer" class="underline">GitHub: {PUBLIC_MANIFEST.githubHandle}</a>)
+        · Original material licensed under {PUBLIC_MANIFEST.license} · Citation via <code>CITATION.cff</code> (no DOI claimed).
+      </p>
+      <p class="tabular-nums">
+        Snapshot: <code>{PUBLIC_MANIFEST.sourceCommit.slice(0, 7)}</code> · {PUBLIC_MANIFEST.asOfDate}
+      </p>
+    </div>
+  </div>
+</footer>
+

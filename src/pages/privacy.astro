@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Notice"
+  description="Zero-tracking static privacy notice for the AgentConform research website."
+  breadcrumbs={[{ label: 'Privacy' }]}
+  prev={{ label: 'Verified Changelog', href: '/changelog' }}
+>
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8 space-y-6">
+    <header class="space-y-2">
+      <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
+        Privacy &amp; Data Handling
+      </p>
+      <h1>Privacy Notice</h1>
+    </header>
+
+    <section class="surface-card p-6 space-y-4 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+      <p>
+        This AgentConform research website is a static site built with strict privacy defaults:
+      </p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>No third-party analytics or tracking:</strong> No tracking pixels, behavioral analytics scripts, advertising beacons, or third-party font CDNs are loaded. All fonts and assets are self-hosted.</li>
+        <li><strong>No accounts or forms:</strong> This site does not collect personal information, emails, or form submissions.</li>
+        <li><strong>Local theme preference only:</strong> When you toggle between light and dark themes, your preference is stored locally in your browser&apos;s <code>localStorage</code> under the key <code>agentconform-theme</code>. It is never transmitted over the network.</li>
+        <li><strong>Client-side simulator:</strong> Interactions in the Permission Repair Laboratory and Mathematical Invariant Explorer execute entirely inside your browser using deterministic pure functions and send zero network requests.</li>
+      </ul>
+    </section>
+  </article>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+title: AgentConform Documentation
+description: Quick start and documentation index for AgentConform — evidence-driven evaluation of agent permission repairs.
+---
+
+AgentConform evaluates whether a permission repair changes the requested behavior while preserving unrelated restrictions and legitimate work.
+
+:::note[Research Scope]
+Phase 1 is calibration and feasibility evidence across pinned Codex (`0.167.0`) and Goose (`1.57.0`) builds. It is **not** a general-purpose security certification. The primary source repository is currently private (`Alhibb/AgentConform`).
+:::
+
+## Strategy (Option C)
+
+AgentConform follows an **independent-research-with-upstream-integrations** strategy:
+
+- The pinned **OWASP Agent Security Regression Harness** assertion engine (`970158c10b7e36ae00f12de4ba2a41ca61acabca`) remains unchanged.
+- AgentConform contributes reproducible permission-repair cases, agent-specific runtime collectors, and a versioned evidence projection layer (`evidence-v0.1.schema.json`).
+
+## Documentation Map
+
+- **[Prerequisites & Isolation](/docs/prerequisites)** — Required Linux x86-64 lab, Bubblewrap nested namespaces, Python, and pinned Rust toolchain.
+- **[Replay Recorded Evidence](/docs/replay)** — Verify SHA-256 digests and replay Phase 1 recorded observations without executing agent runtimes.
+- **[Runtime Reproduction](/docs/runtime)** — Collect fresh observations for AC-001, AC-002, AC-003, and Phase 2 extensions.
+- **[Evidence Schema v0.1](/docs/schema)** — Normalized JSON Schema format, required checks, and missing-evidence rules.
+- **[Case Development Guide](/docs/case-development)** — How to specify baselines, targeted repairs, negative controls, and verdict contracts.
+- **[Contributing & Security](/docs/contributing)** — Contribution workflow, responsible disclosure, Apache-2.0 license, and citation metadata.
+
+Return to the main research site: [Home](/) · [Evidence Corpus](/benchmarks) · [Permission Repair Lab](/lab).

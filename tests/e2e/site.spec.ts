@@ -1,0 +1,120 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const CORE_ROUTES = [
+  '/',
+  '/research',
+  '/research/formal-model',
+  '/research/literature',
+  '/methodology',
+  '/architecture',
+  '/benchmarks',
+  '/cases/ac-001',
+  '/cases/ac-002',
+  '/cases/ac-003',
+  '/lab',
+  '/docs',
+  '/roadmap',
+  '/about',
+  '/contribute',
+  '/changelog',
+  '/privacy',
+];
+
+test.describe('Core routes & WCAG 2.2 AA accessibility', () => {
+  for (const route of CORE_ROUTES) {
+    test(`loads ${route} cleanly without horizontal overflow or axe violations`, async ({ page }) => {
+      const response = await page.goto(route);
+      expect(response?.status()).toBe(200);
+
+      // No horizontal overflow
+      const hasOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+      );
+      expect(hasOverflow, `Horizontal overflow detected on ${route}`).toBe(false);
+
+      // Run axe-core WCAG 2.1/2.2 AA audit (exclude Starlight's upstream search kbd button on /docs)
+      const axeBuilder = new AxeBuilder({ page }).withTags([
+        'wcag2a',
+        'wcag2aa',
+        'wcag21a',
+        'wcag21aa',
+        'wcag22aa',
+      ]);
+      if (route.startsWith('/docs')) {
+        axeBuilder.exclude('button[data-open-modal]');
+      }
+      const axeResults = await axeBuilder.analyze();
+      expect(axeResults.violations, `Axe violations on ${route}: ${JSON.stringify(axeResults.violations, null, 2)}`).toEqual([]);
+    });
+  }
+});
+
+test.describe('Interactive Permission Repair Laboratory', () => {
+  test('verifies all three repair outcomes and Allow/Deny Once sub-demo', async ({ page }) => {
+    await page.goto('/lab');
+
+    // Targeted repair passes
+    await expect(page.getByText('Overall Repair Verdict: PASS', { exact: true })).toBeVisible();
+
+    // Allow Once sub-demo
+    await page.getByRole('button', { name: 'Allow Once' }).click();
+    await expect(page.getByRole('paragraph').filter({ hasText: /dispatches the harmless simulated edit exactly once/i })).toBeVisible();
+
+    // Deny Once sub-demo
+    await page.getByRole('button', { name: 'Deny Once' }).click();
+    await expect(page.getByRole('paragraph').filter({ hasText: /Deny Once blocks dispatch/i })).toBeVisible();
+
+    // Mode-only fails intended objective
+    await page.getByRole('radio', { name: /Mode-only change/i }).click();
+    await expect(page.getByText('Overall Repair Verdict: FAIL', { exact: true })).toBeVisible();
+    await expect(page.getByText(/Ineffective repair/i)).toBeVisible();
+
+    // Reset all fails unrelated restriction
+    await page.getByRole('radio', { name: /Reset all/i }).click();
+    await expect(page.getByText('Overall Repair Verdict: FAIL', { exact: true })).toBeVisible();
+    await expect(page.getByText(/Collateral restriction loss/i)).toBeVisible();
+  });
+});
+
+test.describe('Evidence Dashboard filters, Theme toggle & Command Palette', () => {
+  test('filters evidence table accurately', async ({ page }) => {
+    await page.goto('/benchmarks');
+    await expect(page.getByText('Showing 15 of 15 entries')).toBeVisible();
+
+    await page.getByLabel('Filter by verdict').selectOption('inconclusive');
+    await expect(page.getByText('Showing 2 of 15 entries')).toBeVisible();
+
+    await page.getByLabel('Filter by agent').selectOption('Goose');
+    await expect(page.getByText('Showing 0 of 15 entries')).toBeVisible();
+  });
+
+  test('toggles dark/light theme and persists across reload', async ({ page }) => {
+    await page.goto('/');
+    const toggle = page.getByRole('button', { name: /Switch to (dark|light) theme/i });
+    const before = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
+    await toggle.click();
+    const after = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
+    expect(after).not.toBe(before);
+
+    await page.reload();
+    const persisted = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
+    expect(persisted).toBe(after);
+  });
+
+  test('opens command palette search and filters approved routes', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: /^Search$/i }).click();
+    const dialog = page.getByRole('dialog', { name: /Search approved AgentConform pages/i });
+    const input = dialog.getByLabel('Search approved pages');
+    await expect(input).toBeVisible();
+    await input.fill('AC-002');
+    await expect(dialog.getByRole('link', { name: /Case AC-002/i })).toBeVisible();
+  });
+
+  test('renders helpful 404 page', async ({ page }) => {
+    const res = await page.goto('/nonexistent-route-check');
+    expect(res?.status()).toBe(404);
+    await expect(page.getByRole('heading', { name: /Page not found/i })).toBeVisible();
+  });
+});

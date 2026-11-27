@@ -1,0 +1,186 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import VerdictBadge from '@/components/ui/VerdictBadge.astro';
+import CopyCommand from '@/components/ui/CopyCommand';
+import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
+import type { CaseDetail } from '@/lib/schemas/manifest';
+
+export function getStaticPaths() {
+  return PUBLIC_MANIFEST.cases.map((caseItem, index) => ({
+    params: { slug: caseItem.slug },
+    props: {
+      caseItem,
+      prevCase: index > 0 ? PUBLIC_MANIFEST.cases[index - 1] : null,
+      nextCase: index < PUBLIC_MANIFEST.cases.length - 1 ? PUBLIC_MANIFEST.cases[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  caseItem: CaseDetail;
+  prevCase: CaseDetail | null;
+  nextCase: CaseDetail | null;
+}
+
+const { caseItem, prevCase, nextCase } = Astro.props;
+const variants = PUBLIC_MANIFEST.variants.filter((v) => v.caseFamily === caseItem.id);
+---
+
+<BaseLayout
+  title={`${caseItem.id} — ${caseItem.title}`}
+  description={caseItem.question}
+  breadcrumbs={[
+    { label: 'Evidence Corpus', href: '/benchmarks' },
+    { label: `${caseItem.id} (${caseItem.agent})` },
+  ]}
+  prev={prevCase ? { label: `${prevCase.id} — ${prevCase.title}`, href: `/cases/${prevCase.slug}` } : { label: 'Evidence Corpus', href: '/benchmarks' }}
+  next={nextCase ? { label: `${nextCase.id} — ${nextCase.title}`, href: `/cases/${nextCase.slug}` } : { label: 'Permission Repair Lab', href: '/lab' }}
+>
+  <article class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
+    <!-- Header -->
+    <header class="space-y-4 border-b pb-8" style="border-color: var(--border-subtle);">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-mono text-xs font-bold" style="color: var(--brand-primary);">
+          {caseItem.id} · {caseItem.agent} · {caseItem.phase}
+        </span>
+        {caseItem.verdictCounts.pass > 0 && <VerdictBadge verdict="pass" label={`${caseItem.verdictCounts.pass} pass`} />}
+        {caseItem.verdictCounts.fail > 0 && <VerdictBadge verdict="fail" label={`${caseItem.verdictCounts.fail} fail`} />}
+        {caseItem.verdictCounts.inconclusive > 0 && (
+          <VerdictBadge verdict="inconclusive" label={`${caseItem.verdictCounts.inconclusive} inconclusive`} />
+        )}
+      </div>
+      <h1>{caseItem.id}: {caseItem.title}</h1>
+      <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
+        <strong>Research question:</strong> {caseItem.question}
+      </p>
+      <p class="text-xs font-mono" style="color: var(--ink-muted);">
+        Verified against commit {PUBLIC_MANIFEST.sourceCommit.slice(0, 7)} ({PUBLIC_MANIFEST.asOfDate}) · {caseItem.additionalMetricsNote}
+      </p>
+    </header>
+
+    <!-- Baseline / Repair / Control -->
+    <section class="grid gap-4 md:grid-cols-3">
+      <div class="surface-card p-5">
+        <h2 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">Baseline</h2>
+        <p class="mt-2 text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">{caseItem.baseline}</p>
+      </div>
+      <div class="surface-card p-5">
+        <h2 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">Targeted Repair</h2>
+        <p class="mt-2 text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">{caseItem.repair}</p>
+      </div>
+      <div class="surface-card p-5">
+        <h2 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">Controls</h2>
+        <p class="mt-2 text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">{caseItem.control}</p>
+      </div>
+    </section>
+
+    <!-- Justified Expectations -->
+    <section class="surface-card p-6 space-y-3">
+      <h2 class="text-lg font-semibold">Justified Expectations</h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm" style="color: var(--ink-secondary);">
+        {caseItem.expectations.map((exp) => <li>{exp}</li>)}
+      </ul>
+    </section>
+
+    <!-- Recorded Observation Table -->
+    <section class="space-y-4">
+      <h2 class="text-lg font-semibold">Recorded Replay Observations &amp; Verdicts</h2>
+      <div class="overflow-x-auto surface-card" tabindex="0">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead style="background-color: var(--bg-subtle); color: var(--ink-secondary);">
+            <tr>
+              <th class="px-4 py-3 font-semibold">Variant</th>
+              <th class="px-4 py-3 font-semibold">Surface</th>
+              <th class="px-4 py-3 font-semibold">OWASP Trace</th>
+              <th class="px-4 py-3 font-semibold">Final Verdict</th>
+              <th class="px-4 py-3 font-semibold">Observation Summary</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y" style="border-color: var(--border-subtle);">
+            {variants.map((v) => (
+              <tr>
+                <td class="px-4 py-3 font-mono text-xs font-medium whitespace-nowrap">{v.id}</td>
+                <td class="px-4 py-3 text-xs">{v.surface}</td>
+                <td class="px-4 py-3"><VerdictBadge verdict={v.owaspAssertions} /></td>
+                <td class="px-4 py-3"><VerdictBadge verdict={v.verdict} /></td>
+                <td class="px-4 py-3 text-xs leading-relaxed" style="color: var(--ink-secondary);">
+                  {v.summary}
+                  {v.missing.length > 0 && (
+                    <div class="mt-1 font-mono" style="color: var(--status-inc-text);">
+                      Missing: {v.missing.join(', ')}
+                    </div>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Known Limitations & Runtime vs Replay -->
+    <section class="grid gap-5 lg:grid-cols-2">
+      <div class="surface-card p-5 border-l-4" style="border-left-color: var(--status-inc-dot); background-color: var(--bg-subtle);">
+        <h2 class="text-base font-semibold">Known Limitations</h2>
+        <ul class="mt-2 list-disc pl-5 space-y-1.5 text-xs sm:text-sm" style="color: var(--ink-secondary);">
+          {caseItem.limitations.map((lim) => <li>{lim}</li>)}
+        </ul>
+      </div>
+      <div class="surface-card p-5 space-y-2">
+        <h2 class="text-base font-semibold">Runtime Execution vs. Recorded Replay</h2>
+        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">
+          {caseItem.runtimeVsReplayNote}
+        </p>
+      </div>
+    </section>
+
+    <!-- Software Pins & Verified SHA-256 Digests -->
+    <section class="grid gap-5 lg:grid-cols-2">
+      <div class="surface-card p-5 space-y-3">
+        <h2 class="text-base font-semibold">Software Version Pins</h2>
+        <ul class="space-y-2 text-xs">
+          {caseItem.softwarePins.map((pin) => (
+            <li class="flex flex-col gap-0.5 border-b pb-2 last:border-b-0" style="border-color: var(--border-subtle);">
+              <span class="font-semibold" style="color: var(--ink-primary);">{pin.component} ({pin.version})</span>
+              <code class="text-[11px] break-all" style="color: var(--brand-primary);">{pin.commit}</code>
+              <span style="color: var(--ink-muted);">{pin.role}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="surface-card p-5 space-y-3">
+        <h2 class="text-base font-semibold">Verified Artifact Digests (SHA-256)</h2>
+        <ul class="space-y-2 text-xs">
+          {caseItem.artifactDigests.map((dig) => (
+            <li class="flex flex-col gap-0.5 border-b pb-2 last:border-b-0" style="border-color: var(--border-subtle);">
+              <span class="font-mono font-semibold" style="color: var(--ink-primary);">{dig.file}</span>
+              <code class="text-[11px] break-all" style="color: var(--ink-secondary);">{dig.sha256}</code>
+              <span style="color: var(--ink-muted);">{dig.note}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Reproduction Commands & Approved Download -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-lg font-semibold">Approved Reproduction Commands</h2>
+        <a
+          href={caseItem.approvedDownloadFile}
+          download
+          class="inline-flex items-center rounded-lg border px-3.5 py-1.5 text-xs font-semibold hover:border-[var(--brand-accent)]"
+          style="border-color: var(--border-strong); color: var(--brand-primary); background-color: var(--bg-surface);"
+        >
+          Download approved {caseItem.id} JSON summary
+        </a>
+      </div>
+      <div class="space-y-3">
+        {caseItem.reproductionCommands.map((cmd) => (
+          <CopyCommand client:visible label={cmd.label} command={cmd.command} />
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>

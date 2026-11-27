@@ -1,0 +1,11 @@
+project,static_scan,runtime_enforcement,security_evaluation,regression_tests,policy_conformance,configuration_drift
+AgentDojo,not established,related,primary,related,not established,not established
+Agent Audit,primary,not established,related,related,not established,related
+AgentSpec,not established,primary,related,not established,related,not established
+Boundary-Bench,not established,related,primary,related,related,not established
+HarnessSecurity-Bench,not established,not established,primary,related,related,related
+OWASP Regression Harness,not established,not established,primary,primary,related,not established
+Microsoft ACS,related,primary,related,primary,primary,related
+XACML,not established,related,related,primary,primary,not established
+ctests,related,not established,not established,primary,not established,primary
+AgentConform (proposed),related,not established,primary,primary,primary,primary

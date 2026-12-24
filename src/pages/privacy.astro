@@ -4,7 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Privacy Notice"
-  description="Zero-tracking static privacy notice for the AgentConform research website."
+  description="Privacy notice for the AgentConform static research website."
   breadcrumbs={[{ label: 'Privacy' }]}
   prev={{ label: 'Verified Changelog', href: '/changelog' }}
 >
@@ -21,10 +21,11 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
         This AgentConform research website is a static site built with strict privacy defaults:
       </p>
       <ul class="list-disc pl-5 space-y-2">
-        <li><strong>No third-party analytics or tracking:</strong> No tracking pixels, behavioral analytics scripts, advertising beacons, or third-party font CDNs are loaded. All fonts and assets are self-hosted.</li>
-        <li><strong>No accounts or forms:</strong> This site does not collect personal information, emails, or form submissions.</li>
-        <li><strong>Local theme preference only:</strong> When you toggle between light and dark themes, your preference is stored locally in your browser&apos;s <code>localStorage</code> under the key <code>agentconform-theme</code>. It is never transmitted over the network.</li>
-        <li><strong>Client-side simulator:</strong> Interactions in the Permission Repair Laboratory and Mathematical Invariant Explorer execute entirely inside your browser using deterministic pure functions and send zero network requests.</li>
+        <li><strong>No application analytics or advertising:</strong> The site does not include tracking pixels, behavioural analytics scripts, advertising beacons, or third-party font delivery. Site fonts and assets are self-hosted.</li>
+        <li><strong>No accounts or forms:</strong> The application does not ask visitors to provide personal details, email addresses, or form submissions. The hosting service may process ordinary request metadata to serve the site.</li>
+        <li><strong>Local theme preferences:</strong> Theme preferences are stored in your browser. The application does not intentionally transmit them.</li>
+        <li><strong>Client-side simulator and search:</strong> Simulation inputs and outcomes are handled in your browser, not sent to a research server. Using the site may load its static assets, including self-hosted search resources.</li>
+        <li><strong>External links:</strong> Other websites have their own privacy practices when you follow a link away from AgentConform.</li>
       </ul>
     </section>
   </article>

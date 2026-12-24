@@ -2,12 +2,14 @@
 
 ## Governance Rules
 
-- **Sole author & researcher:** Ibrahim Rabiu (`GitHub: Alhibb`). No other authors, affiliations, endorsements, grants, contact emails, or phone numbers are included.
-- **Repository visibility:** `Alhibb/AgentConform` is currently **private**. Public deployment remains disabled (`publicationApproved: false`, `robots.txt: Disallow: /`, `X-Robots-Tag: noindex, nofollow`) until the sole author explicitly approves a release manifest and domain.
-- **Fail-closed export:** `scripts/build-public-manifest.ts` validates all exported JSON against strict Zod schemas (`PublicManifestSchema.strict()`) and aborts if `REQUIRE_PUBLIC_APPROVAL=true` while `publicationApproved` is `false`.
-- **Automated leak scanning:** `scripts/validate-content.ts` rejects GitHub tokens, personal email addresses, private home directory paths, and `.codex/` references across `src/` and `public/approved-data/`.
+- **Sole author & researcher:** Ibrahim Rabiu (`GitHub: Alhibb`). Do not add unverified authors, affiliations, endorsements, grant commitments, contact emails, or phone numbers.
+- **Repository visibility and publication:** The [research website](https://alhibb.github.io/agentconform-website/) is publicly deployed on GitHub Pages with `publicationApproved: true`. The primary research repository, `Alhibb/AgentConform`, remains **private**. Website approval covers the reviewed public content, not a release of private source or new evidence.
+- **Fail-closed publication gate:** `scripts/build-public-manifest.ts` validates exported JSON against the strict Zod manifest schema. `scripts/validate-content.ts --require-public-approval` aborts validation if `publicationApproved` is `false`; the deployment workflow requires this check.
+- **Automated leak scanning:** `scripts/validate-content.ts` checks `src/` and `public/approved-data/` for known patterns, including GitHub tokens, private home directory paths, addresses at specified personal email providers, and private `~/.codex/` references. This pattern scan is not a substitute for reviewing disclosure scope.
 
-## Source-to-Claim Audit (`Alhibb/AgentConform`, `main` @ `86d516d64d26ebc24fad7ada6ee46acf82fed620`, 2026-11-27)
+## Archived Source-to-Claim Audit (`Alhibb/AgentConform`, `main` @ `86d516d64d26ebc24fad7ada6ee46acf82fed620`, 2026-11-27)
+
+The table preserves the original November 27 audit, including recorded verdicts under its original scoring and PR statuses as observed on that date. It is not a live status report or a claim that these are the latest research findings. Do not silently replace archived scores with later findings.
 
 | Source Path | Commit / PR | Factual Claim | Category | Confidence |
 | --- | --- | --- | --- | --- |
@@ -18,5 +20,13 @@
 | `cases/AC-005.md`, `evidence/ac005/README.md` | PR #6, #7, #8 (merged) | Codex interactive approval under AC-001 config pair + common trigger; standalone (93 LOC) vs. v0.1 adapter (118 LOC); independent Debian 13.8 reproduction (`e0d83473`); Ubuntu attempt inconclusive | Observed / Inconclusive | High |
 | `evidence/provenance.json` | PR #9 (merged) | AC-001 `runner.py` matched to `AgentConform_Runtime_v011.zip`; AC-002 `runner.py` matched; historical AC-001 `worker.py`/`probe.py` unconfirmed | Observed / Inconclusive | High |
 | `research/literature-review.md`, `literature-screening.md` | PR #2 (merged) | Exploratory screening sample (20 logged records: 16 included, 3 excluded, 1 deferred); full systematic review remains open | Exploratory | High |
-| `ROADMAP.md`, `research/master-roadmap-v2.md` | `86d516d` | Current working roadmap separated from historical 167-task master plan (not current commitments) | Proposed / Historical | High |
-| PR #10 (`research/pinned-artifact-audit`) | `0b7d951` (OPEN) | Open PR auditing ACtests / HarnessSecurity-Bench artifacts — explicitly marked unmerged in Changelog & Roadmap | Proposed (Unmerged) | High |
+| `ROADMAP.md`, `research/master-roadmap-v2.md` | `86d516d` | November 27 working roadmap separated from the earlier historical 167-task master plan (not current commitments) | Proposed / Historical | High |
+| PR #10 (`research/pinned-artifact-audit`) | `0b7d951` (OPEN) | Open PR auditing ACtests / HarnessSecurity-Bench artifacts — explicitly marked unmerged in Changelog & Roadmap | Proposed (unmerged as of archive) | High |
+
+
+## Owner-Approved Public Scope Addition (2026-12-24)
+
+- **AC-006:** Test purpose: compare cancellation and acceptance of a prompted read or edit action. Expected behaviour: cancellation interrupts without execution; acceptance permits exactly one intended action.
+- **AC-007:** Test purpose: withdraw a saved permission and compare behaviour before and after different session boundaries. Expected behaviour: the withdrawn command stops executing and unrelated restrictions remain intact.
+
+These are test descriptions and expectations, not observations. No AC-006/007 results, verdicts, technical evidence, raw logs, or private artifact references are approved for publication. The November 27 evidence snapshot remains separate.

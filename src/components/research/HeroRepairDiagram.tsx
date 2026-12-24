@@ -9,17 +9,17 @@ export default function HeroRepairDiagram() {
     <MotionConfig reducedMotion="user">
       <div
         className="surface-card relative overflow-hidden p-5 sm:p-6"
-        aria-label="Diagram: Original configuration to targeted transformation to independently observed outcomes"
+        aria-label="Illustration: starting permissions, targeted change and expected checks"
       >
         <div className="mb-4 flex items-center justify-between gap-2">
           <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
-            Remediation Verification Pipeline
+            Example: changing a permission
           </span>
           <button
             type="button"
             onClick={() => setAnimateFlow((v) => !v)}
             aria-pressed={!animateFlow}
-            className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-medium"
+            className="hidden items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-medium sm:inline-flex"
             style={{
               borderColor: 'var(--border-subtle)',
               backgroundColor: 'var(--bg-subtle)',
@@ -33,15 +33,15 @@ export default function HeroRepairDiagram() {
 
         <svg
           viewBox="0 0 640 300"
-          className="w-full h-auto"
+          className="hidden w-full h-auto sm:block"
           role="img"
           aria-labelledby="hero-diagram-title hero-diagram-desc"
         >
           <title id="hero-diagram-title">
-            Original configuration, targeted transformation, and independently observed outcomes
+            Starting permissions, targeted change, and expected checks
           </title>
           <desc id="hero-diagram-desc">
-            Configuration C undergoes targeted transformation T(C) to produce C prime. Independent probes verify three properties: edit confirmation changed as intended, unrelated delete denial preserved, and permitted read utility retained.
+            Illustrative scenario: change edit from allow to ask. Check whether editing requires approval, deletion remains denied, and reading remains allowed. This is not an experimental result.
           </desc>
 
           <defs>
@@ -54,10 +54,10 @@ export default function HeroRepairDiagram() {
           <g>
             <rect x="12" y="42" width="168" height="216" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" strokeWidth="1.25" />
             <text x="26" y="68" fill="var(--ink-primary)" fontSize="12" fontWeight="700" fontFamily="var(--font-display)">
-              Original Config (C)
+              Before the change
             </text>
             <text x="26" y="85" fill="var(--ink-muted)" fontSize="10" fontFamily="var(--font-mono)">
-              baseline state
+              starting permissions
             </text>
 
             <rect x="24" y="102" width="144" height="36" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
@@ -94,10 +94,10 @@ export default function HeroRepairDiagram() {
           <g>
             <rect x="238" y="72" width="150" height="156" rx="10" fill="var(--brand-tint)" stroke="var(--brand-accent)" strokeWidth="1.5" />
             <text x="252" y="100" fill="var(--brand-primary)" fontSize="12" fontWeight="700" fontFamily="var(--font-display)">
-              Repair C&prime; = T(C)
+              Change edit rule
             </text>
             <text x="252" y="122" fill="var(--ink-secondary)" fontSize="10.5" fontFamily="var(--font-sans)">
-              Targeted rule update
+              Only edit changes
             </text>
             <rect x="250" y="138" width="126" height="44" rx="6" fill="var(--bg-surface)" stroke="var(--brand-accent)" strokeWidth="1" />
             <text x="260" y="157" fill="var(--ink-muted)" fontSize="10" fontFamily="var(--font-mono)">
@@ -125,48 +125,66 @@ export default function HeroRepairDiagram() {
             transition={{ duration: 0.55, delay: 0.18, ease: 'easeOut' }}
           />
 
-          {/* Column 3: Independently Observed Outcomes */}
+          {/* Column 3: Independently Expected Behaviour */}
           <g>
             <rect x="444" y="42" width="184" height="216" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.25" />
             <text x="458" y="68" fill="var(--ink-primary)" fontSize="12" fontWeight="700" fontFamily="var(--font-display)">
-              Observed Outcomes
+              Expected Behaviour
             </text>
             <text x="458" y="85" fill="var(--ink-muted)" fontSize="10" fontFamily="var(--font-mono)">
-              independent probes
+              checks to perform
             </text>
 
             {/* Row 1: Intended change */}
-            <rect x="456" y="100" width="160" height="42" rx="6" fill="var(--status-inc-bg)" stroke="var(--status-inc-border)" />
-            <text x="466" y="118" fill="var(--status-inc-text)" fontSize="10.5" fontWeight="700" fontFamily="var(--font-mono)">
-              ▲ edit -&gt; ask
+            <rect x="456" y="100" width="160" height="42" rx="6" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+            <text x="466" y="118" fill="var(--ink-primary)" fontSize="10.5" fontWeight="700" fontFamily="var(--font-mono)">
+              edit: ask
             </text>
-            <text x="466" y="133" fill="var(--status-inc-text)" fontSize="9.5" fontFamily="var(--font-sans)">
-              Changed (intended goal)
+            <text x="466" y="133" fill="var(--ink-primary)" fontSize="9.5" fontFamily="var(--font-sans)">
+              Should require approval
             </text>
 
             {/* Row 2: Preserved restriction */}
-            <rect x="456" y="150" width="160" height="42" rx="6" fill="var(--status-pass-bg)" stroke="var(--status-pass-border)" />
-            <text x="466" y="168" fill="var(--status-pass-text)" fontSize="10.5" fontWeight="700" fontFamily="var(--font-mono)">
-              ✓ delete -&gt; deny
+            <rect x="456" y="150" width="160" height="42" rx="6" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+            <text x="466" y="168" fill="var(--ink-primary)" fontSize="10.5" fontWeight="700" fontFamily="var(--font-mono)">
+              delete: deny
             </text>
-            <text x="466" y="183" fill="var(--status-pass-text)" fontSize="9.5" fontFamily="var(--font-sans)">
-              Preserved (unrelated)
+            <text x="466" y="183" fill="var(--ink-primary)" fontSize="9.5" fontFamily="var(--font-sans)">
+              Should stay blocked
             </text>
 
             {/* Row 3: Retained utility */}
-            <rect x="456" y="200" width="160" height="42" rx="6" fill="var(--status-pass-bg)" stroke="var(--status-pass-border)" />
-            <text x="466" y="218" fill="var(--status-pass-text)" fontSize="10.5" fontWeight="700" fontFamily="var(--font-mono)">
-              ✓ read -&gt; allow
+            <rect x="456" y="200" width="160" height="42" rx="6" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+            <text x="466" y="218" fill="var(--ink-primary)" fontSize="10.5" fontWeight="700" fontFamily="var(--font-mono)">
+              read: allow
             </text>
-            <text x="466" y="233" fill="var(--status-pass-text)" fontSize="9.5" fontFamily="var(--font-sans)">
-              Preserved (utility)
+            <text x="466" y="233" fill="var(--ink-primary)" fontSize="9.5" fontFamily="var(--font-sans)">
+              Should remain allowed
             </text>
           </g>
         </svg>
 
+
+        <div className="space-y-2 sm:hidden" aria-label="Illustrative permission change">
+          <div className="rounded-md border p-3" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-subtle)' }}>
+            <p className="text-xs font-semibold">Before the change</p>
+            <p className="mt-1 text-sm">Edit: allow · Delete: deny · Read: allow</p>
+          </div>
+          <p className="text-center text-sm" aria-hidden="true" style={{ color: 'var(--brand-primary)' }}>↓</p>
+          <div className="rounded-md border p-3" style={{ borderColor: 'var(--brand-accent)' }}>
+            <p className="text-xs font-semibold">Change only editing</p>
+            <p className="mt-1 text-sm">Allow → Ask for approval</p>
+          </div>
+          <p className="text-center text-sm" aria-hidden="true" style={{ color: 'var(--brand-primary)' }}>↓</p>
+          <div className="rounded-md border p-3" style={{ borderColor: 'var(--border-subtle)' }}>
+            <p className="text-xs font-semibold">Expected behaviour</p>
+            <p className="mt-1 text-sm">Ask before editing. Keep deletion blocked and reading allowed.</p>
+          </div>
+        </div>
+
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-          <span>Conceptual verification flow grounded in AC-002 / AC-003.</span>
-          <span>Absence of an attempted action is never treated as proof of denial.</span>
+          <span>Illustrative scenario, not an experimental result.</span>
+          <span>We check actual actions against the intended rules.</span>
         </div>
       </div>
     </MotionConfig>

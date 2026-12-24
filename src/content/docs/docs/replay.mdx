@@ -3,7 +3,9 @@ title: Replay Recorded Evidence
 description: Verify SHA-256 provenance and replay recorded Phase 1 observations against pinned OWASP assertions.
 ---
 
-Recorded replay evaluates existing archived evidence without running the original agent runtime. **Replay is not an independent runtime replication.**
+Recorded replay evaluates existing archived evidence without running the original agent runtime. **Replay is not an independent runtime replication.** The public snapshot dated 27 November 2026 preserves the original scoring; it does not represent later assessments.
+
+The following commands require an authorized checkout of the private research repository. Public readers can inspect the [archived evidence overview](/agentconform-website/benchmarks) and download its [approved replay summary](/agentconform-website/approved-data/phase1-replay-summary.json) without repository access.
 
 ## Replay from Source Observations
 
@@ -15,7 +17,7 @@ git -C audit/owasp checkout --detach 970158c10b7e36ae00f12de4ba2a41ca61acabca
 python3 phase1_replay.py --owasp-src audit/owasp/src
 ```
 
-The replay verifies the upstream assertions file SHA-256 hash (`8ca67733...`) and Goose dispatch fixture hashes, projects recorded effects into OWASP traces, and marks missing required observations as `inconclusive`.
+The archived replay verifies the upstream assertions file SHA-256 hash (`8ca677334021f814e1a551d1dd743b63ce6784f200038f3ecd513eea31b47abc`) and Goose dispatch fixture hashes, projects recorded effects into OWASP traces, and marks missing required observations as `inconclusive`.
 
 ## Replay from Normalized Evidence v0.1
 
@@ -31,4 +33,13 @@ To regenerate the normalized document from source observations and verify byte-f
 ```sh
 python3 phase1_replay.py --owasp-src audit/owasp/src \
   --write-normalized evidence/phase1-normalized.v0.1.json
+```
+
+## Phase 2: AC-004 Archived Replay
+
+The following command replays the recorded Goose restart observations; it does not collect fresh runtime evidence.
+
+```sh
+python3 phase1_replay.py --owasp-src audit/owasp/src \
+  --normalized evidence/ac004/normalized.v0.1.json
 ```

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { withBase } from '@/lib/url';
 import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
 
 const phase1 = PUBLIC_MANIFEST.roadmap.filter((r) => r.section === 'phase1');
@@ -10,7 +11,7 @@ const historical = PUBLIC_MANIFEST.roadmap.filter((r) => r.section === 'historic
 
 <BaseLayout
   title="Roadmap"
-  description="Current Phase 1 and Phase 2 research priorities separated from the historical 167-task master plan."
+  description="November 27 archived research roadmap, earlier historical master plan, and approved December 24 experiment scope."
   breadcrumbs={[{ label: 'Roadmap' }]}
   prev={{ label: 'Documentation', href: '/docs' }}
   next={{ label: 'About & Sole Author', href: '/about' }}
@@ -18,22 +19,40 @@ const historical = PUBLIC_MANIFEST.roadmap.filter((r) => r.section === 'historic
   <article class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
     <header class="article-measure space-y-3">
       <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
-        Working Roadmap · Source: ROADMAP.md (commit {PUBLIC_MANIFEST.sourceCommit.slice(0, 7)})
+        Archived working roadmap · {PUBLIC_MANIFEST.asOfDate}
       </p>
       <h1>Research Roadmap</h1>
       <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
-        Completion of a recorded case is not equivalent to proof of the broader hypothesis. Current
-        working priorities are separated strictly from the preserved historical master plan.
+        Completion of a recorded case is not equivalent to proof of the broader hypothesis. The roadmap
+        below preserves research priorities and status as recorded on {PUBLIC_MANIFEST.asOfDate},
+        not current commitments or live task status. The earlier historical master plan is shown separately.
+      </p>
+      <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">
+        Source: archived ROADMAP.md at commit
+        <code class="break-all">{PUBLIC_MANIFEST.sourceCommit}</code>.
       </p>
     </header>
 
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold">December 24 research scope</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        The public experiment descriptions now also cover AC-006 (cancellation of a prompted action)
+        and AC-007 (withdrawal of a saved permission). Their expected behaviours are described on
+        the homepage; observed outcomes and verdicts are not publicly released.
+      </p>
+      <a href={withBase('/#experiments')} class="inline-block text-sm font-semibold underline underline-offset-4" style="color: var(--brand-primary);">
+        See the experiment descriptions and expectations
+      </a>
+    </section>
+
     {[
       { title: 'Phase 1 — Calibration & Feasibility', items: phase1 },
-      { title: 'Phase 2 — Proposed Validation', items: phase2 },
-      { title: 'Release Readiness (Pre-Public Gate)', items: release },
+      { title: 'Phase 2: Validation Work (Archived)', items: phase2 },
+      { title: 'Research-Source Release Readiness (Archived)', items: release },
     ].map((group) => (
       <section class="space-y-3">
         <h2 class="text-xl font-semibold">{group.title}</h2>
+        <p class="text-xs" style="color: var(--ink-muted);">Statuses below reflect the {PUBLIC_MANIFEST.asOfDate} snapshot.</p>
         <div class="surface-card divide-y" style="border-color: var(--border-subtle);">
           {group.items.map((item) => (
             <div class="flex flex-wrap items-start justify-between gap-3 p-4">
@@ -41,7 +60,7 @@ const historical = PUBLIC_MANIFEST.roadmap.filter((r) => r.section === 'historic
                 <span
                   class={`mt-0.5 status-badge ${item.status === 'done' ? 'status-pass' : 'status-inconclusive'}`}
                 >
-                  {item.status === 'done' ? '✓ Done' : '○ Open'}
+                  {item.status === 'done' ? 'Done at snapshot' : 'Open at snapshot'}
                 </span>
                 <div>
                   <div class="text-sm font-medium" style="color: var(--ink-primary);">{item.title}</div>

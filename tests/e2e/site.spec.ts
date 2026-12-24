@@ -122,18 +122,39 @@ test.describe('Evidence Dashboard filters, Theme toggle & Command Palette', () =
 });
 
 test.describe('Plain-language homepage', () => {
-  test('presents published experiments and links to evidence without adding new findings', async ({ page }) => {
+  test('explains seven experiment designs without disclosing findings', async ({ page }) => {
     await page.goto(`${BASE}/`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Do AI agents respect the permissions we give them?');
     const experiments = page.locator('#experiments');
-    await expect(experiments.getByRole('article')).toHaveCount(5);
-    await expect(experiments.getByText('What we tested:')).toHaveCount(5);
-    await expect(experiments.getByText('What we found:')).toHaveCount(5);
+    await expect(experiments.getByRole('article')).toHaveCount(7);
+    await expect(experiments.getByText('What we tested', { exact: true })).toHaveCount(7);
+    await expect(experiments.getByText('Expected behaviour', { exact: true })).toHaveCount(7);
+    await expect(experiments.getByText('How we check', { exact: true })).toHaveCount(7);
+    await expect(experiments.locator('[data-experiment-diagram]')).toHaveCount(7);
+    await expect(experiments.getByText(/recorded replay verdicts/i)).toHaveCount(0);
+    await expect(experiments.getByText(/8 pass, 5 fail/i)).toHaveCount(0);
+    await expect(experiments.getByText('View recorded evidence', { exact: true })).toHaveCount(0);
     await expect(page.locator('main .rounded-full')).toHaveCount(0);
-    await experiments.getByRole('link', { name: 'Read AC-004 evidence' }).click();
-    await expect(page.locator('#ac-004')).toBeVisible();
-    await page.goto(`${BASE}/`);
-    await experiments.getByRole('link', { name: 'Read AC-005 evidence' }).click();
-    await expect(page.locator('#ac-005')).toBeVisible();
+    await experiments.getByRole('link', { name: 'Read the research methodology' }).click();
+    await expect(page).toHaveURL(/methodology\/?$/);
   });
+});
+
+test('search discovers AC-006 and AC-007 and restores keyboard focus', async ({ page }) => {
+  await page.goto(`${BASE}/`);
+  const search = page.getByRole('button', { name: /^Search$/i });
+  await search.focus();
+  await search.press('Enter');
+  const dialog = page.getByRole('dialog', { name: /Search approved AgentConform pages/i });
+  await expect(dialog.getByLabel('Search approved pages')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(search).toBeFocused();
+  for (const id of ['006', '007']) {
+    await search.click();
+    await dialog.getByLabel('Search approved pages').fill('AC-' + id);
+    await dialog.getByRole('link', { name: new RegExp('AC-' + id) }).click();
+    await expect(page).toHaveURL(new RegExp('#ac-' + id + '$'));
+    await expect(page.locator('#ac-' + id)).toBeVisible();
+  }
 });

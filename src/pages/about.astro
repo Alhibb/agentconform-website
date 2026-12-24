@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { withBase } from '@/lib/url';
 import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
 ---
 
@@ -17,8 +18,9 @@ import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
       </p>
       <h1>About AgentConform</h1>
       <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
-        AgentConform is an independent research project investigating configuration-induced semantic
-        permission drift and security remediation correctness in autonomous coding agents.
+        AgentConform is an independent research project testing what happens when someone changes an AI
+        coding agent’s permissions. Controlled experiments check whether the intended change takes effect, unrelated restrictions
+        remain in place, and legitimate work remains possible. The project is early research, not a security certification.
       </p>
     </header>
 
@@ -39,12 +41,24 @@ import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
         ).
       </p>
       <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
-        AgentConform is conducted independently without institutional endorsement, commercial backing, or
-        external certification authority. Its strategic direction is{' '}
+        AgentConform is conducted independently and does not claim institutional endorsement or security
+        certification. Its strategic direction is{' '}
         <strong>{PUBLIC_MANIFEST.strategy}</strong>: contributing reproducible repair cases, agent-specific
         collectors, and a versioned evidence projection layer while reusing existing upstream assertion
         engines such as the OWASP Agent Security Regression Harness.
       </p>
+    </section>
+
+    <section class="surface-card p-6 space-y-3">
+      <h2 class="text-lg font-semibold">Public Research Scope</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        The published evidence for AC-001 through AC-005 preserves the {PUBLIC_MANIFEST.asOfDate} archive
+        under its original scoring rules. It is not a live record of all research activity.
+        AC-006 and AC-007 describe their test purpose and expected behaviour only; their findings remain private.
+      </p>
+      <a href={withBase('/#experiments')} class="inline-block text-sm font-semibold underline underline-offset-4" style="color: var(--brand-primary);">
+        Explore all seven experiments
+      </a>
     </section>
 
     <section class="surface-card p-6 space-y-3" style="background-color: var(--bg-subtle);">

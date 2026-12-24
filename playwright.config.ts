@@ -12,19 +12,19 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   webServer: {
-    command: 'ASTRO_TELEMETRY_DISABLED=1 npx astro preview --host 127.0.0.1 --port 4321',
-    url: 'http://127.0.0.1:4321',
+    command: 'ASTRO_TELEMETRY_DISABLED=1 pnpm exec astro preview --host 127.0.0.1 --port 4321',
+    url: 'http://127.0.0.1:4321/agentconform-website/',
     reuseExistingServer: !process.env.CI,
     timeout: 60000,
   },
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'], channel: 'chrome' },
+      use: { ...devices['Desktop Chrome'] },
     },
     {
       name: 'mobile-chrome',
-      use: { ...devices['Pixel 7'], channel: 'chrome' },
+      use: { ...devices['Pixel 7'] },
     },
   ],
 });

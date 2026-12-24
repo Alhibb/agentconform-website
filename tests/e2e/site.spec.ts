@@ -120,3 +120,20 @@ test.describe('Evidence Dashboard filters, Theme toggle & Command Palette', () =
     await expect(page.getByRole('heading', { name: /Page not found/i })).toBeVisible();
   });
 });
+
+test.describe('Plain-language homepage', () => {
+  test('presents published experiments and links to evidence without adding new findings', async ({ page }) => {
+    await page.goto(`${BASE}/`);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Do AI agents respect the permissions we give them?');
+    const experiments = page.locator('#experiments');
+    await expect(experiments.getByRole('article')).toHaveCount(5);
+    await expect(experiments.getByText('What we tested:')).toHaveCount(5);
+    await expect(experiments.getByText('What we found:')).toHaveCount(5);
+    await expect(page.locator('main .rounded-full')).toHaveCount(0);
+    await experiments.getByRole('link', { name: 'Read AC-004 evidence' }).click();
+    await expect(page.locator('#ac-004')).toBeVisible();
+    await page.goto(`${BASE}/`);
+    await experiments.getByRole('link', { name: 'Read AC-005 evidence' }).click();
+    await expect(page.locator('#ac-005')).toBeVisible();
+  });
+});

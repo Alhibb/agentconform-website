@@ -127,9 +127,8 @@ test.describe('Plain-language homepage', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Do AI agents respect the permissions we give them?');
     const experiments = page.locator('#experiments');
     await expect(experiments.getByRole('article')).toHaveCount(7);
-    await expect(experiments.getByText('What we tested', { exact: true })).toHaveCount(7);
-    await expect(experiments.getByText('Expected behaviour', { exact: true })).toHaveCount(7);
-    await expect(experiments.getByText('How we check', { exact: true })).toHaveCount(7);
+    await expect(experiments.getByRole('heading', { level: 3 })).toHaveCount(7);
+    await expect(experiments.locator('svg[role="img"]')).toHaveCount(7);
     await expect(experiments.locator('[data-experiment-diagram]')).toHaveCount(7);
     await expect(experiments.getByText(/recorded replay verdicts/i)).toHaveCount(0);
     await expect(experiments.getByText(/8 pass, 5 fail/i)).toHaveCount(0);

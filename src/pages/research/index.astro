@@ -44,6 +44,10 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
         equivalent prior work already covers this workflow or measured effort does not improve, the
         hypothesis must be narrowed or rejected.
       </p>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        AC-005 measured implementation size, not engineering time. Reduced engineering effort remains
+        a hypothesis and has not been established by the archived experiments.
+      </p>
     </section>
 
     <!-- Historical Research Questions -->
@@ -126,9 +130,13 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
         </a>
         <a href={withBase('/benchmarks')} class="surface-card p-4 hover:border-[var(--brand-accent)] transition-colors">
           <div class="text-xs font-mono" style="color: var(--brand-primary);">3. Evidence Corpus</div>
-          <div class="mt-1 text-sm font-semibold">Recorded Cases AC-001–003</div>
+          <div class="mt-1 text-sm font-semibold">Public evidence AC-001–005</div>
         </a>
       </div>
+      <p class="text-sm" style="color: var(--ink-secondary);">
+        The <a href={withBase('/#experiments')} class="underline" style="color: var(--brand-primary);">experiment overview</a>
+        also describes what AC-006 and AC-007 test and their expected behaviour. Their results and underlying evidence remain private.
+      </p>
     </section>
   </article>
 </BaseLayout>

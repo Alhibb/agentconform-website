@@ -3,7 +3,7 @@ title: Runtime Reproduction
 description: Collect fresh runtime observations in an isolated Linux x86-64 laboratory.
 ---
 
-Run all commands from the repository root inside an authorized, disposable Linux x86-64 lab with Bubblewrap and nested user namespaces enabled.
+Run these commands only from an authorized checkout of the private research repository inside a disposable Linux x86-64 laboratory with Bubblewrap and nested user namespaces enabled. These are documented procedures for the archived public cases (27 November 2026); they require private source and runtime artifacts that are not available through this website.
 
 ## Phase 1 Runtime Commands
 
@@ -25,11 +25,18 @@ python3 runner.py goose --toolchain "$(rustup run 1.99.0 rustc --print sysroot)"
 
 Goose preparation fetches locked dependencies over the network. The Goose runtime tests execute offline. Codex AC-003 reuses the verified Codex `0.167.0` binary cached by AC-001 with a scripted provider on isolated loopback.
 
-## Phase 2 Extensions (AC-004 & AC-005)
+## Phase 2: AC-005 (Codex Approval & Integration Comparison)
 
-- **AC-004 (Goose restart):** `python3 phase1_replay.py --owasp-src audit/owasp/src --normalized evidence/ac004/normalized.v0.1.json`
-- **AC-005 (Codex approval & integration comparison):**
-  ```sh
-  python3 ac005_fifo_pilot.py --runtime "$PWD"
-  python3 ac005_collect.py --runtime "$PWD" --pilot-summary <pilot-run>/summary.json
-  ```
+Run the FIFO pilot first. It prints the generated `summary.json` path when it finishes. Enter the complete path printed by the pilot when prompted below; the collector receives that file as its `--pilot-summary` argument. Stop if the pilot fails.
+
+```sh
+if python3 ac005_fifo_pilot.py --runtime "$PWD"; then
+  printf "Enter the successful pilot summary.json path: "
+  read -r PILOT_SUMMARY
+  if [ -f "$PILOT_SUMMARY" ]; then
+    python3 ac005_collect.py --runtime "$PWD" --pilot-summary "$PILOT_SUMMARY"
+  fi
+fi
+```
+
+For AC-004, see the [archived replay instructions](/agentconform-website/docs/replay#phase-2-ac-004-archived-replay) rather than treating replay as fresh runtime reproduction.

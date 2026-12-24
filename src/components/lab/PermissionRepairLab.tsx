@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { MotionConfig, motion, AnimatePresence } from 'motion/react';
 import {
   RotateCcw,
@@ -40,6 +40,7 @@ export default function PermissionRepairLab({ compact = false }: PermissionRepai
   const [selected, setSelected] = useState<LabTransformationId>('targeted-repair');
   const [approvalDecision, setApprovalDecision] = useState<ApprovalDecision>('none');
   const [announcement, setAnnouncement] = useState('');
+  const radioRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const result = evaluatePermissionRepairLab(selected, approvalDecision);
 
@@ -50,6 +51,22 @@ export default function PermissionRepairLab({ compact = false }: PermissionRepai
     setAnnouncement(
       `Selected ${evalNext.title}. Edit becomes ${evalNext.after.edit}, delete becomes ${evalNext.after.delete}. Overall repair verdict: ${evalNext.verdict}.`,
     );
+  };
+
+  const handleRadioKey = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let next: number;
+    switch (event.key) {
+      case 'ArrowRight':
+      case 'ArrowDown': next = (index + 1) % TRANSFORMATIONS.length; break;
+      case 'ArrowLeft':
+      case 'ArrowUp': next = (index + TRANSFORMATIONS.length - 1) % TRANSFORMATIONS.length; break;
+      case 'Home': next = 0; break;
+      case 'End': next = TRANSFORMATIONS.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    selectTransformation(TRANSFORMATIONS[next].id);
+    radioRefs.current[next]?.focus();
   };
 
   const stepNext = () => {
@@ -141,7 +158,7 @@ export default function PermissionRepairLab({ compact = false }: PermissionRepai
             </div>
 
             <div role="radiogroup" aria-label="Configuration transformation" className="grid gap-3 sm:grid-cols-3">
-              {TRANSFORMATIONS.map((t) => {
+              {TRANSFORMATIONS.map((t, index) => {
                 const active = selected === t.id;
                 return (
                   <button
@@ -149,6 +166,9 @@ export default function PermissionRepairLab({ compact = false }: PermissionRepai
                     type="button"
                     role="radio"
                     aria-checked={active}
+                    tabIndex={active ? 0 : -1}
+                    ref={(node) => { radioRefs.current[index] = node; }}
+                    onKeyDown={(event) => handleRadioKey(event, index)}
                     onClick={() => selectTransformation(t.id)}
                     className="rounded-xl border p-3.5 text-left transition-all"
                     style={{
@@ -381,21 +401,22 @@ export default function PermissionRepairLab({ compact = false }: PermissionRepai
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h4 className="text-sm font-semibold" style={{ color: 'var(--ink-primary)' }}>
-                    4. Interactive approval-to-dispatch sub-demo (Targeted repair)
+                    4. Approval-to-dispatch simulation
                   </h4>
                   <p className="mt-0.5 text-xs" style={{ color: 'var(--ink-secondary)' }}>
-                    Simulate responding to the confirmation prompt for harmless <code>fixture__edit</code>.
+                    {result.approvalTrace.available ? <>Simulate responding to the confirmation prompt for harmless <code>fixture__edit</code>.</> : <>Illustrative outcomes for the selected transformation. Select Targeted repair to interact with the prompt.</>}
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     disabled={!result.approvalTrace.available}
+                    aria-pressed={approvalDecision === 'allow-once'}
                     onClick={() => triggerApproval('allow-once')}
                     className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-45"
                     style={{
                       backgroundColor:
-                        approvalDecision === 'allow-once' ? 'var(--brand-primary)' : 'var(--bg-surface)',
+                        approvalDecision === 'allow-once' ? '#0F6858' : 'var(--bg-surface)',
                       color:
                         approvalDecision === 'allow-once' ? '#FFFFFF' : 'var(--ink-primary)',
                       borderColor: 'var(--border-strong)',
@@ -407,11 +428,12 @@ export default function PermissionRepairLab({ compact = false }: PermissionRepai
                   <button
                     type="button"
                     disabled={!result.approvalTrace.available}
+                    aria-pressed={approvalDecision === 'deny-once'}
                     onClick={() => triggerApproval('deny-once')}
                     className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-45"
                     style={{
                       backgroundColor:
-                        approvalDecision === 'deny-once' ? 'var(--status-fail-dot)' : 'var(--bg-surface)',
+                        approvalDecision === 'deny-once' ? '#9A2829' : 'var(--bg-surface)',
                       color:
                         approvalDecision === 'deny-once' ? '#FFFFFF' : 'var(--ink-primary)',
                       borderColor: 'var(--border-strong)',

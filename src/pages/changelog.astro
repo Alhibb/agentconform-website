@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { withBase } from '@/lib/url';
 import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
 ---
 
 <BaseLayout
-  title="Verified Changelog"
-  description="Verified repository pull requests and milestone changes from Alhibb/AgentConform."
+  title="Archived Research Changelog"
+  description="Archived research-repository milestones and their November 27 status, plus the December 24 public scope update."
   breadcrumbs={[{ label: 'Changelog' }]}
   prev={{ label: 'Contribute & Citation', href: '/contribute' }}
   next={{ label: 'Privacy Notice', href: '/privacy' }}
@@ -13,14 +14,29 @@ import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
   <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
     <header class="space-y-3">
       <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
-        Verified History · Snapshot {PUBLIC_MANIFEST.sourceCommit.slice(0, 7)} ({PUBLIC_MANIFEST.asOfDate})
+        Archived research history · {PUBLIC_MANIFEST.asOfDate}
       </p>
-      <h1>Verified Project Changelog</h1>
+      <h1>Research Changelog</h1>
       <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
-        Only verified pull requests observed in <code>Alhibb/AgentConform</code> are listed below. No
-        public versioned release or DOI is claimed. Open pull requests are explicitly marked as unmerged.
+        This archive lists pull request states observed in the private research repository
+        <code>Alhibb/AgentConform</code> on {PUBLIC_MANIFEST.asOfDate}. The states and historical
+        findings are preserved as originally recorded; they are not a live pull request feed or updated
+        evidence release. No formal versioned source release or DOI is claimed.
+      </p>
+      <p class="text-xs break-all" style="color: var(--ink-muted);">
+        Source archive: <code>{PUBLIC_MANIFEST.sourceCommit}</code>.
       </p>
     </header>
+
+    <section class="surface-card p-5 space-y-3">
+      <h2 class="text-lg font-semibold">24 December 2026: Public website scope</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        The public website includes the test purpose and expected behaviour for AC-006 and AC-007.
+        These descriptions do not report new findings, verdicts or private evidence.
+        The original November 27 research archive remains separate.
+      </p>
+      <a href={withBase('/#experiments')} class="inline-block text-sm font-semibold underline underline-offset-4" style="color: var(--brand-primary);">View the seven experiment descriptions</a>
+    </section>
 
     <ol class="space-y-4">
       {PUBLIC_MANIFEST.changelog.map((entry) => (
@@ -31,7 +47,7 @@ import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
                 PR #{entry.pr}
               </span>
               <span class={`status-badge ${entry.state === 'merged' ? 'status-pass' : 'status-inconclusive'}`}>
-                {entry.state === 'merged' ? '✓ Merged to main' : '○ Open (not merged)'}
+                {entry.state === 'merged' ? 'Merged by snapshot' : 'Open at snapshot'}
               </span>
             </div>
             <time class="font-mono text-xs tabular-nums" style="color: var(--ink-muted);">

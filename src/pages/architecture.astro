@@ -28,7 +28,7 @@ import FiveLayerExplorer from '@/components/research/FiveLayerExplorer';
       <h2>1. Interactive Five-Layer Authorization Explorer</h2>
       <p class="text-sm" style="color: var(--ink-secondary);">
         Select any layer below to inspect its definition, associated drift class, and grounding in the
-        Phase 1 corpus.
+        published evidence.
       </p>
       <FiveLayerExplorer client:load />
     </section>
@@ -37,7 +37,7 @@ import FiveLayerExplorer from '@/components/research/FiveLayerExplorer';
     <section class="space-y-4">
       <h2>2. Runtime Collection &amp; Recorded Replay Pipeline</h2>
       <p class="text-sm" style="color: var(--ink-secondary);">
-        Reconstructed documentation of the current repository workflow (<code>docs/architecture.md</code>).
+        Reconstructed documentation of the published AC-001 through AC-005 evidence snapshot (<code>docs/architecture.md</code>).
         Labels describe logical components, not a hosted service or public plugin API.
       </p>
 
@@ -95,18 +95,18 @@ import FiveLayerExplorer from '@/components/research/FiveLayerExplorer';
           <line x1="747" y1="110" x2="780" y2="110" stroke="var(--brand-accent)" stroke-width="2" marker-end="url(#arch-arrow)" />
 
           <!-- Stage 5 -->
-          <rect x="786" y="55" width="124" height="110" rx="10" fill="var(--status-pass-bg)" stroke="var(--status-pass-border)" />
-          <text x="798" y="84" fill="var(--status-pass-text)" font-size="10" font-weight="700" font-family="var(--font-mono)">STAGE 5</text>
-          <text x="798" y="106" fill="var(--status-pass-text)" font-size="12" font-weight="700" font-family="var(--font-display)">Evidence-Aware</text>
-          <text x="798" y="124" fill="var(--status-pass-text)" font-size="12" font-weight="700" font-family="var(--font-display)">Verdict V(G)</text>
-          <text x="798" y="148" fill="var(--status-pass-text)" font-size="10" font-family="var(--font-mono)">pass|fail|inc.</text>
+          <rect x="786" y="55" width="124" height="110" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+          <text x="798" y="84" fill="var(--ink-primary)" font-size="10" font-weight="700" font-family="var(--font-mono)">STAGE 5</text>
+          <text x="798" y="106" fill="var(--ink-primary)" font-size="12" font-weight="700" font-family="var(--font-display)">Evidence-Aware</text>
+          <text x="798" y="124" fill="var(--ink-primary)" font-size="12" font-weight="700" font-family="var(--font-display)">Verdict V(G)</text>
+          <text x="798" y="148" fill="var(--ink-primary)" font-size="10" font-family="var(--font-mono)">pass / fail / inc.</text>
         </svg>
       </div>
     </section>
 
     <!-- Repository Component Map -->
     <section class="space-y-4">
-      <h2>3. Repository Component Map</h2>
+      <h2>3. Published Evidence Component Map (AC-001–AC-005)</h2>
       <div class="overflow-x-auto surface-card">
         <table class="w-full text-left text-xs sm:text-sm">
           <thead style="background-color: var(--bg-subtle); color: var(--ink-secondary);">

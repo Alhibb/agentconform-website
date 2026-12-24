@@ -3,7 +3,7 @@ title: Evidence Schema v0.1
 description: Structure and validation rules for AgentConform evidence-v0.1.schema.json.
 ---
 
-The versioned JSON Schema (`evidence/evidence-v0.1.schema.json`) defines the normalized input consumed by the pinned OWASP replay. `evidence/phase1-normalized.v0.1.json` contains 15 comparisons derived from AC-001, AC-002, and AC-003.
+The versioned JSON Schema (`evidence/evidence-v0.1.schema.json`) defines the normalized input consumed by the pinned OWASP replay. In the archived 27 November 2026 snapshot, `evidence/phase1-normalized.v0.1.json` contains 15 comparisons derived from AC-001, AC-002, and AC-003. These files are in the access-restricted research repository; the public site publishes an approved summary rather than the source artifacts.
 
 ## Core Fields
 
@@ -20,4 +20,4 @@ The versioned JSON Schema (`evidence/evidence-v0.1.schema.json`) defines the nor
 
 ## Verdict Precedence
 
-A confirmed violation (`false`) takes precedence over missing evidence (`null`). When all available OWASP assertions pass but a required check is `null` (such as AC-001 interactive approval), the final repair verdict is `inconclusive`. Empty or invalid specifications never pass vacuously.
+Under the archived v0.1 scoring, a confirmed violation (`false`) takes precedence over missing evidence (`null`). When all available OWASP assertions pass but a required check is `null` (such as AC-001 interactive approval), the final repair verdict is `inconclusive`. Empty or invalid specifications never pass vacuously.

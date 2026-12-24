@@ -33,16 +33,21 @@ const NAV_GROUPS = [
   {
     label: 'Evidence',
     items: [
-      { label: 'Evidence Corpus', href: '/benchmarks', desc: 'Phase 1 snapshot & Phase 2 updates' },
-      { label: 'AC-001 · Codex Config', href: '/cases/ac-001', desc: '0 pass / 1 fail / 2 inconclusive' },
-      { label: 'AC-002 · Goose Dispatch', href: '/cases/ac-002', desc: '2 pass / 4 fail · 10 dispatch records' },
-      { label: 'AC-003 · Codex Approval', href: '/cases/ac-003', desc: '6 pass · fresh app-server cases' },
+      { label: 'Experiments', href: '/#experiments', desc: 'Seven experiment summaries' },
+      { label: 'Evidence Corpus', href: '/benchmarks', desc: 'November 2026 archived evidence' },
+      { label: 'AC-001 · Codex Config', href: '/cases/ac-001', desc: 'Archived configuration repair' },
+      { label: 'AC-002 · Goose Dispatch', href: '/cases/ac-002', desc: 'Archived saved-permission checks' },
+      { label: 'AC-003 · Codex Approval', href: '/cases/ac-003', desc: 'Archived approval and dispatch checks' },
+      { label: 'AC-004 · Goose Restart', href: '/benchmarks#ac-004', desc: 'Archived restart validation' },
+      { label: 'AC-005 · Codex Reproduction', href: '/benchmarks#ac-005', desc: 'Archived approval and reproduction' },
+      { label: 'AC-006 · Cancellation', href: '/#ac-006', desc: 'Test purpose and expected behaviour' },
+      { label: 'AC-007 · Permission Change', href: '/#ac-007', desc: 'Test purpose and expected behaviour' },
     ],
   },
   {
     label: 'Project',
     items: [
-      { label: 'Roadmap', href: '/roadmap', desc: 'Current priorities vs historical plan' },
+      { label: 'Roadmap', href: '/roadmap', desc: 'Archived research priorities and follow-up scope' },
       { label: 'About', href: '/about', desc: 'Sole author & independent mission' },
       { label: 'Contribute', href: '/contribute', desc: 'Workflow, disclosure & citation' },
       { label: 'Changelog', href: '/changelog', desc: 'Verified repository milestones' },
@@ -50,14 +55,47 @@ const NAV_GROUPS = [
   },
 ];
 
+function normalizePath(path: string) {
+  return path.replace(/\/$/, '') || '/';
+}
+
+type Modal = 'search' | 'navigation';
+
 export default function Header({ currentPath }: HeaderProps) {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
+  const [activeModal, setActiveModal] = useState<Modal | null>(null);
+  const mobileOpen = activeModal === 'navigation';
+  const searchOpen = activeModal === 'search';
   const [query, setQuery] = useState('');
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const mobileCloseRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+  const current = normalizePath(currentPath);
+
+  const isCurrentPage = (href: string) =>
+    !href.includes('#') && current === normalizePath(withBase(href));
+
+  const isCurrentSection = (href: string) => {
+    if (href.includes('#')) return false;
+    const path = normalizePath(withBase(href));
+    return current === path || current.startsWith(path + '/');
+  };
+
+  const openModal = (modal: Modal) => {
+    if (!activeModal) returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (modal === 'search') setQuery('');
+    setOpenDropdown(null);
+    setActiveModal(modal);
+  };
+
+  const closeModal = () => setActiveModal(null);
+  const closeForNavigation = () => {
+    returnFocusRef.current = null;
+    closeModal();
+  };
 
   useEffect(() => {
     const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -68,30 +106,78 @@ export default function Header({ currentPath }: HeaderProps) {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setSearchOpen((prev) => !prev);
+        if (activeModal === 'search') closeModal();
+        else openModal('search');
       } else if (e.key === 'Escape') {
-        setSearchOpen(false);
-        setMobileOpen(false);
-        setOpenDropdown(null);
+        if (activeModal) {
+          e.preventDefault();
+          closeModal();
+        } else if (openDropdown) {
+          setOpenDropdown(null);
+          const trigger = document.getElementById('nav-disclosure-' + openDropdown.toLowerCase());
+          trigger?.focus();
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [activeModal, openDropdown]);
 
   useEffect(() => {
-    if (searchOpen) {
-      setTimeout(() => searchInputRef.current?.focus(), 20);
-    } else {
-      setQuery('');
+    if (!activeModal) {
+      const target = returnFocusRef.current;
+      returnFocusRef.current = null;
+      if (target?.isConnected && target.getClientRects().length > 0) target.focus({ preventScroll: true });
+      return;
     }
-  }, [searchOpen]);
 
-  useEffect(() => {
-    if (mobileOpen) {
-      setTimeout(() => mobileCloseRef.current?.focus(), 20);
-    }
-  }, [mobileOpen]);
+    // Keep modal focus and screen-reader traversal inside the active dialog.
+    const background = [
+      headerRef.current,
+      ...document.querySelectorAll<HTMLElement>('main, footer, .skip-link'),
+    ].filter((element): element is HTMLElement => element !== null);
+    const saved = background.map((element) => ({ element, inert: element.inert }));
+    background.forEach((element) => { element.inert = true; });
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const focusTimer = window.requestAnimationFrame(() => {
+      (activeModal === 'search' ? searchInputRef.current : mobileCloseRef.current)?.focus();
+    });
+    const trapTab = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const controls = [...dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )].filter((element) => element.getClientRects().length > 0);
+      if (controls.length === 0) return;
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      const outside = !dialogRef.current.contains(document.activeElement);
+      if (e.shiftKey && (outside || document.activeElement === first)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (outside || document.activeElement === last)) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', trapTab);
+
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const onResize = () => {
+      if (activeModal === 'navigation' && desktop.matches) closeModal();
+    };
+    desktop.addEventListener('change', onResize);
+    onResize();
+
+    return () => {
+      window.cancelAnimationFrame(focusTimer);
+      document.removeEventListener('keydown', trapTab);
+      desktop.removeEventListener('change', onResize);
+      saved.forEach(({ element, inert }) => { element.inert = inert; });
+      document.body.style.overflow = overflow;
+    };
+  }, [activeModal]);
 
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
@@ -117,6 +203,7 @@ export default function Header({ currentPath }: HeaderProps) {
   return (
     <>
       <header
+        ref={headerRef}
         className="sticky top-0 z-40 border-b backdrop-blur-md no-print"
         style={{
           backgroundColor: 'color-mix(in srgb, var(--bg-surface) 88%, transparent)',
@@ -128,6 +215,7 @@ export default function Header({ currentPath }: HeaderProps) {
             href={withBase('/')}
             className="flex items-center gap-2 rounded-md focus-visible:outline-2"
             aria-label="AgentConform home"
+            aria-current={isCurrentPage('/') ? 'page' : undefined}
           >
             <img
               src={withBase('/approved-assets/AgentConform.svg')}
@@ -149,17 +237,22 @@ export default function Header({ currentPath }: HeaderProps) {
           <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
             {NAV_GROUPS.map((group) => {
               const isOpen = openDropdown === group.label;
-              const groupActive = group.items.some((item) => currentPath.startsWith(withBase(item.href)));
+              const groupActive = group.items.some((item) => isCurrentSection(item.href));
               return (
                 <div
                   key={group.label}
                   className="relative"
-                  onMouseEnter={() => setOpenDropdown(group.label)}
-                  onMouseLeave={() => setOpenDropdown(null)}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                      setOpenDropdown((open) => open === group.label ? null : open);
+                    }
+                  }}
                 >
                   <button
                     type="button"
+                    id={'nav-disclosure-' + group.label.toLowerCase()}
                     aria-expanded={isOpen}
+                    aria-controls={isOpen ? 'nav-links-' + group.label.toLowerCase() : undefined}
                     onClick={() => setOpenDropdown(isOpen ? null : group.label)}
                     className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors"
                     style={{
@@ -177,10 +270,10 @@ export default function Header({ currentPath }: HeaderProps) {
                   {isOpen && (
                     <div
                       className="absolute left-0 top-full pt-1.5 w-72"
-                      role="menu"
+                      id={'nav-links-' + group.label.toLowerCase()}
                     >
                       <div
-                        className="rounded-xl border p-2"
+                        className="max-h-[70vh] overflow-y-auto rounded-xl border p-2"
                         style={{
                           backgroundColor: 'var(--bg-surface)',
                           borderColor: 'var(--border-subtle)',
@@ -191,14 +284,15 @@ export default function Header({ currentPath }: HeaderProps) {
                           <a
                             key={item.href}
                             href={withBase(item.href)}
-                            role="menuitem"
+                            aria-current={isCurrentPage(item.href) ? 'page' : undefined}
+                            onClick={() => setOpenDropdown(null)}
                             className="block rounded-lg px-3 py-2 transition-colors hover:bg-[var(--bg-subtle)]"
                           >
                             <div
                               className="text-sm font-medium"
                               style={{
                                 color:
-                                  currentPath === withBase(item.href)
+                                  isCurrentPage(item.href)
                                     ? 'var(--brand-primary)'
                                     : 'var(--ink-primary)',
                               }}
@@ -219,9 +313,10 @@ export default function Header({ currentPath }: HeaderProps) {
 
             <a
               href={withBase('/lab')}
+              aria-current={isCurrentPage('/lab') ? 'page' : undefined}
               className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-[var(--bg-subtle)]"
               style={{
-                color: currentPath === withBase('/lab') ? 'var(--brand-primary)' : 'var(--ink-secondary)',
+                color: isCurrentPage('/lab') ? 'var(--brand-primary)' : 'var(--ink-secondary)',
               }}
             >
               <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
@@ -230,9 +325,10 @@ export default function Header({ currentPath }: HeaderProps) {
 
             <a
               href={withBase('/docs')}
+              aria-current={isCurrentPage('/docs') ? 'page' : undefined}
               className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-[var(--bg-subtle)]"
               style={{
-                color: currentPath.startsWith(withBase('/docs')) ? 'var(--brand-primary)' : 'var(--ink-secondary)',
+                color: isCurrentSection('/docs') ? 'var(--brand-primary)' : 'var(--ink-secondary)',
               }}
             >
               <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
@@ -244,7 +340,8 @@ export default function Header({ currentPath }: HeaderProps) {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => setSearchOpen(true)}
+              onClick={() => openModal('search')}
+              aria-haspopup="dialog"
               aria-keyshortcuts="Control+K Meta+K"
               className="inline-flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors hover:border-[var(--border-strong)]"
               style={{
@@ -302,10 +399,11 @@ export default function Header({ currentPath }: HeaderProps) {
 
             <button
               type="button"
-              onClick={() => setMobileOpen(true)}
+              onClick={() => openModal('navigation')}
               aria-label="Open navigation menu"
+              aria-haspopup="dialog"
               aria-expanded={mobileOpen}
-              aria-controls="mobile-nav-drawer"
+              aria-controls={mobileOpen ? 'mobile-nav-drawer' : undefined}
               className="inline-flex h-9 w-9 items-center justify-center rounded-lg border lg:hidden"
               style={{
                 borderColor: 'var(--border-subtle)',
@@ -323,6 +421,7 @@ export default function Header({ currentPath }: HeaderProps) {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
@@ -330,7 +429,7 @@ export default function Header({ currentPath }: HeaderProps) {
         >
           <div
             className="fixed inset-0 bg-black/50 backdrop-blur-xs"
-            onClick={() => setMobileOpen(false)}
+            onClick={closeModal}
             aria-hidden="true"
           />
           <div
@@ -347,7 +446,7 @@ export default function Header({ currentPath }: HeaderProps) {
               <button
                 ref={mobileCloseRef}
                 type="button"
-                onClick={() => setMobileOpen(false)}
+                onClick={closeModal}
                 aria-label="Close navigation menu"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-lg border"
                 style={{ borderColor: 'var(--border-subtle)', color: 'var(--ink-primary)' }}
@@ -360,7 +459,8 @@ export default function Header({ currentPath }: HeaderProps) {
               <div className="flex flex-col gap-1">
                 <a
                   href={withBase('/lab')}
-                  onClick={() => setMobileOpen(false)}
+                  aria-current={isCurrentPage('/lab') ? 'page' : undefined}
+                  onClick={closeForNavigation}
                   className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold"
                   style={{ backgroundColor: 'var(--brand-tint)', color: 'var(--brand-primary)' }}
                 >
@@ -369,7 +469,8 @@ export default function Header({ currentPath }: HeaderProps) {
                 </a>
                 <a
                   href={withBase('/docs')}
-                  onClick={() => setMobileOpen(false)}
+                  aria-current={isCurrentPage('/docs') ? 'page' : undefined}
+                  onClick={closeForNavigation}
                   className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium hover:bg-[var(--bg-subtle)]"
                   style={{ color: 'var(--ink-primary)' }}
                 >
@@ -391,11 +492,12 @@ export default function Header({ currentPath }: HeaderProps) {
                       <a
                         key={item.href}
                         href={withBase(item.href)}
-                        onClick={() => setMobileOpen(false)}
+                        aria-current={isCurrentPage(item.href) ? 'page' : undefined}
+                        onClick={closeForNavigation}
                         className="block rounded-lg px-3 py-2 text-sm transition-colors hover:bg-[var(--bg-subtle)]"
                         style={{
                           color:
-                            currentPath === withBase(item.href)
+                            isCurrentPage(item.href)
                               ? 'var(--brand-primary)'
                               : 'var(--ink-primary)',
                         }}
@@ -414,18 +516,19 @@ export default function Header({ currentPath }: HeaderProps) {
       {/* Command Palette Search Modal */}
       {searchOpen && (
         <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label="Search approved AgentConform pages"
-          className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-20 sm:pt-28"
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto px-4 py-4 sm:py-10 lg:py-20"
         >
           <div
             className="fixed inset-0 bg-black/50 backdrop-blur-xs"
-            onClick={() => setSearchOpen(false)}
+            onClick={closeModal}
             aria-hidden="true"
           />
           <div
-            className="relative z-10 w-full max-w-xl overflow-hidden rounded-xl border"
+            className="relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-xl flex-col overflow-hidden rounded-xl border sm:max-h-[calc(100dvh-5rem)] lg:max-h-[calc(100dvh-10rem)]"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-strong)',
@@ -433,7 +536,7 @@ export default function Header({ currentPath }: HeaderProps) {
             }}
           >
             <div
-              className="flex items-center gap-3 border-b px-4 py-3"
+              className="flex shrink-0 items-center gap-3 border-b px-4 py-3"
               style={{ borderColor: 'var(--border-subtle)' }}
             >
               <Search className="h-4 w-4 shrink-0" style={{ color: 'var(--ink-muted)' }} aria-hidden="true" />
@@ -442,14 +545,14 @@ export default function Header({ currentPath }: HeaderProps) {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search approved pages, cases (AC-001–AC-003), equations, docs..."
+                placeholder="Search approved pages, experiments (AC-001–AC-007), equations, docs..."
                 aria-label="Search approved pages"
                 className="w-full bg-transparent text-sm outline-none"
                 style={{ color: 'var(--ink-primary)' }}
               />
               <button
                 type="button"
-                onClick={() => setSearchOpen(false)}
+                onClick={closeModal}
                 aria-label="Close search"
                 className="rounded px-1.5 py-0.5 text-xs"
                 style={{ color: 'var(--ink-muted)', backgroundColor: 'var(--bg-subtle)' }}
@@ -458,7 +561,7 @@ export default function Header({ currentPath }: HeaderProps) {
               </button>
             </div>
 
-            <div className="max-h-80 overflow-y-auto p-2">
+            <div className="min-h-0 max-h-80 flex-1 overflow-y-auto p-2">
               {filteredResults.length === 0 ? (
                 <p className="px-3 py-6 text-center text-sm" style={{ color: 'var(--ink-muted)' }}>
                   No approved pages match “{query}”.
@@ -469,7 +572,8 @@ export default function Header({ currentPath }: HeaderProps) {
                     <li key={item.href}>
                       <a
                         href={withBase(item.href)}
-                        onClick={() => setSearchOpen(false)}
+                        aria-current={isCurrentPage(item.href) ? 'page' : undefined}
+                        onClick={closeForNavigation}
                         className="flex items-start justify-between gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-[var(--bg-subtle)]"
                       >
                         <div>
@@ -495,12 +599,13 @@ export default function Header({ currentPath }: HeaderProps) {
             </div>
 
             <div
-              className="flex items-center justify-between border-t px-4 py-2 text-[11px]"
+              className="flex shrink-0 items-center justify-between border-t px-4 py-2 text-[11px]"
               style={{ borderColor: 'var(--border-subtle)', color: 'var(--ink-muted)' }}
             >
-              <span>Searches approved static pages only — no private repository data.</span>
+              <span>Searches approved public pages only.</span>
               <a
                 href={withBase('/docs')}
+                onClick={closeForNavigation}
                 className="inline-flex items-center gap-0.5 font-medium hover:underline"
                 style={{ color: 'var(--brand-primary)' }}
               >

@@ -16,13 +16,13 @@ export interface Obligation {
  * 4. Otherwise, all required obligations satisfied -> pass
  */
 export function evaluateVerdict(obligations: readonly Obligation[]): Verdict {
-  if (!obligations || obligations.length === 0) {
+  if (!Array.isArray(obligations) || obligations.length === 0) {
     return 'inconclusive';
   }
-  if (obligations.some((o) => o.status === 'fail')) {
+  if (obligations.some((o) => o?.status === 'fail')) {
     return 'fail';
   }
-  if (obligations.some((o) => o.status === 'unknown')) {
+  if (!Array.from(obligations).every((o) => o?.status === 'pass')) {
     return 'inconclusive';
   }
   return 'pass';

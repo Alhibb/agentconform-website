@@ -6,9 +6,9 @@ import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
 const bibtex = `@software{rabiu_agentconform,
   author  = {Rabiu, Ibrahim},
   title   = {AgentConform: Evidence-Driven Evaluation of Agent Permission Repairs},
-  url     = {https://github.com/Alhibb/AgentConform},
+  url     = {https://alhibb.github.io/agentconform-website/},
   license = {Apache-2.0},
-  note    = {Private research prototype; cite exact commit (${PUBLIC_MANIFEST.sourceCommit.slice(0, 7)}) and evidence used. No DOI claimed.}
+  note    = {Public research website; private research-source archive, ${PUBLIC_MANIFEST.asOfDate}, commit ${PUBLIC_MANIFEST.sourceCommit}. Cite the approved artifact used. No DOI claimed.}
 }`;
 ---
 
@@ -32,12 +32,12 @@ const bibtex = `@software{rabiu_agentconform,
     </header>
 
     <section id="repository-access" class="surface-card p-6 border-l-4 space-y-2" style="border-left-color: var(--status-inc-dot); background-color: var(--bg-subtle);">
-      <h2 class="text-base font-semibold">Repository Access Status: Private (Access Restricted)</h2>
+      <h2 class="text-base font-semibold">Private Research Repository</h2>
       <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
         The primary source repository (<code>github.com/Alhibb/AgentConform</code>) is currently{' '}
-        <strong>private</strong>. This website does not grant repository access or publish private raw
-        logs. Public release requires explicit owner approval of a reviewed publication manifest,
-        third-party redistribution checks, and a public contribution policy.
+        <strong>private</strong>. This website is publicly available for reviewing approved research summaries. It does not grant
+        source repository access or publish private raw logs. Further release of private source or evidence
+        requires explicit owner approval, reviewed content, and third-party redistribution checks.
       </p>
     </section>
 
@@ -62,13 +62,14 @@ const bibtex = `@software{rabiu_agentconform,
     </section>
 
     <section class="space-y-4">
-      <h2 class="text-lg font-semibold">License &amp; Citation (CITATION.cff)</h2>
+      <h2 class="text-lg font-semibold">License &amp; Citation</h2>
       <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
         Original AgentConform material is licensed under <strong>{PUBLIC_MANIFEST.license}</strong>,
-        subject to third-party licensing notices. Cite the exact commit and evidence artifacts used; no
-        DOI or formal public release is currently claimed.
+        subject to third-party licensing notices. When citing the archived public evidence, use the full
+        research-source commit and identify the approved artifact used. The public website is not a formal
+        release of the private source repository; no DOI is claimed.
       </p>
-      <CopyCommand client:visible label="BibTeX citation (from CITATION.cff)" command={bibtex} />
+      <CopyCommand client:visible label="BibTeX citation for the public research website" command={bibtex} />
     </section>
   </article>
 </BaseLayout>

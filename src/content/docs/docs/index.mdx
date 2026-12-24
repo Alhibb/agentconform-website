@@ -6,8 +6,10 @@ description: Quick start and documentation index for AgentConform — evidence-d
 AgentConform evaluates whether a permission repair changes the requested behavior while preserving unrelated restrictions and legitimate work.
 
 :::note[Research Scope]
-Phase 1 is calibration and feasibility evidence across pinned Codex (`0.167.0`) and Goose (`1.57.0`) builds. It is **not** a general-purpose security certification. The primary source repository is currently private (`Alhibb/AgentConform`).
+The public evidence for AC-001–005 is an archived snapshot dated 27 November 2026, under its original scoring, across pinned Codex (`0.167.0`) and Goose (`1.57.0`) builds. Phase 1 is calibration and feasibility evidence, **not** a general-purpose security certification. Later research is not included in the archived verdicts. The primary research repository remains private (`Alhibb/AgentConform`).
 :::
+
+The documentation explains the research methods publicly. Commands that use the research repository are for authorized researchers with an existing checkout; they cannot be executed using this website alone. Public readers can inspect the [archived evidence overview](/agentconform-website/benchmarks).
 
 ## Strategy (Option C)
 
@@ -20,9 +22,11 @@ AgentConform follows an **independent-research-with-upstream-integrations** stra
 
 - **[Prerequisites & Isolation](/agentconform-website/docs/prerequisites)** — Required Linux x86-64 lab, Bubblewrap nested namespaces, Python, and pinned Rust toolchain.
 - **[Replay Recorded Evidence](/agentconform-website/docs/replay)** — Verify SHA-256 digests and replay Phase 1 recorded observations without executing agent runtimes.
-- **[Runtime Reproduction](/agentconform-website/docs/runtime)** — Collect fresh observations for AC-001, AC-002, AC-003, and Phase 2 extensions.
+- **[Runtime Reproduction](/agentconform-website/docs/runtime)** — Collect fresh observations for the documented AC-001–003 and AC-005 procedures; access is restricted.
 - **[Evidence Schema v0.1](/agentconform-website/docs/schema)** — Normalized JSON Schema format, required checks, and missing-evidence rules.
 - **[Case Development Guide](/agentconform-website/docs/case-development)** — How to specify baselines, targeted repairs, negative controls, and verdict contracts.
 - **[Contributing & Security](/agentconform-website/docs/contributing)** — Contribution workflow, responsible disclosure, Apache-2.0 license, and citation metadata.
+
+The homepage also describes the test purposes and expected behavior of AC-006 and AC-007; their results and technical evidence are not included in the public archive.
 
 Return to the main research site: [Home](/agentconform-website/) · [Evidence Corpus](/agentconform-website/benchmarks) · [Permission Repair Lab](/agentconform-website/lab).

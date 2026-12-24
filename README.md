@@ -1,11 +1,13 @@
 # AgentConform Official Research Website
 
-Production-ready static research website for **AgentConform** — independent research into configuration-induced semantic permission drift and security remediation correctness in autonomous coding agents.
+Static research website for **AgentConform**, an independent research project testing whether AI coding agents respect human permissions when settings change.
 
 - **Sole Author & Researcher:** Ibrahim Rabiu (GitHub: [Alhibb](https://github.com/Alhibb))
 - **License:** Apache-2.0 (original AgentConform material)
-- **Source Audit Snapshot:** `Alhibb/AgentConform` branch `main` at commit `86d516d64d26ebc24fad7ada6ee46acf82fed620` (2026-11-27)
-- **Publication Gate:** `publicationApproved: false` — local preview and static build only; public deployment remains disabled until explicit owner authorization.
+- **Archived Evidence Snapshot (original scoring):** `Alhibb/AgentConform` branch `main` at commit `86d516d64d26ebc24fad7ada6ee46acf82fed620` (2026-11-27)
+- **Public Website:** [AgentConform on GitHub Pages](https://alhibb.github.io/agentconform-website/).
+- **Research Repository:** Private. The approved November 27 archive covers AC-001 through AC-005; the website also describes the test purposes and expected behaviour of AC-006 and AC-007 (December 24, 2026). The latter results, verdicts, and raw evidence remain private.
+- **Publication Gate:** `publicationApproved: true` authorizes deployment of the reviewed website content only. Any additional evidence or disclosure requires separate owner approval.
 
 ## Tech Stack
 
@@ -33,27 +35,26 @@ pnpm run test
 # Build approved static data, validate content/leaks, build static site, index Pagefind
 pnpm run build
 
-# Start local preview server (http://127.0.0.1:4321)
+# Start local preview server (http://127.0.0.1:4321/agentconform-website/)
 pnpm run preview
 
 # Run Playwright E2E + axe-core WCAG 2.2 AA checks
 pnpm run test:e2e
 ```
 
-## Deployment Readiness (Disabled Pending Owner Approval)
+## Deployment & Publication Boundary
 
-The site builds to a static `dist/` directory compatible with **Cloudflare Pages** or any static host, with strict security headers in `public/_headers` (CSP, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Robots-Tag: noindex, nofollow`) and `public/robots.txt` disallowing indexing until public release.
+The site builds to a static `dist/` directory and deploys to GitHub Pages using `.github/workflows/deploy-pages.yml`. The configured public URL includes the `/agentconform-website/` base path. The main website layout declares a Content Security Policy in a meta element. The repository also includes a `public/_headers` template for hosts that support it; do not assume GitHub Pages applies these custom headers. The current `public/robots.txt` permits crawling. These files do not control access to the private research repository.
 
 To enforce the fail-closed publication gate in CI before public deployment:
 
 ```sh
-tsx scripts/validate-content.ts --require-public-approval
+pnpm exec tsx scripts/validate-content.ts --require-public-approval
 ```
 
-## Decisions Requiring Owner Approval Before Public Release
+## Decisions Requiring Further Owner Approval
 
-1. **Public domain & canonical URLs:** Approve final domain name and update `site` in `astro.config.mjs` and remove `noindex` from `public/_headers` / `public/robots.txt`.
-2. **Public content manifest:** Review `public/approved-data/public-manifest.json` and set `publicationApproved: true` in `src/lib/evidence/data.ts` only when ready to publish.
-3. **Repository visibility:** Confirm whether `Alhibb/AgentConform` remains private or transitions to public, and update the `Repo (Private)` badge accordingly.
-4. **Open PR #10 (`research/pinned-artifact-audit`):** Decide whether to merge PR #10 and refresh the evidence snapshot.
-5. **Responsible disclosure channel:** Approve any dedicated contact/disclosure address before adding one to `/contribute` or `/about`.
+1. Changes to the public domain or indexing policy.
+2. Publication of new or revised evidence, including updates to the archived manifest or any AC-006/007 findings. Review source-to-claim accuracy and third-party redistribution rights before adding evidence to the website.
+3. Any change to the visibility of `Alhibb/AgentConform`; publishing the website does not authorize public access to the research repository.
+4. Any change to the public disclosure policy, including publication of a dedicated contact address.

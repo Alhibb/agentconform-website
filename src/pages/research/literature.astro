@@ -2,7 +2,9 @@
 import { withBase } from '@/lib/url';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import LiteratureExplorer from '@/components/research/LiteratureExplorer';
-import { COMPETITOR_MATRIX } from '@/lib/evidence/data';
+import { COMPETITOR_MATRIX, PUBLIC_MANIFEST } from '@/lib/evidence/data';
+
+const countDecision = (decision: string) => PUBLIC_MANIFEST.literature.filter((record) => record.decision === decision).length;
 ---
 
 <BaseLayout
@@ -19,8 +21,11 @@ import { COMPETITOR_MATRIX } from '@/lib/evidence/data';
       </p>
       <h1>Literature Register &amp; Prior Art</h1>
       <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
-        This page documents the initial structured literature search and screening sample
-        (20 unique logged records: 16 included including 3 official documentation records, 3 excluded, 1 deferred).
+        The historical screening register dated 26 November 2026 logged 20 unique records (16 included,
+        including 3 official documentation records; 3 excluded; 1 deferred). The approved public subset
+        below contains {PUBLIC_MANIFEST.literature.length} records: {countDecision('included')} included,
+        {countDecision('contextual')} contextual, {countDecision('excluded')} excluded and {countDecision('deferred')} deferred.
+        Bibliographic title and year corrections do not change the historical screening decisions.
       </p>
     </header>
 
@@ -48,7 +53,7 @@ import { COMPETITOR_MATRIX } from '@/lib/evidence/data';
 
     <!-- Interactive Filterable Literature Register -->
     <section class="space-y-4">
-      <h2>Logged Literature Register</h2>
+      <h2>Public Literature Sample</h2>
       <LiteratureExplorer client:load />
     </section>
 

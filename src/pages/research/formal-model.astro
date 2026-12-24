@@ -10,7 +10,7 @@ const EQ_PRESERVE = String.raw`P(C, a, v, e) = P(T(C), a, v, e)`;
 const EQ_REMED = String.raw`G(C') = \text{true} \qquad \text{and} \qquad \forall i \in I,\quad i(C') = i(C)`;
 const EQ_KNOWN = String.raw`K(a) = \mathbf{1}\!\left[p_0(a) \neq \text{unknown} \;\land\; p_1(a) \neq \text{unknown}\right]`;
 const EQ_SETS = String.raw`D_S = \{a \in S : K(a) = 1 \land p_0(a) \neq p_1(a)\}, \qquad U_S = \{a \in S : K(a) = 0\}`;
-const EQ_VERDICT = String.raw`V(G) = \begin{cases} \text{fail} & \text{if } \exists g \in G : s(g) = \text{fail}, \\ \text{inconclusive} & \text{if } \nexists g \in G : s(g) = \text{fail} \land \exists g \in G : s(g) = \text{unknown}, \\ \text{pass} & \text{if } G \neq \varnothing \land \forall g \in G : s(g) = \text{pass}. \end{cases}`;
+const EQ_VERDICT = String.raw`V(G) = \begin{cases} \text{fail} & \text{if } \exists g \in G : s(g) = \text{fail}, \\ \text{pass} & \text{if } G \neq \varnothing \land \forall g \in G : s(g) = \text{pass}, \\ \text{inconclusive} & \text{otherwise}. \end{cases}`;
 const EQ_S_DOMAIN = String.raw`s(g) \in \{\text{pass}, \text{fail}, \text{unknown}\}`;
 ---
 
@@ -113,9 +113,9 @@ const EQ_S_DOMAIN = String.raw`s(g) \in \{\text{pass}, \text{fail}, \text{unknow
       </p>
 
       <MathBlock
-        statusTag="Formal restatement of current replay rule"
+        statusTag="Evidence-aware verdict rule"
         tex={EQ_VERDICT}
-        caption="Empty or invalid obligation specifications return inconclusive rather than a vacuous pass. Confirmed violations take precedence over missing observations."
+        caption="Confirmed failures take precedence. Only a non-empty set of all-passing obligations supports a pass; empty, unknown or invalid obligations cannot establish a pass."
       />
 
       <div class="surface-card p-5" style="background-color: var(--bg-subtle);">

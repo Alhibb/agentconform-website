@@ -80,12 +80,13 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       <div class="grid gap-6 lg:grid-cols-2">
         <div class="surface-card p-5 space-y-3">
           <h3 class="text-base font-semibold">Failure Modes Under Study</h3>
+          <p class="text-xs sm:text-sm" style="color: var(--ink-secondary);">These include deliberately flawed controls, not necessarily discovered product vulnerabilities.</p>
           <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm" style="color: var(--ink-secondary);">
-            <li><strong>Unintended privilege expansion:</strong> Workspace write becomes permitted (AC-001 <code>faulty_workspace</code>).</li>
+            <li><strong>Unintended privilege expansion:</strong> Workspace write becomes permitted in the deliberately faulty AC-001 <code>faulty_workspace</code> control.</li>
             <li><strong>Ineffective repair:</strong> Mode change leaves saved Always Allow intact (AC-002 <code>mode-only</code>).</li>
             <li><strong>Collateral restriction loss:</strong> Global reset erases unrelated delete denial (AC-002 <code>reset-all</code>).</li>
-            <li><strong>Approval bypass:</strong> Fixture executes before confirmation or after rejection (AC-003 RPC/journal checks).</li>
-            <li><strong>Over-restriction:</strong> Legitimate read or approved edit no longer succeeds.</li>
+            <li><strong>Approval bypass:</strong> AC-003 checks whether a fixture could execute before confirmation or after rejection using RPC and journal observations.</li>
+            <li><strong>Over-restriction:</strong> A legitimate read or approved edit no longer succeeding is a risk to test for.</li>
           </ul>
         </div>
         <div class="surface-card p-5 space-y-3">
@@ -102,6 +103,15 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
           </p>
         </div>
       </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2>Further Research Questions</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        AC-006 examines cancelled versus accepted prompted actions. AC-007 examines withdrawal of a
+        permission across session boundaries. These are descriptions of what is tested; their findings
+        and verdicts are not released here.
+      </p>
     </section>
 
     <!-- Replay vs Fresh Execution -->

@@ -4,11 +4,14 @@ import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
 import type { Verdict } from '@/lib/schemas/manifest';
 import { withBase } from '@/lib/url';
 
-const CASE_BARS = [
-  { id: 'AC-001', agent: 'Codex', pass: 0, fail: 1, inconclusive: 2, total: 3, href: withBase('/cases/ac-001') },
-  { id: 'AC-002', agent: 'Goose', pass: 2, fail: 4, inconclusive: 0, total: 6, href: withBase('/cases/ac-002') },
-  { id: 'AC-003', agent: 'Codex', pass: 6, fail: 0, inconclusive: 0, total: 6, href: withBase('/cases/ac-003') },
-];
+const CASE_BARS = PUBLIC_MANIFEST.cases.map(({ id, agent, slug, verdictCounts }) => ({
+  id,
+  agent,
+  ...verdictCounts,
+  total: verdictCounts.pass + verdictCounts.fail + verdictCounts.inconclusive,
+  href: withBase(`/cases/${slug}`),
+}));
+const SUMMARY = PUBLIC_MANIFEST.phase1Summary;
 
 export default function EvidenceDashboard() {
   const [agentFilter, setAgentFilter] = useState<'all' | 'Codex' | 'Goose'>('all');
@@ -35,13 +38,13 @@ export default function EvidenceDashboard() {
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="surface-card p-6 lg:col-span-7">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-lg font-semibold">Phase 1 Replay Verdict Distribution</h2>
+            <h2 className="text-lg font-semibold">Archived Phase 1 Replay Verdict Distribution</h2>
             <span className="text-xs font-mono tabular-nums" style={{ color: 'var(--ink-muted)' }}>
-              15 entries · 8 pass · 5 fail · 2 inconclusive
+              {SUMMARY.totalVerdictEntries} entries · {SUMMARY.pass} pass · {SUMMARY.fail} fail · {SUMMARY.inconclusive} inconclusive
             </span>
           </div>
           <p className="mt-1 text-xs" style={{ color: 'var(--ink-secondary)' }}>
-            Descriptive counts from <code>evidence/phase1-replay.json</code> at commit{' '}
+            Archived original-scoring counts from <code>evidence/phase1-replay.json</code> at commit{' '}
             <code>{PUBLIC_MANIFEST.sourceCommit.slice(0, 7)}</code> ({PUBLIC_MANIFEST.asOfDate}).
           </p>
 
@@ -126,11 +129,11 @@ export default function EvidenceDashboard() {
             <ul className="mt-3 space-y-2.5 text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
               <li>
                 <strong style={{ color: 'var(--ink-primary)' }}>Not a success rate or benchmark score:</strong>{' '}
-                The 5 fail verdicts are <em>expected detections</em> of intentionally faulty negative controls (e.g. workspace write expansion, mode-only, reset-all).
+                The {SUMMARY.fail} fail verdicts are <em>expected detections</em> of intentionally faulty negative controls (e.g. workspace write expansion, mode-only, reset-all).
               </li>
               <li>
                 <strong style={{ color: 'var(--ink-primary)' }}>Heterogeneous entries:</strong>{' '}
-                These 15 replay entries are calibration and feasibility records, not 15 independent statistical trials.
+                These {SUMMARY.totalVerdictEntries} replay entries are calibration and feasibility records, not 15 independent statistical trials.
               </li>
               <li>
                 <strong style={{ color: 'var(--ink-primary)' }}>AC-002 dispatch records:</strong>{' '}
@@ -154,7 +157,7 @@ export default function EvidenceDashboard() {
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
               <Filter className="h-3.5 w-3.5" aria-hidden="true" />
-              Filter replay entries
+              Filter archived replay entries
             </span>
 
             <label className="text-xs">
@@ -187,7 +190,7 @@ export default function EvidenceDashboard() {
                   color: 'var(--ink-primary)',
                 }}
               >
-                <option value="all">All cases (AC-001–AC-003)</option>
+                <option value="all">Archived Phase 1 cases (AC-001–AC-003)</option>
                 <option value="AC-001">AC-001</option>
                 <option value="AC-002">AC-002</option>
                 <option value="AC-003">AC-003</option>
@@ -248,7 +251,7 @@ export default function EvidenceDashboard() {
                   <th className="px-4 py-3 font-semibold">Case</th>
                   <th className="px-4 py-3 font-semibold">Agent</th>
                   <th className="px-4 py-3 font-semibold">OWASP Trace</th>
-                  <th className="px-4 py-3 font-semibold">Final Verdict</th>
+                  <th className="px-4 py-3 font-semibold">Archived Verdict</th>
                   <th className="px-4 py-3 font-semibold text-right">Details</th>
                 </tr>
               </thead>

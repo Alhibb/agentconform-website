@@ -56,7 +56,7 @@ fs.writeFileSync(
     {
       sourceCommit: validated.sourceCommit,
       asOfDate: validated.asOfDate,
-      status: 'Initial structured screening sample (20 logged records); full systematic review open',
+      status: `Approved public subset (${validated.literature.length} records) of the historical 20-record screening register; full systematic review open`,
       records: validated.literature,
     },
     null,

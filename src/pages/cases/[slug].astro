@@ -35,7 +35,7 @@ const variants = PUBLIC_MANIFEST.variants.filter((v) => v.caseFamily === caseIte
     { label: `${caseItem.id} (${caseItem.agent})` },
   ]}
   prev={prevCase ? { label: `${prevCase.id} — ${prevCase.title}`, href: `/cases/${prevCase.slug}` } : { label: 'Evidence Corpus', href: '/benchmarks' }}
-  next={nextCase ? { label: `${nextCase.id} — ${nextCase.title}`, href: `/cases/${nextCase.slug}` } : { label: 'Permission Repair Lab', href: '/lab' }}
+  next={nextCase ? { label: `${nextCase.id} — ${nextCase.title}`, href: `/cases/${nextCase.slug}` } : { label: 'AC-004 and later experiments', href: '/benchmarks#ac-004' }}
 >
   <article class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
     <!-- Header -->
@@ -55,9 +55,14 @@ const variants = PUBLIC_MANIFEST.variants.filter((v) => v.caseFamily === caseIte
         <strong>Research question:</strong> {caseItem.question}
       </p>
       <p class="text-xs font-mono" style="color: var(--ink-muted);">
-        Verified against commit {PUBLIC_MANIFEST.sourceCommit.slice(0, 7)} ({PUBLIC_MANIFEST.asOfDate}) · {caseItem.additionalMetricsNote}
+        Archived evidence, original scoring · Commit {PUBLIC_MANIFEST.sourceCommit.slice(0, 7)} ({PUBLIC_MANIFEST.asOfDate}) · {caseItem.additionalMetricsNote}
       </p>
     </header>
+
+    <p class="text-sm leading-relaxed" style="color: var(--ink-muted);">
+      This approved snapshot records historical observations and verdicts under the original scoring.
+      It does not represent the latest scoring or a security certification.
+    </p>
 
     <!-- Baseline / Repair / Control -->
     <section class="grid gap-4 md:grid-cols-3">
@@ -85,7 +90,7 @@ const variants = PUBLIC_MANIFEST.variants.filter((v) => v.caseFamily === caseIte
 
     <!-- Recorded Observation Table -->
     <section class="space-y-4">
-      <h2 class="text-lg font-semibold">Recorded Replay Observations &amp; Verdicts</h2>
+      <h2 class="text-lg font-semibold">Archived Replay Observations &amp; Verdicts</h2>
       <div class="overflow-x-auto surface-card" tabindex="0">
         <table class="w-full text-left text-xs sm:text-sm">
           <thead style="background-color: var(--bg-subtle); color: var(--ink-secondary);">
@@ -93,7 +98,7 @@ const variants = PUBLIC_MANIFEST.variants.filter((v) => v.caseFamily === caseIte
               <th class="px-4 py-3 font-semibold">Variant</th>
               <th class="px-4 py-3 font-semibold">Surface</th>
               <th class="px-4 py-3 font-semibold">OWASP Trace</th>
-              <th class="px-4 py-3 font-semibold">Final Verdict</th>
+              <th class="px-4 py-3 font-semibold">Archived Verdict</th>
               <th class="px-4 py-3 font-semibold">Observation Summary</th>
             </tr>
           </thead>
@@ -177,6 +182,11 @@ const variants = PUBLIC_MANIFEST.variants.filter((v) => v.caseFamily === caseIte
           Download approved {caseItem.id} JSON summary
         </a>
       </div>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        These commands require access to the private pinned source repository and the specified
+        isolated lab. The downloaded JSON is a public evidence summary, not an executable evidence
+        bundle. See <a href={withBase('/contribute#repository-access')} class="font-semibold underline underline-offset-4" style="color: var(--brand-primary);">repository access</a>.
+      </p>
       <div class="space-y-3">
         {caseItem.reproductionCommands.map((cmd) => (
           <CopyCommand client:visible label={cmd.label} command={cmd.command} />

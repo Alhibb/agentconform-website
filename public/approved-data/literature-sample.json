@@ -1,33 +1,33 @@
 {
   "sourceCommit": "86d516d64d26ebc24fad7ada6ee46acf82fed620",
   "asOfDate": "2026-11-27",
-  "status": "Initial structured screening sample (20 logged records); full systematic review open",
+  "status": "Approved public subset (18 records) of the historical 20-record screening register; full systematic review open",
   "records": [
     {
       "id": "S01",
-      "title": "Margrave: Verification and Change-Impact Analysis of Access-Control Policies (2005)",
+      "title": "Verification and Change-Impact Analysis of Access-Control Policies",
       "year": "2005",
       "url": "https://doi.org/10.1109/ICSE.2005.1553562",
       "evidenceLevel": "Publisher abstract",
       "role": "Direct methodology — policy semantic differencing",
       "category": "authorization-change",
       "decision": "included",
-      "notes": "Establishes semantic differencing between policy revisions; shows before/after policy comparison is established prior art."
+      "notes": "Margrave establishes semantic differencing between policy revisions; shows before/after policy comparison is established prior art."
     },
     {
       "id": "S02",
-      "title": "ACtests: Executable Authorization-Change Testing (2025)",
+      "title": "Testing Access-Control Configuration Changes for Web Applications",
       "year": "2025",
       "url": "https://arxiv.org/abs/2505.12770",
       "evidenceLevel": "Author abstract",
       "role": "Closest general methodological prior art",
       "category": "authorization-change",
       "decision": "included",
-      "notes": "Evaluates authorization change impact through executable miniature environments. Third-party reported figures (historical register): 193 public configurations, 168 reported vulnerabilities, 54 maintainer-confirmed findings, 44 fixes."
+      "notes": "ACtests evaluates authorization change impact through executable miniature environments. Third-party reported figures (historical register): 193 public configurations, 168 reported vulnerabilities, 54 maintainer-confirmed findings, 44 fixes."
     },
     {
       "id": "S03",
-      "title": "HarnessSecurity-Bench: Evaluating Native Coding-Agent Security Mechanisms (2026)",
+      "title": "HarnessSecurity-Bench: Do Security Mechanisms Really Protect Coding Agent Harnesses?",
       "year": "2026",
       "url": "https://arxiv.org/abs/2610.07639",
       "evidenceLevel": "Author abstract + project page",
@@ -61,7 +61,7 @@
     {
       "id": "S06",
       "title": "SymCert: Verifying SMT-Based Policy Analyses",
-      "year": "2024",
+      "year": "2026",
       "url": "https://www.amazon.science/publications/symcert-verifying-smt-based-policy-analyses",
       "evidenceLevel": "Author institution summary",
       "role": "Symbolic policy verification",
@@ -82,7 +82,7 @@
     },
     {
       "id": "S08",
-      "title": "AgentDojo: Dynamic Environment for Prompt Injection & Utility Evaluation",
+      "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
       "year": "2024",
       "url": "https://arxiv.org/abs/2406.13352",
       "evidenceLevel": "Author abstract",
@@ -93,7 +93,7 @@
     },
     {
       "id": "S09",
-      "title": "AgentHarm: Benchmark for Measuring Harmfulness of LLM Agents",
+      "title": "AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents",
       "year": "2024",
       "url": "https://arxiv.org/abs/2410.09024",
       "evidenceLevel": "Author abstract",
@@ -104,7 +104,7 @@
     },
     {
       "id": "S10",
-      "title": "ToolSandbox: Stateful Conversational Tool-Use Benchmark",
+      "title": "ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities",
       "year": "2024",
       "url": "https://arxiv.org/abs/2408.04682",
       "evidenceLevel": "Author abstract",
@@ -115,7 +115,7 @@
     },
     {
       "id": "S11",
-      "title": "AgentSpec: Customizable Runtime Enforcement Rules for LLM Agents",
+      "title": "AgentSpec: Customizable Runtime Enforcement for Safe and Reliable LLM Agents",
       "year": "2025",
       "url": "https://arxiv.org/abs/2503.18666",
       "evidenceLevel": "Author abstract",
@@ -126,7 +126,7 @@
     },
     {
       "id": "S12",
-      "title": "Progent: Programmable Privilege Control for LLM Agents",
+      "title": "Progent: Securing AI Agents with Privilege Control",
       "year": "2025",
       "url": "https://arxiv.org/abs/2504.11703",
       "evidenceLevel": "Author abstract",
@@ -137,29 +137,29 @@
     },
     {
       "id": "S13",
-      "title": "AuthBench: File-Level Permission Inference & Executable Validators",
+      "title": "Do Coding Agents Understand Least-Privilege Authorization?",
       "year": "2026",
       "url": "https://arxiv.org/abs/2605.14859",
       "evidenceLevel": "Author abstract",
       "role": "Least-privilege inference & over-grant controls",
       "category": "agent-evaluation",
       "decision": "included",
-      "notes": "Evaluates both task completion and attack effects; distinguishes over-granting from insufficient authorization."
+      "notes": "AuthBench evaluates both task completion and attack effects; distinguishes over-granting from insufficient authorization."
     },
     {
       "id": "S14",
-      "title": "CapScope: Capability-Scoped Coding-Agent Authorization",
+      "title": "Authority Is Not a String: A Capability-Scoped Harness for Prompt-Injection-Resistant Coding Agents",
       "year": "2026",
       "url": "https://arxiv.org/abs/2609.08371",
       "evidenceLevel": "Author abstract",
       "role": "Coding-agent authorization comparison",
       "category": "runtime-enforcement",
       "decision": "included",
-      "notes": "Evaluates task-scoped per-agent capabilities in coding repair workflows."
+      "notes": "CapScope evaluates task-scoped per-agent capabilities in coding repair workflows."
     },
     {
       "id": "S15",
-      "title": "FAVA: Graph-Based Evidence & SMT Authorization",
+      "title": "FAVA: Formal Authorization for Verified Agents with Evidence-Backed Permission Graphs",
       "year": "2026",
       "url": "https://arxiv.org/abs/2607.27267",
       "evidenceLevel": "Author abstract",
@@ -181,7 +181,7 @@
     },
     {
       "id": "X03",
-      "title": "A Case Study of LLM for Automated Vulnerability Repair",
+      "title": "A Case Study of LLM for Automated Vulnerability Repair: Assessing Impact of Reasoning and Patch Validation Feedback",
       "year": "2024",
       "url": "https://arxiv.org/abs/2405.15690",
       "evidenceLevel": "Screening record",

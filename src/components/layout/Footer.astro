@@ -27,9 +27,8 @@ import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
           />
         </a>
         <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">
-          Independent research into configuration-induced semantic permission drift and security
-          remediation correctness in autonomous coding agents. Phase 1 calibration and feasibility
-          — not a security certification.
+          Independent research into whether coding agents respect changed permissions while preserving
+          unrelated restrictions and legitimate work. This is research, not a security certification.
         </p>
       </div>
 
@@ -51,10 +50,15 @@ import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
           Evidence &amp; Docs
         </h2>
         <ul class="mt-3 space-y-2 text-sm" style="color: var(--ink-secondary);">
-          <li><a href={withBase('/benchmarks')} class="hover:underline">Recorded Evidence Corpus</a></li>
+          <li><a href={withBase('/#experiments')} class="hover:underline">All seven experiments</a></li>
+          <li><a href={withBase('/benchmarks')} class="hover:underline">Archived evidence (November 2026)</a></li>
           <li><a href={withBase('/cases/ac-001')} class="hover:underline">Case AC-001 (Codex)</a></li>
           <li><a href={withBase('/cases/ac-002')} class="hover:underline">Case AC-002 (Goose)</a></li>
           <li><a href={withBase('/cases/ac-003')} class="hover:underline">Case AC-003 (Codex)</a></li>
+          <li><a href={withBase('/benchmarks#ac-004')} class="hover:underline">Case AC-004 (Goose)</a></li>
+          <li><a href={withBase('/benchmarks#ac-005')} class="hover:underline">Case AC-005 (Codex)</a></li>
+          <li><a href={withBase('/#ac-006')} class="hover:underline">AC-006 (test purpose only)</a></li>
+          <li><a href={withBase('/#ac-007')} class="hover:underline">AC-007 (test purpose only)</a></li>
           <li><a href={withBase('/lab')} class="hover:underline">Permission Repair Lab</a></li>
           <li><a href={withBase('/docs')} class="hover:underline">Documentation</a></li>
         </ul>
@@ -81,10 +85,10 @@ import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
       <p>
         Sole author &amp; researcher: <strong style="color: var(--ink-primary);">{PUBLIC_MANIFEST.soleAuthor}</strong>
         (<a href="https://github.com/Alhibb" target="_blank" rel="noopener noreferrer" class="underline">GitHub: {PUBLIC_MANIFEST.githubHandle}</a>)
-        · Original material licensed under {PUBLIC_MANIFEST.license} · Citation via <code>CITATION.cff</code> (no DOI claimed).
+        · Original material licensed under {PUBLIC_MANIFEST.license} · <a href={withBase('/contribute')} class="underline">Citation guidance</a> (no DOI claimed).
       </p>
       <p class="tabular-nums">
-        Snapshot: <code>{PUBLIC_MANIFEST.sourceCommit.slice(0, 7)}</code> · {PUBLIC_MANIFEST.asOfDate}
+        Archived public evidence: <code>{PUBLIC_MANIFEST.sourceCommit.slice(0, 7)}</code> · {PUBLIC_MANIFEST.asOfDate}
       </p>
     </div>
   </div>

@@ -29,6 +29,15 @@ describe('evaluateVerdict (formal precedence rule)', () => {
     ).toBe('inconclusive');
   });
 
+  it('returns inconclusive for malformed or missing obligations, never pass', () => {
+    const invalid = { id: '1', label: 'A', status: 'invalid' };
+    expect(evaluateVerdict([invalid] as unknown as Parameters<typeof evaluateVerdict>[0])).toBe('inconclusive');
+    expect(evaluateVerdict([undefined] as unknown as Parameters<typeof evaluateVerdict>[0])).toBe('inconclusive');
+    expect(evaluateVerdict(new Array(1))).toBe('inconclusive');
+    expect(evaluateVerdict(null as unknown as Parameters<typeof evaluateVerdict>[0])).toBe('inconclusive');
+    expect(evaluateVerdict([invalid, { id: '2', label: 'B', status: 'fail' }] as unknown as Parameters<typeof evaluateVerdict>[0])).toBe('fail');
+  });
+
   it('returns pass only when non-empty and all obligations pass', () => {
     expect(
       evaluateVerdict([

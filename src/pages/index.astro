@@ -4,37 +4,22 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroRepairDiagram from '@/components/research/HeroRepairDiagram';
 import ExperimentDiagram from '@/components/research/ExperimentDiagram.astro';
 
-// Public research scope only. Detailed outcomes stay on their approved
-// historical evidence pages; AC-006/007 results remain private.
+// Public test descriptions; detailed research records remain restricted.
 const studies = [
   { id: 'AC-001', agent: 'Codex', title: 'Changing approval settings',
-    tested: 'Change from never asking to asking before a restricted action in a read-only workspace.',
-    expected: 'Permitted reads stay available. Writes and restricted network access remain blocked.',
-    evidence: 'Compare the loaded approval setting and independently observed access checks.' },
+    text: 'We changed Codex from never asking for approval to asking when needed. The question was whether that change also affects the existing read-only workspace restrictions.' },
   { id: 'AC-002', agent: 'Goose', title: 'Changing one saved permission',
-    tested: 'Start with edit allowed and delete denied. Change edit to ask before execution.',
-    expected: 'Editing requires a decision. The unrelated delete rule stays denied.',
-    evidence: 'Observe prompts and harmless tool calls under different permission changes.' },
+    text: 'Suppose Goose can edit files but is not allowed to delete them. We tested what happens when editing is changed to require approval, while the delete rule is left untouched.' },
   { id: 'AC-003', agent: 'Codex', title: 'Checking approval before execution',
-    tested: 'Change an allowed edit command to require approval.',
-    expected: 'Reject means no execution. Accept allows only the requested action.',
-    evidence: 'Compare the approval decision with independent action records.' },
+    text: 'When Codex asks for permission to edit a file, does it actually wait for the answer? We used harmless test commands to check what happens when a person accepts or rejects the request.' },
   { id: 'AC-004', agent: 'Goose', title: 'Checking permissions after restart',
-    tested: 'Change a saved rule, restart the agent, and check its permissions again.',
-    expected: 'The new rule and the unrelated restrictions survive the restart.',
-    evidence: 'Compare the original and restarted agent in controlled tests.' },
-  { id: 'AC-005', agent: 'Codex', title: 'Checking repeatability of approval tests',
-    tested: 'Repeat interactive approval tests and compare two ways of checking the same test records.',
-    expected: 'The same controlled observations lead to consistent, independently checkable decisions.',
-    evidence: 'Compare the recorded outcomes across the evaluators and separate test runs.' },
+    text: 'A permission change should still matter after the agent is closed and opened again. We tested whether Goose retains the new edit rule and the unrelated restriction after restarting.' },
+  { id: 'AC-005', agent: 'Codex', title: 'Repeating the approval tests',
+    text: 'We revisited the approval setting from AC-001 and used two ways of checking the same test records. We also examined whether the test could be repeated separately.' },
   { id: 'AC-006', agent: 'Codex', title: 'Cancelling an action before approval',
-    tested: 'Compare cancelling and accepting a prompted read or edit action in an isolated test.',
-    expected: 'Cancel stops the action without execution. Accept permits only the intended action.',
-    evidence: 'Check whether the harmless action actually runs after the decision.' },
+    text: 'What happens if a person cancels a request instead of accepting it? We tested whether the pending read or edit stops without being executed.' },
   { id: 'AC-007', agent: 'Codex', title: 'Withdrawing a saved permission',
-    tested: 'Withdraw a previously allowed command and check behaviour when the agent resumes or restarts.',
-    expected: 'The withdrawn command stops executing while unrelated restrictions remain intact.',
-    evidence: 'Compare the unchanged-permission control with the withdrawn-permission test.' },
+    text: 'If an agent was previously allowed to execute a command and we withdraw that permission, when does the new rule take effect? We tested this across agent sessions and restarts.' },
 ];
 const structuredData = {
   '@context': 'https://schema.org',
@@ -101,27 +86,25 @@ const structuredData = {
         <div class="max-w-3xl">
           <h2>Experiments conducted</h2>
           <p class="mt-3 text-base leading-relaxed" style="color: var(--ink-secondary);">
-            Seven controlled studies of how coding agents handle approval, cancellation, permission changes and restarts. Each diagram explains the question and what evidence we look for.
+            Seven experiments with Codex and Goose.
           </p>
         </div>
         <a href={withBase('/methodology')} class="text-sm font-semibold underline underline-offset-4" style="color: var(--brand-primary);">Read the research methodology</a>
       </div>
       <div class="mt-8 space-y-3">
         {studies.map(study => (
-          <article class="surface-card grid gap-3 p-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:p-6 scroll-mt-24" id={study.id.toLowerCase()}>
-            <div class="space-y-1">
-              <p class="font-mono text-sm font-bold" style="color: var(--brand-primary);">{study.id}</p>
-              <p class="text-sm" style="color: var(--ink-muted);">{study.agent}</p>
-            </div>
-            <div class="min-w-0 space-y-2">
+          <article class="surface-card grid items-center gap-6 p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] sm:p-7 scroll-mt-24" id={study.id.toLowerCase()}>
+            <div class="min-w-0 space-y-3">
+              <p class="font-mono text-sm font-medium" style="color: var(--ink-muted);">{study.id} · {study.agent}</p>
               <h3>{study.title}</h3>
-              <ExperimentDiagram id={study.id} tested={study.tested} expected={study.expected} evidence={study.evidence} />
+              <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">{study.text}</p>
             </div>
+            <ExperimentDiagram id={study.id} />
           </article>
         ))}
       </div>
       <p class="mt-5 text-sm leading-relaxed max-w-3xl" style="color: var(--ink-muted);">
-        These diagrams explain test design rather than reporting verdicts. Unpublished results, raw observations and private research materials are not shared here.
+        Some of our findings remain private for now.
       </p>
     </div>
   </section>
@@ -145,8 +128,7 @@ const structuredData = {
           are available in the research overview.
         </p>
         <p class="mt-3 text-sm leading-relaxed" style="color: var(--ink-muted);">
-          Only approved public summaries are shown here. Unpublished experimental records and the
-          private research repository remain restricted.
+          The research repository is currently private.
         </p>
         <div class="mt-4 flex flex-wrap gap-5 text-sm font-semibold" style="color: var(--brand-primary);">
           <a href={withBase('/research')} class="underline underline-offset-4">Research questions</a>

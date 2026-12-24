@@ -62,17 +62,17 @@ export default function HeroRepairDiagram() {
 
             <rect x="24" y="102" width="144" height="36" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
             <text x="34" y="124" fill="var(--ink-primary)" fontSize="11" fontFamily="var(--font-mono)">
-              edit: allow
+              Edit files: allow
             </text>
 
             <rect x="24" y="148" width="144" height="36" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
             <text x="34" y="170" fill="var(--ink-primary)" fontSize="11" fontFamily="var(--font-mono)">
-              delete: deny
+              Delete files: deny
             </text>
 
             <rect x="24" y="194" width="144" height="36" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
             <text x="34" y="216" fill="var(--ink-primary)" fontSize="11" fontFamily="var(--font-mono)">
-              read: allow
+              Read files: allow
             </text>
           </g>
 
@@ -101,10 +101,10 @@ export default function HeroRepairDiagram() {
             </text>
             <rect x="250" y="138" width="126" height="44" rx="6" fill="var(--bg-surface)" stroke="var(--brand-accent)" strokeWidth="1" />
             <text x="260" y="157" fill="var(--ink-muted)" fontSize="10" fontFamily="var(--font-mono)">
-              - edit: allow
+              Before: allow
             </text>
             <text x="260" y="173" fill="var(--brand-primary)" fontSize="10" fontWeight="600" fontFamily="var(--font-mono)">
-              + edit: ask
+              New: ask first
             </text>
             <text x="252" y="206" fill="var(--ink-muted)" fontSize="9.5" fontFamily="var(--font-mono)">
               delete &amp; read untouched
@@ -138,7 +138,7 @@ export default function HeroRepairDiagram() {
             {/* Row 1: Intended change */}
             <rect x="456" y="100" width="160" height="42" rx="6" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
             <text x="466" y="118" fill="var(--ink-primary)" fontSize="10.5" fontWeight="700" fontFamily="var(--font-mono)">
-              edit: ask
+              Edit files: ask
             </text>
             <text x="466" y="133" fill="var(--ink-primary)" fontSize="9.5" fontFamily="var(--font-sans)">
               Should require approval
@@ -147,7 +147,7 @@ export default function HeroRepairDiagram() {
             {/* Row 2: Preserved restriction */}
             <rect x="456" y="150" width="160" height="42" rx="6" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
             <text x="466" y="168" fill="var(--ink-primary)" fontSize="10.5" fontWeight="700" fontFamily="var(--font-mono)">
-              delete: deny
+              Delete files: deny
             </text>
             <text x="466" y="183" fill="var(--ink-primary)" fontSize="9.5" fontFamily="var(--font-sans)">
               Should stay blocked
@@ -156,7 +156,7 @@ export default function HeroRepairDiagram() {
             {/* Row 3: Retained utility */}
             <rect x="456" y="200" width="160" height="42" rx="6" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
             <text x="466" y="218" fill="var(--ink-primary)" fontSize="10.5" fontWeight="700" fontFamily="var(--font-mono)">
-              read: allow
+              Read files: allow
             </text>
             <text x="466" y="233" fill="var(--ink-primary)" fontSize="9.5" fontFamily="var(--font-sans)">
               Should remain allowed
@@ -168,17 +168,40 @@ export default function HeroRepairDiagram() {
         <div className="space-y-2 sm:hidden" aria-label="Illustrative permission change">
           <div className="rounded-md border p-3" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-subtle)' }}>
             <p className="text-xs font-semibold">Before the change</p>
-            <p className="mt-1 text-sm">Edit: allow · Delete: deny · Read: allow</p>
+            <dl className="mt-2 divide-y text-sm" style={{ borderColor: 'var(--border-subtle)' }}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-1.5" style={{ borderColor: 'var(--border-subtle)' }}>
+                <dt>Editing files</dt><dd className="font-medium" style={{ color: 'var(--brand-primary)' }}>Allowed</dd>
+              </div>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-1.5" style={{ borderColor: 'var(--border-subtle)' }}>
+                <dt>Deleting files</dt><dd className="font-medium" style={{ color: 'var(--ink-primary)' }}>Denied</dd>
+              </div>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-1.5" style={{ borderColor: 'var(--border-subtle)' }}>
+                <dt>Reading files</dt><dd className="font-medium" style={{ color: 'var(--brand-primary)' }}>Allowed</dd>
+              </div>
+            </dl>
           </div>
           <p className="text-center text-sm" aria-hidden="true" style={{ color: 'var(--brand-primary)' }}>↓</p>
           <div className="rounded-md border p-3" style={{ borderColor: 'var(--brand-accent)' }}>
             <p className="text-xs font-semibold">Change only editing</p>
-            <p className="mt-1 text-sm">Allow → Ask for approval</p>
+            <dl className="mt-2 text-sm space-y-1">
+              <div className="flex justify-between gap-3"><dt>Previous rule</dt><dd>Allowed</dd></div>
+              <div className="flex justify-between gap-3"><dt>New rule</dt><dd className="font-medium" style={{ color: 'var(--brand-primary)' }}>Ask first</dd></div>
+            </dl>
           </div>
           <p className="text-center text-sm" aria-hidden="true" style={{ color: 'var(--brand-primary)' }}>↓</p>
           <div className="rounded-md border p-3" style={{ borderColor: 'var(--border-subtle)' }}>
             <p className="text-xs font-semibold">Expected behaviour</p>
-            <p className="mt-1 text-sm">Ask before editing. Keep deletion blocked and reading allowed.</p>
+            <dl className="mt-2 divide-y text-sm">
+              <div className="flex flex-wrap justify-between gap-x-4 gap-y-0.5 py-1.5" style={{ borderColor: 'var(--border-subtle)' }}>
+                <dt>Editing files</dt><dd className="font-medium">Ask for approval</dd>
+              </div>
+              <div className="flex flex-wrap justify-between gap-x-4 gap-y-0.5 py-1.5" style={{ borderColor: 'var(--border-subtle)' }}>
+                <dt>Deleting files</dt><dd className="font-medium">Stay denied</dd>
+              </div>
+              <div className="flex flex-wrap justify-between gap-x-4 gap-y-0.5 py-1.5" style={{ borderColor: 'var(--border-subtle)' }}>
+                <dt>Reading files</dt><dd className="font-medium">Stay allowed</dd>
+              </div>
+            </dl>
           </div>
         </div>
 

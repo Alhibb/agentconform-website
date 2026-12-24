@@ -1,0 +1,57 @@
+---
+interface Props {
+  id: string;
+  tested: string;
+  expected: string;
+  observed: string | null;
+  verdict: string | null;
+}
+const { id, tested, expected, observed, verdict } = Astro.props;
+---
+<figure class="experiment-flow" aria-label={`${id}: test setup, expected behaviour, and observed outcome`} data-experiment-diagram={id}>
+  <div class="flow-nodes">
+    <div class="flow-node">
+      <span class="flow-label">What we tested</span>
+      <p>{tested}</p>
+    </div>
+    <svg class="flow-arrow" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+      <path d="M3 14h20m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="flow-node expected">
+      <span class="flow-label">Expected behaviour</span>
+      <p>{expected}</p>
+    </div>
+    <svg class="flow-arrow compare" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+      <path d="M3 14h20m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class:list={['flow-node', 'outcome', { withheld: !observed }]}>
+      <span class="flow-label">Observed outcome</span>
+      <p>{observed ?? 'Results are not publicly released.'}</p>
+    </div>
+  </div>
+  <figcaption class="flow-caption">
+    {verdict ? <><strong>Verdict:</strong> {verdict}</> : 'Test purpose and expectation only. Findings and verdict remain private.'}
+  </figcaption>
+</figure>
+<style>
+  .experiment-flow { margin: 1rem 0 .7rem; }
+  .flow-nodes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; align-items: stretch; }
+  .flow-node { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: .8rem .9rem; min-width: 0; }
+  .flow-node.expected { border-color: var(--border-strong); }
+  .flow-node.outcome { border-left: 3px solid var(--brand-accent); }
+  .flow-node.withheld { border-left-color: var(--border-strong); background: var(--bg-subtle); }
+  .flow-label { display: block; font-weight: 600; font-size: .75rem; color: var(--brand-primary); margin-bottom: .35rem; }
+  .flow-node p { margin: 0; font-size: .875rem; line-height: 1.55; color: var(--ink-secondary); overflow-wrap: anywhere; }
+  .flow-arrow { justify-self: center; align-self: center; color: var(--brand-primary); transform: rotate(90deg); }
+  .flow-caption { font-size: .8rem; margin-top: .65rem; color: var(--ink-muted); }
+  .flow-caption strong { color: var(--ink-primary); }
+  @media (min-width: 900px) {
+    .flow-nodes { grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr); gap: 5px; }
+    .flow-arrow { transform: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .flow-arrow path { stroke-dasharray: 25; stroke-dashoffset: 0; animation: trace-in .45s ease-out both; }
+    .flow-arrow.compare path { animation-delay: .15s; }
+    @keyframes trace-in { from { stroke-dashoffset: 25; opacity: .55; } to { stroke-dashoffset: 0; opacity: 1; } }
+  }
+</style>

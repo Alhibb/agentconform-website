@@ -126,9 +126,16 @@ test.describe('Plain-language homepage', () => {
     await page.goto(`${BASE}/`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Do AI agents respect the permissions we give them?');
     const experiments = page.locator('#experiments');
-    await expect(experiments.getByRole('article')).toHaveCount(5);
-    await expect(experiments.getByText('What we tested:')).toHaveCount(5);
-    await expect(experiments.getByText('What we found:')).toHaveCount(5);
+    await expect(experiments.getByRole('article')).toHaveCount(7);
+    await expect(experiments.getByText('What we tested', { exact: true })).toHaveCount(7);
+    await expect(experiments.getByText('Expected behaviour', { exact: true })).toHaveCount(7);
+    await expect(experiments.getByText('Observed outcome', { exact: true })).toHaveCount(7);
+    await expect(experiments.locator('[data-experiment-diagram]')).toHaveCount(7);
+    for (const id of ['ac-006', 'ac-007']) {
+      const row = experiments.locator('#' + id);
+      await expect(row.getByText('Results are not publicly released.')).toBeVisible();
+      await expect(row.getByRole('link')).toHaveCount(0);
+    }
     await expect(page.locator('main .rounded-full')).toHaveCount(0);
     await experiments.getByRole('link', { name: 'Read AC-004 evidence' }).click();
     await expect(page.locator('#ac-004')).toBeVisible();

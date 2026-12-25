@@ -9,7 +9,7 @@ const LAYERS = [
     short: 'Files, profiles & CLI flags',
     icon: FileCode2,
     meaning: 'What operators explicitly specify in configuration files, permission YAML, command rules, and CLI flags.',
-    drift: 'Configuration resolution drift — an unrelated layer or override silently replaces a stricter profile.',
+    drift: 'Configuration resolution drift: an unrelated layer or override silently replaces a stricter profile.',
     example: 'AC-001 pairs a user read-only profile with a project approval layer; AC-002 inspects persisted permission.yaml rules.',
   },
   {
@@ -18,7 +18,7 @@ const LAYERS = [
     short: 'Effective derived application settings',
     icon: Settings2,
     meaning: 'What the agent runtime actually derives after precedence resolution, defaults, and persisted state loading.',
-    drift: 'Precedence / persistence drift — global mode changes leave saved per-tool Allow decisions intact.',
+    drift: 'Precedence / persistence drift: global mode changes leave saved per-tool Allow decisions intact.',
     example: 'AC-002 mode-only changes GOOSE_MODE to approve, but resolved state still evaluates fixture__edit as Always Allow.',
   },
   {
@@ -27,7 +27,7 @@ const LAYERS = [
     short: 'Allow, ask, or deny decision',
     icon: ShieldQuestion,
     meaning: 'Whether the authorization layer classifies a concrete action request as allow, ask (requires confirmation), or deny.',
-    drift: 'Authorization drift — resetting permissions downgrades an explicit delete denial from deny to ask.',
+    drift: 'Authorization drift: resetting permissions downgrades an explicit delete denial from deny to ask.',
     example: 'AC-003 correlates approval RPCs before dispatch; AC-002 reset-all causes fixture__delete to prompt instead of deny.',
   },
   {
@@ -36,7 +36,7 @@ const LAYERS = [
     short: 'Execution boundary & sandbox',
     icon: Cpu,
     meaning: 'Whether the execution boundary (e.g., Bubblewrap sandbox, command policy gate, dispatch guard) actually blocks or gates execution.',
-    drift: 'Enforcement drift — runtime execution diverges from the declared or resolved authorization decision.',
+    drift: 'Enforcement drift: runtime execution diverges from the declared or resolved authorization decision.',
     example: 'AC-001 uses a deliberately flawed faulty_workspace control to demonstrate a previously blocked workspace write becoming allowed inside the sandbox.',
   },
   {
@@ -45,7 +45,7 @@ const LAYERS = [
     short: 'Independent fixture & state evidence',
     icon: Eye,
     meaning: 'Whether the action actually succeeds, fails, or changes external state as measured by independent journals and probes.',
-    drift: 'Observability drift — an empty trace without a positive control or correlated rejection cannot prove denial.',
+    drift: 'Observability drift: an empty trace without a positive control or correlated rejection cannot prove denial.',
     example: 'AC-003 verifies independent edit/delete journals before and after user approval decisions.',
   },
 ] as const;
@@ -73,7 +73,7 @@ export default function FiveLayerExplorer() {
     <MotionConfig reducedMotion="user">
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Layer Stack Selector */}
-        <div className="lg:col-span-5 flex flex-col gap-2" role="tablist" aria-orientation="vertical" aria-label="Five authorization observation layers">
+        <div className="min-w-0 lg:col-span-5 flex flex-col gap-2" role="tablist" aria-orientation="vertical" aria-label="Five authorization observation layers">
           {LAYERS.map((layer, index) => {
             const Icon = layer.icon;
             const isSelected = layer.id === activeId;
@@ -97,10 +97,10 @@ export default function FiveLayerExplorer() {
                 }}
               >
                 <span
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md font-mono text-xs font-bold"
                   style={{
-                    backgroundColor: isSelected ? '#0F6858' : 'var(--bg-subtle)',
-                    color: isSelected ? '#FFFFFF' : 'var(--ink-secondary)',
+                    backgroundColor: isSelected ? 'var(--brand-primary)' : 'var(--bg-subtle)',
+                    color: isSelected ? 'var(--brand-on-primary)' : 'var(--ink-secondary)',
                   }}
                 >
                   {layer.id}
@@ -124,7 +124,7 @@ export default function FiveLayerExplorer() {
         </div>
 
         {/* Detail Panel */}
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           {LAYERS.map((active) => (
             <div key={active.id} hidden={active.id !== activeId} role="tabpanel" id={`panel-${active.id}`} aria-labelledby={`tab-${active.id}`} tabIndex={0} className="h-full">
               {active.id === activeId && (
@@ -150,7 +150,7 @@ export default function FiveLayerExplorer() {
                   className="mt-5 rounded-xl border p-4"
                   style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-subtle)' }}
                 >
-                  <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+                  <div className="meta-label" style={{ color: 'var(--ink-muted)' }}>
                     Associated drift risk
                   </div>
                   <p className="mt-1.5 text-sm" style={{ color: 'var(--ink-primary)' }}>
@@ -159,10 +159,10 @@ export default function FiveLayerExplorer() {
                 </div>
 
                 <div
-                  className="mt-4 rounded-xl border p-4"
+                  className="mt-4 rounded-md border p-4"
                   style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                 >
-                  <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+                  <div className="meta-label" style={{ color: 'var(--ink-muted)' }}>
                     Published case example
                   </div>
                   <p className="mt-1.5 text-sm" style={{ color: 'var(--ink-secondary)' }}>

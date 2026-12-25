@@ -9,7 +9,7 @@
       "year": "2005",
       "url": "https://doi.org/10.1109/ICSE.2005.1553562",
       "evidenceLevel": "Publisher abstract",
-      "role": "Direct methodology — policy semantic differencing",
+      "role": "Direct methodology: policy semantic differencing",
       "category": "authorization-change",
       "decision": "included",
       "notes": "Margrave establishes semantic differencing between policy revisions; shows before/after policy comparison is established prior art."
@@ -86,7 +86,7 @@
       "year": "2024",
       "url": "https://arxiv.org/abs/2406.13352",
       "evidenceLevel": "Author abstract",
-      "role": "Agent evaluation — separate security & utility",
+      "role": "Agent evaluation: separate security & utility",
       "category": "agent-evaluation",
       "decision": "included",
       "notes": "Third-party reported figures: 97 benchmark tasks, 629 security cases."
@@ -185,7 +185,7 @@
       "year": "2024",
       "url": "https://arxiv.org/abs/2405.15690",
       "evidenceLevel": "Screening record",
-      "role": "Excluded — code vulnerability repair",
+      "role": "Excluded: code vulnerability repair",
       "category": "excluded",
       "decision": "excluded",
       "notes": "Excluded: concerns source-code vulnerability patching rather than authorization configuration change evaluation."

@@ -1,1 +1,14 @@
-<svg font-family="-apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;" font-weight="400" data-d-component="svg" fill="currentColor" style="color:rgb(13, 13, 13)" viewBox="0 0 320 88" width="100%" xmlns="http://www.w3.org/2000/svg"><g transform="translate(12 9)" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"><path d="M31 0 L60 16 V44 L31 62 L2 44 V16 Z"/><path d="M12 30 L25 43 L49 18" stroke="#168c78" stroke-width="5" stroke-linecap="round"/><path d="M31 62 V68 M2 44 L-4 48 M60 44 L66 48"/></g><text x="91" y="39" font-size="29" font-weight="bold" fill="currentColor" letter-spacing="-1">AgentConform</text><text x="93" y="59" font-size="9.5" letter-spacing="1.3" fill="currentColor">OPEN AGENT SECURITY VERIFICATION</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="AgentConform">
+  <style>
+    .frame { stroke: #17211F; }
+    .check { stroke: #117463; }
+    @media (prefers-color-scheme: dark) {
+      .frame { stroke: #F1F6F4; }
+      .check { stroke: #39C8AE; }
+    }
+  </style>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 1)">
+    <path class="frame" stroke-width="3.5" d="M31 4 L56 18 V44 L31 58 L6 44 V18 Z" />
+    <path class="check" stroke-width="5.5" d="M19 31 L28 40 L45 22" />
+  </g>
+</svg>

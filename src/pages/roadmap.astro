@@ -18,7 +18,7 @@ const historical = PUBLIC_MANIFEST.roadmap.filter((r) => r.section === 'historic
 >
   <article class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
     <header class="article-measure space-y-3">
-      <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-primary);">
+      <p class="meta-label" style="color: var(--brand-primary);">
         Archived working roadmap · {PUBLIC_MANIFEST.asOfDate}
       </p>
       <h1>Research Roadmap</h1>
@@ -46,7 +46,7 @@ const historical = PUBLIC_MANIFEST.roadmap.filter((r) => r.section === 'historic
     </section>
 
     {[
-      { title: 'Phase 1 — Calibration & Feasibility', items: phase1 },
+      { title: 'Phase 1: Calibration & Feasibility', items: phase1 },
       { title: 'Phase 2: Validation Work (Archived)', items: phase2 },
       { title: 'Research-Source Release Readiness (Archived)', items: release },
     ].map((group) => (
@@ -77,7 +77,7 @@ const historical = PUBLIC_MANIFEST.roadmap.filter((r) => r.section === 'historic
 
     <!-- Historical Master Plan (Explicitly Separated) -->
     <section
-      class="surface-card p-6 border-l-4 space-y-3"
+      class="surface-card p-6 border-l-2 space-y-3"
       style="border-left-color: var(--status-inc-dot); background-color: var(--bg-subtle);"
     >
       <div class="flex flex-wrap items-center gap-2">
@@ -86,7 +86,7 @@ const historical = PUBLIC_MANIFEST.roadmap.filter((r) => r.section === 'historic
       </div>
       {historical.map((h) => (
         <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
-          {h.title} — <span class="font-mono text-xs">{h.provenance}</span>
+          {h.title} (<span class="font-mono text-xs">{h.provenance}</span>)
         </p>
       ))}
       <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">

@@ -26,7 +26,7 @@ export default function LiteratureExplorer() {
     <div className="space-y-4">
       <div className="surface-card p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+          <span className="inline-flex items-center gap-1.5 meta-label" style={{ color: 'var(--ink-muted)' }}>
             <Filter className="h-3.5 w-3.5" aria-hidden="true" />
             Filter register
           </span>

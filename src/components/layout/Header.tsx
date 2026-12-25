@@ -219,14 +219,14 @@ export default function Header({ currentPath }: HeaderProps) {
           >
             <img
               src={withBase('/approved-assets/AgentConform.svg')}
-              alt="AgentConform — Open Agent Security Verification"
+              alt="AgentConform, Open Agent Security Verification"
               className="h-9 w-auto dark:hidden"
               width={180}
               height={50}
             />
             <img
               src={withBase('/approved-assets/AgentConform-dark.svg')}
-              alt="AgentConform — Open Agent Security Verification"
+              alt="AgentConform, Open Agent Security Verification"
               className="hidden h-9 w-auto dark:block"
               width={180}
               height={50}
@@ -482,7 +482,7 @@ export default function Header({ currentPath }: HeaderProps) {
               {NAV_GROUPS.map((group) => (
                 <div key={group.label}>
                   <div
-                    className="px-3 pb-1 text-xs font-semibold uppercase tracking-wider"
+                    className="px-3 pb-1 meta-label"
                     style={{ color: 'var(--ink-muted)' }}
                   >
                     {group.label}
@@ -545,7 +545,7 @@ export default function Header({ currentPath }: HeaderProps) {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search approved pages, experiments (AC-001–AC-007), equations, docs..."
+                placeholder="Search approved pages, experiments (AC-001 to AC-007), equations, docs..."
                 aria-label="Search approved pages"
                 className="w-full bg-transparent text-sm outline-none"
                 style={{ color: 'var(--ink-primary)' }}

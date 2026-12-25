@@ -12,7 +12,7 @@ export default function HeroRepairDiagram() {
         aria-label="Illustration: starting permissions, targeted change and expected checks"
       >
         <div className="mb-4 flex items-center justify-between gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+          <span className="meta-label" style={{ color: 'var(--ink-muted)' }}>
             Example: changing a permission
           </span>
           <button
@@ -207,7 +207,7 @@ export default function HeroRepairDiagram() {
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
           <span>Illustrative scenario, not an experimental result.</span>
-          <span>We check actual actions against the intended rules.</span>
+          <span>AgentConform checks actual actions against the intended rules.</span>
         </div>
       </div>
     </MotionConfig>

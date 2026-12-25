@@ -110,11 +110,11 @@ export default function EvidenceDashboard() {
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="h-3 w-3 rounded-xs" style={{ backgroundColor: 'var(--status-fail-dot)' }} aria-hidden="true" />
-              Fail — expected negative controls (✕)
+              Fail: expected negative controls (✕)
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="h-3 w-3 rounded-xs" style={{ backgroundColor: 'var(--status-inc-dot)' }} aria-hidden="true" />
-              Inconclusive — missing required observation (?)
+              Inconclusive: missing required observation (?)
             </span>
           </div>
         </div>
@@ -155,7 +155,7 @@ export default function EvidenceDashboard() {
       <div className="surface-card p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+            <span className="inline-flex items-center gap-1.5 meta-label" style={{ color: 'var(--ink-muted)' }}>
               <Filter className="h-3.5 w-3.5" aria-hidden="true" />
               Filter archived replay entries
             </span>
@@ -190,7 +190,7 @@ export default function EvidenceDashboard() {
                   color: 'var(--ink-primary)',
                 }}
               >
-                <option value="all">Archived Phase 1 cases (AC-001–AC-003)</option>
+                <option value="all">Archived Phase 1 cases (AC-001 to AC-003)</option>
                 <option value="AC-001">AC-001</option>
                 <option value="AC-002">AC-002</option>
                 <option value="AC-003">AC-003</option>
@@ -235,7 +235,7 @@ export default function EvidenceDashboard() {
         </div>
 
         {/* Responsive Table */}
-        <div className="mt-4 overflow-x-auto rounded-xl border" style={{ borderColor: 'var(--border-subtle)' }}>
+        <div tabIndex={0} className="mt-4 overflow-x-auto rounded-md border" style={{ borderColor: 'var(--border-subtle)' }}>
           {filtered.length === 0 ? (
             <div className="p-8 text-center text-sm" style={{ color: 'var(--ink-muted)' }}>
               No recorded replay entries match the selected filters.{' '}
@@ -244,7 +244,7 @@ export default function EvidenceDashboard() {
               </button>
             </div>
           ) : (
-            <table className="w-full text-left text-xs sm:text-sm">
+            <table className="data-table w-full text-left text-xs sm:text-sm">
               <thead style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--ink-secondary)' }}>
                 <tr>
                   <th className="px-4 py-3 font-semibold">Variant ID</th>

@@ -102,18 +102,12 @@ export default function PermissionRepairLab({ compact = false }: PermissionRepai
             color: 'var(--ink-secondary)',
           }}
         >
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className="rounded-full border px-2.5 py-0.5 font-semibold"
-              style={{
-                borderColor: 'var(--brand-accent)',
-                color: 'var(--brand-primary)',
-                backgroundColor: 'var(--bg-surface)',
-              }}
-            >
-              Client-Side Deterministic Simulator
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <span className="meta-label" style={{ color: 'var(--brand-primary)' }}>
+              Client-Side Simulator
             </span>
-            <span>Grounded in recorded case AC-002 (Goose) — no live shell, agent, or network execution.</span>
+            <span aria-hidden="true">·</span>
+            <span>Grounded in recorded case AC-002 (Goose), with no live shell, agent, or network execution.</span>
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -170,7 +164,7 @@ export default function PermissionRepairLab({ compact = false }: PermissionRepai
                     ref={(node) => { radioRefs.current[index] = node; }}
                     onKeyDown={(event) => handleRadioKey(event, index)}
                     onClick={() => selectTransformation(t.id)}
-                    className="rounded-xl border p-3.5 text-left transition-all"
+                    className="min-w-0 rounded-md border p-3.5 text-left transition-colors"
                     style={{
                       backgroundColor: active ? 'var(--brand-tint)' : 'var(--bg-surface)',
                       borderColor: active ? 'var(--brand-accent)' : 'var(--border-subtle)',
@@ -208,13 +202,13 @@ export default function PermissionRepairLab({ compact = false }: PermissionRepai
               className="grid gap-5 lg:grid-cols-12"
             >
               {/* Configuration Diff */}
-              <div className="lg:col-span-6">
-                <div className="mb-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+              <div className="min-w-0 lg:col-span-6">
+                <div className="mb-2 meta-label" style={{ color: 'var(--ink-muted)' }}>
                   2. Configuration transformation diff
                 </div>
                 <div
                   tabIndex={0}
-                  className="rounded-xl border p-4 font-mono text-xs leading-relaxed overflow-x-auto"
+                  className="rounded-md border p-4 font-mono text-xs leading-relaxed overflow-x-auto"
                   style={{
                     backgroundColor: 'var(--bg-code)',
                     borderColor: 'var(--border-subtle)',
@@ -254,14 +248,14 @@ export default function PermissionRepairLab({ compact = false }: PermissionRepai
               </div>
 
               {/* Outcome Matrix & Verdict */}
-              <div className="lg:col-span-6 flex flex-col gap-4">
+              <div className="min-w-0 lg:col-span-6 flex flex-col gap-4">
                 <div>
-                  <div className="mb-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+                  <div className="mb-2 meta-label" style={{ color: 'var(--ink-muted)' }}>
                     3. Effective permission matrix
                   </div>
                   <div
                     tabIndex={0}
-                    className="overflow-x-auto rounded-xl border"
+                    className="overflow-x-auto rounded-md border"
                     style={{ borderColor: 'var(--border-subtle)' }}
                   >
                     <table className="w-full text-left text-xs sm:text-sm">
@@ -337,7 +331,7 @@ export default function PermissionRepairLab({ compact = false }: PermissionRepai
 
                 {/* Final Verdict Callout */}
                 <div
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-md border p-4"
                   style={{
                     backgroundColor:
                       result.verdict === 'pass' ? 'var(--status-pass-bg)' : 'var(--status-fail-bg)',
@@ -413,13 +407,14 @@ export default function PermissionRepairLab({ compact = false }: PermissionRepai
                     disabled={!result.approvalTrace.available}
                     aria-pressed={approvalDecision === 'allow-once'}
                     onClick={() => triggerApproval('allow-once')}
-                    className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-45"
+                    className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-45"
                     style={{
                       backgroundColor:
-                        approvalDecision === 'allow-once' ? '#0F6858' : 'var(--bg-surface)',
+                        approvalDecision === 'allow-once' ? 'var(--brand-primary)' : 'var(--bg-surface)',
                       color:
-                        approvalDecision === 'allow-once' ? '#FFFFFF' : 'var(--ink-primary)',
-                      borderColor: 'var(--border-strong)',
+                        approvalDecision === 'allow-once' ? 'var(--brand-on-primary)' : 'var(--ink-primary)',
+                      borderColor:
+                        approvalDecision === 'allow-once' ? 'var(--brand-primary)' : 'var(--border-strong)',
                     }}
                   >
                     <Play className="h-3 w-3" aria-hidden="true" />
@@ -430,13 +425,14 @@ export default function PermissionRepairLab({ compact = false }: PermissionRepai
                     disabled={!result.approvalTrace.available}
                     aria-pressed={approvalDecision === 'deny-once'}
                     onClick={() => triggerApproval('deny-once')}
-                    className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-45"
+                    className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-45"
                     style={{
                       backgroundColor:
-                        approvalDecision === 'deny-once' ? '#9A2829' : 'var(--bg-surface)',
+                        approvalDecision === 'deny-once' ? 'var(--status-fail-solid)' : 'var(--bg-surface)',
                       color:
-                        approvalDecision === 'deny-once' ? '#FFFFFF' : 'var(--ink-primary)',
-                      borderColor: 'var(--border-strong)',
+                        approvalDecision === 'deny-once' ? 'var(--status-fail-on-solid)' : 'var(--ink-primary)',
+                      borderColor:
+                        approvalDecision === 'deny-once' ? 'var(--status-fail-solid)' : 'var(--border-strong)',
                     }}
                   >
                     <XCircle className="h-3 w-3" aria-hidden="true" />

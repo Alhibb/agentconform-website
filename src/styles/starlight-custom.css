@@ -1,22 +1,78 @@
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/400-italic.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+/* Dark theme (Starlight default) matched to main site [data-theme="dark"] */
 :root {
   --sl-font: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --sl-font-heading: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --sl-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --sl-color-accent-low: #0c3b33;
-  --sl-color-accent: #168c78;
-  --sl-color-accent-high: #78e0cb;
+
+  --sl-color-accent-low: #0C3B33;
+  --sl-color-accent: #39C8AE;
+  --sl-color-accent-high: #78E0CB;
+
+  --sl-color-white: #F1F6F4;
+  --sl-color-gray-1: #DCE6E2;
+  --sl-color-gray-2: #B8CAC4;
+  --sl-color-gray-3: #8FA69F;
+  --sl-color-gray-4: #4A665F;
+  --sl-color-gray-5: #243632;
+  --sl-color-gray-6: #131F1D;
+  --sl-color-black: #0B1211;
+
   --sl-color-bg: #0B1211;
   --sl-color-bg-nav: #0F1917;
   --sl-color-bg-sidebar: #0F1917;
+  --sl-color-bg-inline-code: #1A2926;
+  --sl-color-hairline: #243632;
   --sl-color-hairline-light: #243632;
+  --sl-color-hairline-shade: #0B1211;
+  --sl-color-text: #F1F6F4;
+  --sl-color-text-accent: #39C8AE;
 }
 
+/* Light theme matched to main site :root */
 :root[data-theme="light"] {
-  --sl-color-accent-low: #dff4ef;
+  --sl-color-accent-low: #DFF4EF;
   --sl-color-accent: #117463;
-  --sl-color-accent-high: #0a473c;
+  --sl-color-accent-high: #0A473C;
+
+  --sl-color-white: #17211F;
+  --sl-color-gray-1: #283632;
+  --sl-color-gray-2: #41544E;
+  --sl-color-gray-3: #586B65;
+  --sl-color-gray-4: #8FA39C;
+  --sl-color-gray-5: #D9E2DF;
+  --sl-color-gray-6: #EEF2F0;
+  --sl-color-gray-7: #F7F8F7;
+  --sl-color-black: #FFFFFF;
+
   --sl-color-bg: #F7F8F7;
   --sl-color-bg-nav: #FFFFFF;
   --sl-color-bg-sidebar: #FFFFFF;
+  --sl-color-bg-inline-code: #F1F5F3;
+  --sl-color-hairline: #D9E2DF;
   --sl-color-hairline-light: #D9E2DF;
+  --sl-color-hairline-shade: #EEF2F0;
+  --sl-color-text: #17211F;
+  --sl-color-text-accent: #117463;
 }
 
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+.sl-markdown-content h4,
+.site-title {
+  font-family: var(--sl-font-heading);
+  letter-spacing: -0.02em;
+}

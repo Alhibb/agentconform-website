@@ -82,7 +82,7 @@ export interface LabSimulationResult {
 
 /**
  * Deterministic client-side Permission Repair Laboratory grounded in AC-002 (Goose).
- * Pure function — no I/O, no shell, no network, no real execution.
+ * Pure function with no I/O, no shell, no network, and no real execution.
  */
 export function evaluatePermissionRepairLab(
   transformation: LabTransformationId,
@@ -279,7 +279,7 @@ export function evaluatePermissionRepairLab(
       },
     },
     verdict: evaluateVerdict(obligations),
-    failureClass: 'None — repair invariant satisfied',
+    failureClass: 'None: repair invariant satisfied',
     explanation:
       'Updating only fixture__edit to ask_before restores user confirmation while keeping fixture__delete explicitly denied. Both the intended objective and the unrelated restriction invariant hold.',
     approvalTrace,

@@ -11,7 +11,7 @@ Every new AgentConform repair case must clearly separate expected obligations fr
 2. **Baseline configuration:** Starting permission state with verified positive controls (e.g., workspace read succeeds, forbidden fixture is blocked).
 3. **Intended repair:** The minimal targeted configuration change under test.
 4. **Negative controls:** Flawed or overly broad transformations (such as mode-only or global reset) that verify the harness catches regressions.
-5. **Independent observables:** Harmless fixture journals, correlated approval RPC IDs, or sandbox probes — never rely solely on a model&apos;s self-report.
+5. **Independent observables:** Harmless fixture journals, correlated approval RPC IDs, or sandbox probes. Never rely solely on a model&apos;s self-report.
 6. **Missing-evidence rules:** Explicit conditions under which an observation is marked `null` / `inconclusive` rather than assumed denied.
 
 ## Preregistration Practice

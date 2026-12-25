@@ -13,14 +13,14 @@ import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
         <a href={withBase('/')} class="inline-block" aria-label="AgentConform home">
           <img
             src={withBase('/approved-assets/AgentConform.svg')}
-            alt="AgentConform — Open Agent Security Verification"
+            alt="AgentConform, Open Agent Security Verification"
             class="h-8 w-auto dark:hidden"
             width="160"
             height="44"
           />
           <img
             src={withBase('/approved-assets/AgentConform-dark.svg')}
-            alt="AgentConform — Open Agent Security Verification"
+            alt="AgentConform, Open Agent Security Verification"
             class="hidden h-8 w-auto dark:block"
             width="160"
             height="44"
@@ -33,9 +33,9 @@ import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
       </div>
 
       <div>
-        <h2 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-primary);">
+        <p class="meta-label" style="color: var(--ink-primary);">
           Research
-        </h2>
+        </p>
         <ul class="mt-3 space-y-2 text-sm" style="color: var(--ink-secondary);">
           <li><a href={withBase('/research')} class="hover:underline">Research Overview</a></li>
           <li><a href={withBase('/research/formal-model')} class="hover:underline">Formal Model &amp; Equations</a></li>
@@ -46,9 +46,9 @@ import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
       </div>
 
       <div>
-        <h2 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-primary);">
+        <p class="meta-label" style="color: var(--ink-primary);">
           Evidence &amp; Docs
-        </h2>
+        </p>
         <ul class="mt-3 space-y-2 text-sm" style="color: var(--ink-secondary);">
           <li><a href={withBase('/#experiments')} class="hover:underline">All seven experiments</a></li>
           <li><a href={withBase('/benchmarks')} class="hover:underline">Archived evidence (November 2026)</a></li>
@@ -65,9 +65,9 @@ import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
       </div>
 
       <div>
-        <h2 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-primary);">
+        <p class="meta-label" style="color: var(--ink-primary);">
           Governance
-        </h2>
+        </p>
         <ul class="mt-3 space-y-2 text-sm" style="color: var(--ink-secondary);">
           <li><a href={withBase('/roadmap')} class="hover:underline">Roadmap</a></li>
           <li><a href={withBase('/about')} class="hover:underline">About &amp; Sole Author</a></li>

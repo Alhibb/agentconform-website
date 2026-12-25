@@ -12,15 +12,31 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'AgentConform Docs',
-      description: 'Documentation for AgentConform — evidence-driven evaluation of agent permission repairs.',
+      description: 'Documentation for AgentConform, evidence-driven evaluation of agent permission repairs.',
       disable404Route: true,
+      favicon: '/favicon.svg',
       logo: {
         light: './src/assets/AgentConform.svg',
         dark: './src/assets/AgentConform-dark.svg',
         replacesTitle: true,
       },
+      head: [
+        {
+          tag: 'script',
+          content: `(function(){try{var k='agentconform-theme',s='starlight-theme',m=localStorage.getItem(k)||localStorage.getItem(s),d=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',t=m==='dark'||m==='light'?m:d;document.documentElement.setAttribute('data-theme',t);localStorage.setItem(k,t);localStorage.setItem(s,t);new MutationObserver(function(){var c=document.documentElement.getAttribute('data-theme');if(c==='dark'||c==='light'){localStorage.setItem(k,c);localStorage.setItem(s,c);}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});}catch(e){}})();`,
+        },
+      ],
       customCss: ['./src/styles/starlight-custom.css'],
       sidebar: [
+        {
+          label: 'Research Site',
+          items: [
+            { label: 'Overview', link: '/' },
+            { label: 'Evidence Corpus', link: '/benchmarks' },
+            { label: 'Permission Lab', link: '/lab' },
+            { label: 'Formal Model', link: '/research/formal-model' },
+          ],
+        },
         {
           label: 'Getting Started',
           items: [

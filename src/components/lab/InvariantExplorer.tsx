@@ -57,18 +57,12 @@ export default function InvariantExplorer() {
           color: 'var(--ink-secondary)',
         }}
       >
-        <div className="flex flex-wrap items-center gap-2">
-          <span
-            className="rounded-full border px-2.5 py-0.5 font-semibold"
-            style={{
-              borderColor: 'var(--border-strong)',
-              backgroundColor: 'var(--bg-surface)',
-              color: 'var(--ink-primary)',
-            }}
-          >
-            Illustrative Scenario — Not Experimental Evidence
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <span className="meta-label" style={{ color: 'var(--ink-primary)' }}>
+            Illustrative Scenario
           </span>
-          <span>Explore how unknown observations and preservation violations determine V(G).</span>
+          <span aria-hidden="true">·</span>
+          <span>Not experimental evidence. Explore how unknown observations and preservation violations determine V(G).</span>
         </div>
         <button
           type="button"
@@ -86,7 +80,7 @@ export default function InvariantExplorer() {
       </div>
 
       <div className="p-5 sm:p-6">
-        <div className="overflow-x-auto rounded-xl border" style={{ borderColor: 'var(--border-subtle)' }}>
+        <div tabIndex={0} className="overflow-x-auto rounded-md border" style={{ borderColor: 'var(--border-subtle)' }}>
           <table className="w-full text-left text-xs sm:text-sm">
             <thead style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--ink-secondary)' }}>
               <tr>
@@ -170,21 +164,21 @@ export default function InvariantExplorer() {
           </table>
         </div>
 
-        <div className="mt-5 grid gap-3 sm:grid-cols-4 text-xs tabular-nums">
-          <div className="rounded-xl border p-3.5" style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-subtle)' }}>
-            <div style={{ color: 'var(--ink-muted)' }}>Known pairs K(a)=1</div>
+        <div className="mt-5 grid gap-3 sm:grid-cols-4 text-xs tabular-nums" role="status" aria-live="polite">
+          <div className="border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div style={{ color: 'var(--ink-muted)' }}>Known pairs in S</div>
             <div className="mt-1 text-lg font-bold">{evalResult.knownCount} / {actions.length}</div>
           </div>
-          <div className="rounded-xl border p-3.5" style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-subtle)' }}>
-            <div style={{ color: 'var(--ink-muted)' }}>Preservation drift |D_S|</div>
+          <div className="border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div style={{ color: 'var(--ink-muted)' }}>Preservation drift |D<sub>S</sub>|</div>
             <div className="mt-1 text-lg font-bold">{evalResult.violatedPreservationActions.length}</div>
           </div>
-          <div className="rounded-xl border p-3.5" style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-subtle)' }}>
-            <div style={{ color: 'var(--ink-muted)' }}>Unknown checks |U_S|</div>
+          <div className="border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div style={{ color: 'var(--ink-muted)' }}>Unknown checks |U<sub>S</sub>|</div>
             <div className="mt-1 text-lg font-bold">{evalResult.unknownPreservationActions.length}</div>
           </div>
           <div
-            className="rounded-xl border p-3.5"
+            className="rounded-md border p-3"
             style={{
               backgroundColor:
                 evalResult.verdict === 'pass'

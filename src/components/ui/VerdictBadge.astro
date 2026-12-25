@@ -4,24 +4,40 @@ import type { Verdict } from '@/lib/schemas/manifest';
 interface Props {
   verdict: Verdict | 'allow' | 'deny' | 'ask' | 'unknown';
   label?: string;
+  inline?: boolean;
 }
 
-const { verdict, label } = Astro.props;
+const { verdict, label, inline = true } = Astro.props;
 
-const config: Record<string, { cls: string; icon: string; defaultLabel: string }> = {
-  pass: { cls: 'status-pass', icon: '✓', defaultLabel: 'Pass' },
-  fail: { cls: 'status-fail', icon: '✕', defaultLabel: 'Fail' },
-  inconclusive: { cls: 'status-inconclusive', icon: '?', defaultLabel: 'Inconclusive' },
-  allow: { cls: 'status-pass', icon: '●', defaultLabel: 'Allow' },
-  deny: { cls: 'status-fail', icon: '■', defaultLabel: 'Deny' },
-  ask: { cls: 'status-inconclusive', icon: '▲', defaultLabel: 'Ask' },
-  unknown: { cls: 'status-inconclusive', icon: '?', defaultLabel: 'Unknown' },
+const isOutcome = verdict === 'allow' || verdict === 'deny' || verdict === 'ask' || verdict === 'unknown';
+
+const outcomeMap: Record<string, { icon: string; defaultLabel: string }> = {
+  allow: { icon: '→', defaultLabel: 'allow' },
+  deny: { icon: '⊘', defaultLabel: 'deny' },
+  ask: { icon: '?', defaultLabel: 'ask' },
+  unknown: { icon: '·', defaultLabel: 'unknown' },
 };
 
-const current = config[verdict] ?? config.inconclusive;
+const verdictMap: Record<string, { inlineCls: string; boxCls: string; icon: string; defaultLabel: string }> = {
+  pass: { inlineCls: 'verdict-pass', boxCls: 'status-pass', icon: '■', defaultLabel: 'Pass' },
+  fail: { inlineCls: 'verdict-fail', boxCls: 'status-fail', icon: '×', defaultLabel: 'Fail' },
+  inconclusive: { inlineCls: 'verdict-inconclusive', boxCls: 'status-inconclusive', icon: '○', defaultLabel: 'Inconclusive' },
+};
 ---
 
-<span class={`status-badge ${current.cls}`}>
-  <span aria-hidden="true">{current.icon}</span>
-  <span>{label ?? current.defaultLabel}</span>
-</span>
+{isOutcome ? (
+  <span class="outcome-chip">
+    <span aria-hidden="true">{outcomeMap[verdict].icon}</span>
+    <span>{label ?? outcomeMap[verdict].defaultLabel}</span>
+  </span>
+) : inline ? (
+  <span class={`verdict-token ${verdictMap[verdict].inlineCls}`}>
+    <span aria-hidden="true">{verdictMap[verdict].icon}</span>
+    <span>{label ?? verdictMap[verdict].defaultLabel}</span>
+  </span>
+) : (
+  <span class={`status-badge ${verdictMap[verdict].boxCls}`}>
+    <span aria-hidden="true">{verdictMap[verdict].icon}</span>
+    <span>{label ?? verdictMap[verdict].defaultLabel}</span>
+  </span>
+)}

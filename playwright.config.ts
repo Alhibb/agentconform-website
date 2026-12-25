@@ -10,6 +10,7 @@ export default defineConfig({
   use: {
     baseURL: 'http://127.0.0.1:4321',
     trace: 'on-first-retry',
+    ...(process.env.CI ? {} : { channel: 'chrome' }),
   },
   webServer: {
     command: 'ASTRO_TELEMETRY_DISABLED=1 pnpm exec astro preview --host 127.0.0.1 --port 4321',

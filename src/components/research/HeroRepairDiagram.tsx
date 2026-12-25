@@ -106,8 +106,11 @@ export default function HeroRepairDiagram() {
             <text x="260" y="173" fill="var(--brand-primary)" fontSize="10" fontWeight="600" fontFamily="var(--font-mono)">
               New: ask first
             </text>
-            <text x="252" y="206" fill="var(--ink-muted)" fontSize="9.5" fontFamily="var(--font-mono)">
-              Delete and read stay the same
+            <text x="252" y="200" fill="var(--ink-muted)" fontSize="9.5" fontFamily="var(--font-mono)">
+              Delete and read
+            </text>
+            <text x="252" y="213" fill="var(--ink-muted)" fontSize="9.5" fontFamily="var(--font-mono)">
+              stay the same
             </text>
           </g>
 

@@ -56,7 +56,12 @@ test.describe('Interactive Permission Repair Laboratory', () => {
   test('verifies all three repair outcomes and Allow/Deny Once sub-demo', async ({ page }) => {
     await page.goto(`${BASE}/lab`);
 
+    // Starts on mode-only so the learner discovers the surprise first
+    await expect(page.getByText('Overall Repair Verdict: FAIL', { exact: true })).toBeVisible();
+    await expect(page.getByText(/Ineffective repair/i)).toBeVisible();
+
     // Targeted repair passes
+    await page.getByRole('radio', { name: /Targeted repair/i }).click();
     await expect(page.getByText('Overall Repair Verdict: PASS', { exact: true })).toBeVisible();
 
     // Allow Once sub-demo
@@ -66,11 +71,6 @@ test.describe('Interactive Permission Repair Laboratory', () => {
     // Deny Once sub-demo
     await page.getByRole('button', { name: 'Deny Once' }).click();
     await expect(page.getByRole('paragraph').filter({ hasText: /Deny Once blocks dispatch/i })).toBeVisible();
-
-    // Mode-only fails intended objective
-    await page.getByRole('radio', { name: /Mode-only change/i }).click();
-    await expect(page.getByText('Overall Repair Verdict: FAIL', { exact: true })).toBeVisible();
-    await expect(page.getByText(/Ineffective repair/i)).toBeVisible();
 
     // Reset all fails unrelated restriction
     await page.getByRole('radio', { name: /Reset all/i }).click();

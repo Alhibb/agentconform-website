@@ -3,20 +3,15 @@ title: AgentConform Documentation
 description: Quick start and documentation index for AgentConform, evidence-driven evaluation of agent permission repairs.
 ---
 
-AgentConform evaluates whether a permission repair changes the requested behavior while preserving unrelated restrictions and legitimate work.
+I built AgentConform to answer one practical question: when you fix a permission bug in an AI agent, did the fix actually solve the problem without quietly breaking other limits or normal work? You can read every method and check the archived public summary here. The commands in these docs only run if you have access to my private research repository (`Alhibb/AgentConform`).
 
 :::note[Research Scope]
-The public evidence for AC-001–005 is an archived snapshot dated 27 November 2026, under its original scoring, across pinned Codex (`0.167.0`) and Goose (`1.57.0`) builds. Phase 1 is calibration and feasibility evidence, **not** a general-purpose security certification. Later research is not included in the archived verdicts. The primary research repository remains private (`Alhibb/AgentConform`).
+The public evidence for AC-001 to AC-005 is an archived snapshot dated 27 November 2026, under its original scoring, across pinned Codex (`0.167.0`) and Goose (`1.57.0`) builds. Phase 1 is calibration and feasibility evidence, **not** a general-purpose security certification. Later research is not included in the archived verdicts. The primary research repository remains private (`Alhibb/AgentConform`).
 :::
 
-The documentation explains the research methods publicly. Commands that use the research repository are for authorized researchers with an existing checkout; they cannot be executed using this website alone. Public readers can inspect the [archived evidence overview](/agentconform-website/benchmarks).
+## How I Keep Checks Honest
 
-## Strategy (Option C)
-
-AgentConform follows an **independent-research-with-upstream-integrations** strategy:
-
-- The pinned **OWASP Agent Security Regression Harness** assertion engine (`970158c10b7e36ae00f12de4ba2a41ca61acabca`) remains unchanged.
-- AgentConform contributes reproducible permission-repair cases, agent-specific runtime collectors, and a versioned evidence projection layer (`evidence-v0.1.schema.json`).
+Instead of writing a brand-new assertion engine from scratch, I reuse the pinned **OWASP Agent Security Regression Harness** (`970158c10b7e36ae00f12de4ba2a41ca61acabca`) unchanged, and add permission-change cases, agent collectors, and a small JSON schema (`evidence-v0.1.schema.json`).
 
 ## Documentation Map
 

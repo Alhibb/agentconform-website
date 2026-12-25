@@ -16,10 +16,10 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       </p>
       <h1>Experimental Methodology</h1>
       <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
-        A case specifies a pinned agent build, a baseline permission configuration, a requested repair,
-        unrelated restrictions, legitimate utility, expected observations, and repair variants. Each
-        variant is evaluated against explicit expectations with recorded outcomes projected into
-        OWASP-compatible traces.
+        Each test case starts with a fixed version of an AI agent and a known starting setup. I make
+        one targeted change to fix a permission problem, then check two things at once: did the fix
+        work, and did anything else quietly break? I also run deliberately bad changes so I know my
+        test setup actually catches mistakes.
       </p>
     </header>
 

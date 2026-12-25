@@ -119,13 +119,21 @@ export default function LiteratureExplorer() {
                   </h3>
                 </div>
                 <span
-                  className={`status-badge ${
-                    rec.decision === 'included' || rec.decision === 'contextual'
-                      ? 'status-pass'
-                      : rec.decision === 'excluded'
-                        ? 'status-fail'
-                        : 'status-inconclusive'
-                  }`}
+                  className="rounded border px-2 py-0.5 text-[11px] font-medium"
+                  style={{
+                    borderColor:
+                      rec.decision === 'included'
+                        ? 'var(--brand-accent)'
+                        : 'var(--border-strong)',
+                    backgroundColor:
+                      rec.decision === 'included'
+                        ? 'var(--brand-tint)'
+                        : 'var(--bg-subtle)',
+                    color:
+                      rec.decision === 'included'
+                        ? 'var(--brand-primary)'
+                        : 'var(--ink-secondary)',
+                  }}
                 >
                   {rec.decision}
                 </span>

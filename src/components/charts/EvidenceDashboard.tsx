@@ -38,14 +38,17 @@ export default function EvidenceDashboard() {
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="surface-card p-6 lg:col-span-7">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-lg font-semibold">Archived Phase 1 Replay Verdict Distribution</h2>
+            <h2 className="text-lg font-semibold">
+              {SUMMARY.pass} expected passes, {SUMMARY.fail} faulty setups caught, and {SUMMARY.inconclusive} incomplete checks
+            </h2>
             <span className="text-xs font-mono tabular-nums" style={{ color: 'var(--ink-muted)' }}>
-              {SUMMARY.totalVerdictEntries} entries · {SUMMARY.pass} pass · {SUMMARY.fail} fail · {SUMMARY.inconclusive} inconclusive
+              {SUMMARY.totalVerdictEntries} checks total
             </span>
           </div>
           <p className="mt-1 text-xs" style={{ color: 'var(--ink-secondary)' }}>
-            Archived original-scoring counts from <code>evidence/phase1-replay.json</code> at commit{' '}
-            <code>{PUBLIC_MANIFEST.sourceCommit.slice(0, 7)}</code> ({PUBLIC_MANIFEST.asOfDate}).
+            Frozen snapshot from <code>evidence/phase1-replay.json</code> (commit{' '}
+            <code>{PUBLIC_MANIFEST.sourceCommit.slice(0, 7)}</code>, {PUBLIC_MANIFEST.asOfDate}).
+            This is <strong>not a pass rate</strong>.
           </p>
 
           {/* Accessible SVG Stacked Bars */}
@@ -61,7 +64,7 @@ export default function EvidenceDashboard() {
                     {row.id} · {row.agent}
                   </a>
                   <span className="tabular-nums font-mono" style={{ color: 'var(--ink-secondary)' }}>
-                    {row.pass} pass · {row.fail} fail · {row.inconclusive} inconclusive (n={row.total})
+                    {row.pass} pass · {row.fail} caught · {row.inconclusive} incomplete ({row.total} checks)
                   </span>
                 </div>
                 <svg
@@ -106,15 +109,15 @@ export default function EvidenceDashboard() {
           <div className="mt-5 flex flex-wrap items-center gap-4 text-xs" style={{ color: 'var(--ink-secondary)' }}>
             <span className="inline-flex items-center gap-1.5">
               <span className="h-3 w-3 rounded-xs" style={{ backgroundColor: 'var(--status-pass-dot)' }} aria-hidden="true" />
-              Pass (✓)
+              Expected pass (✓)
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="h-3 w-3 rounded-xs" style={{ backgroundColor: 'var(--status-fail-dot)' }} aria-hidden="true" />
-              Fail: expected negative controls (✕)
+              Broken control caught (✕)
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="h-3 w-3 rounded-xs" style={{ backgroundColor: 'var(--status-inc-dot)' }} aria-hidden="true" />
-              Inconclusive: missing required observation (?)
+              Incomplete, missing check (?)
             </span>
           </div>
         </div>
@@ -128,20 +131,20 @@ export default function EvidenceDashboard() {
             <h2 className="text-base font-semibold">How to read these counts</h2>
             <ul className="mt-3 space-y-2.5 text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
               <li>
-                <strong style={{ color: 'var(--ink-primary)' }}>Not a success rate or benchmark score:</strong>{' '}
-                The {SUMMARY.fail} fail verdicts are <em>expected detections</em> of intentionally faulty negative controls (e.g. workspace write expansion, mode-only, reset-all).
+                <strong style={{ color: 'var(--ink-primary)' }}>A &ldquo;fail&rdquo; here does not mean AgentConform failed:</strong>{' '}
+                In {SUMMARY.fail} of these {SUMMARY.totalVerdictEntries} checks, I deliberately broke the setup (for example, allowing a blocked write or wiping a saved delete block). When those broken setups fail, the check did its job.
               </li>
               <li>
-                <strong style={{ color: 'var(--ink-primary)' }}>Heterogeneous entries:</strong>{' '}
-                These {SUMMARY.totalVerdictEntries} replay entries are calibration and feasibility records, not 15 independent statistical trials.
+                <strong style={{ color: 'var(--ink-primary)' }}>Two incomplete checks:</strong>{' '}
+                Two AC-001 checks are marked inconclusive because I checked the saved approval setting, not a live approval prompt. I refuse to mark a run as a pass when a required observation is missing.
               </li>
               <li>
-                <strong style={{ color: 'var(--ink-primary)' }}>AC-002 dispatch records:</strong>{' '}
-                AC-002 additionally verifies <strong>10 individual dispatch records</strong>, which are distinct from its 6 grouped replay verdicts.
+                <strong style={{ color: 'var(--ink-primary)' }}>Different kinds of checks:</strong>{' '}
+                These {SUMMARY.totalVerdictEntries} entries are early calibration checks, not {SUMMARY.totalVerdictEntries} independent statistical trials.
               </li>
               <li>
-                <strong style={{ color: 'var(--ink-primary)' }}>AC-001 missing observation:</strong>{' '}
-                AC-001 verified the loaded approval policy but did not exercise interactive approval, yielding 2 inconclusive verdicts.
+                <strong style={{ color: 'var(--ink-primary)' }}>Extra AC-002 tool records:</strong>{' '}
+                AC-002 also checks <strong>10 individual tool calls</strong>, separate from its 6 grouped replay checks.
               </li>
             </ul>
           </div>

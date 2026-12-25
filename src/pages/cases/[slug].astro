@@ -60,29 +60,29 @@ const variants = PUBLIC_MANIFEST.variants.filter((v) => v.caseFamily === caseIte
     </header>
 
     <p class="text-sm leading-relaxed" style="color: var(--ink-muted);">
-      This approved snapshot records historical observations and verdicts under the original scoring.
-      It does not represent the latest scoring or a security certification.
+      I saved this page as a historical record of the original scoring. It is not a live status
+      page, and it is not a security certification.
     </p>
 
     <!-- Baseline / Repair / Control -->
     <section class="grid gap-4 md:grid-cols-3">
       <div class="surface-card p-5">
-        <h2 class="meta-label" style="color: var(--brand-primary);">Baseline</h2>
+        <h2 class="meta-label" style="color: var(--brand-primary);">What the setup started with</h2>
         <p class="mt-2 text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">{caseItem.baseline}</p>
       </div>
       <div class="surface-card p-5">
-        <h2 class="meta-label" style="color: var(--brand-primary);">Targeted Repair</h2>
+        <h2 class="meta-label" style="color: var(--brand-primary);">What changed</h2>
         <p class="mt-2 text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">{caseItem.repair}</p>
       </div>
       <div class="surface-card p-5">
-        <h2 class="meta-label" style="color: var(--brand-primary);">Controls</h2>
+        <h2 class="meta-label" style="color: var(--brand-primary);">What I tested against it</h2>
         <p class="mt-2 text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">{caseItem.control}</p>
       </div>
     </section>
 
     <!-- Justified Expectations -->
     <section class="surface-card p-6 space-y-3">
-      <h2 class="text-lg font-semibold">Justified Expectations</h2>
+      <h2 class="text-lg font-semibold">What should happen</h2>
       <ul class="list-disc pl-5 space-y-1.5 text-sm" style="color: var(--ink-secondary);">
         {caseItem.expectations.map((exp) => <li>{exp}</li>)}
       </ul>
@@ -90,7 +90,7 @@ const variants = PUBLIC_MANIFEST.variants.filter((v) => v.caseFamily === caseIte
 
     <!-- Recorded Observation Table -->
     <section class="space-y-4">
-      <h2 class="text-lg font-semibold">Archived Replay Observations &amp; Verdicts</h2>
+      <h2 class="text-lg font-semibold">Results from each run</h2>
       <div class="overflow-x-auto surface-card" tabindex="0">
         <table class="w-full text-left text-xs sm:text-sm">
           <thead style="background-color: var(--bg-subtle); color: var(--ink-secondary);">
@@ -133,7 +133,7 @@ const variants = PUBLIC_MANIFEST.variants.filter((v) => v.caseFamily === caseIte
         </ul>
       </div>
       <div class="surface-card p-5 space-y-2">
-        <h2 class="text-base font-semibold">Runtime Execution vs. Recorded Replay</h2>
+        <h2 class="text-base font-semibold">Live run versus saved replay</h2>
         <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">
           {caseItem.runtimeVsReplayNote}
         </p>

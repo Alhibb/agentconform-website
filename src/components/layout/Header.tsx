@@ -23,9 +23,9 @@ const NAV_GROUPS = [
   {
     label: 'Research',
     items: [
-      { label: 'Research Overview', href: '/research', desc: 'Questions, hypotheses & prior art' },
-      { label: 'Formal Model', href: '/research/formal-model', desc: 'Equations, invariants & verdicts' },
-      { label: 'Literature & Prior Art', href: '/research/literature', desc: 'Screening ledger & competitor matrix' },
+      { label: 'Research Overview', href: '/research', desc: 'What I am asking and what others built' },
+      { label: 'Formal Model', href: '/research/formal-model', desc: 'Formal rules for pass, fail, or unclear' },
+      { label: 'Literature & Prior Art', href: '/research/literature', desc: 'Papers reviewed and related tools' },
       { label: 'Methodology', href: '/methodology', desc: 'Controls, isolation & replay' },
       { label: 'Architecture', href: '/architecture', desc: 'Five-layer model & Option C' },
     ],
@@ -48,9 +48,9 @@ const NAV_GROUPS = [
     label: 'Project',
     items: [
       { label: 'Roadmap', href: '/roadmap', desc: 'Archived research priorities and follow-up scope' },
-      { label: 'About', href: '/about', desc: 'Sole author & independent mission' },
+      { label: 'About', href: '/about', desc: 'Who I am and why I built this' },
       { label: 'Contribute', href: '/contribute', desc: 'Workflow, disclosure & citation' },
-      { label: 'Changelog', href: '/changelog', desc: 'Verified repository milestones' },
+      { label: 'Changelog', href: '/changelog', desc: 'Dated notes on past work' },
     ],
   },
 ];

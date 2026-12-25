@@ -17,9 +17,10 @@ import FiveLayerExplorer from '@/components/research/FiveLayerExplorer';
       </p>
       <h1>Five-Layer Model &amp; Verification Pipeline</h1>
       <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
-        AgentConform separates agent-specific runtime evidence collection from trace assertion evaluation.
-        Rather than building a competing policy engine, it projects normalized observations into the
-        unchanged OWASP Agent Security Regression Harness assertion engine.
+        Rather than building a brand-new scoring engine, I kept a clear wall between two jobs.
+        First, I collect what an agent actually does inside a locked-down test room. Next, I pass
+        those plain records into the existing OWASP Agent Security Regression Harness to check
+        whether the rules held.
       </p>
     </header>
 
@@ -27,8 +28,9 @@ import FiveLayerExplorer from '@/components/research/FiveLayerExplorer';
     <section class="space-y-4">
       <h2>1. Interactive Five-Layer Authorization Explorer</h2>
       <p class="text-sm" style="color: var(--ink-secondary);">
-        Select any layer below to inspect its definition, associated drift class, and grounding in the
-        published evidence.
+        Think of a building security door: start at <strong>L1</strong> (what the rulebook says) and
+        follow a request down to <strong>L5</strong> (what the outside log proves happened). Most
+        permission bugs hide in the gap between two neighboring layers.
       </p>
       <FiveLayerExplorer client:load />
     </section>

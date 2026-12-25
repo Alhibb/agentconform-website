@@ -18,16 +18,24 @@ import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
       </p>
       <h1>About AgentConform</h1>
       <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
-        AgentConform is an independent research project testing what happens when someone changes an AI
-        coding agent’s permissions. Controlled experiments check whether the intended change takes effect, unrelated restrictions
-        remain in place, and legitimate work remains possible. The project is early research, not a security certification.
+        Suppose you tell a coding assistant it can read a folder, then you change your mind and take
+        that access away. Or you tighten one rule and hope everything else still works. You want to
+        know what the assistant actually did, not just what its settings file says. That is the
+        whole idea behind AgentConform.
+      </p>
+      <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
+        I test whether a coding agent truly obeys a permission change when it runs. I also check
+        that unrelated rules stayed locked and that normal allowed work still went through.
+        Reading saved settings is not enough. A config file can look right on paper while the running
+        agent ignores the change or breaks after a restart. So I watch what the agent actually does
+        during a run, and if the proof is missing I call it unclear.
       </p>
     </header>
 
     <section class="surface-card p-6 space-y-4">
       <h2 class="text-lg font-semibold">Sole Author &amp; Researcher</h2>
       <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
-        Project founder, sole author, and researcher: <strong>{PUBLIC_MANIFEST.soleAuthor}</strong>{' '}
+        I am <strong>{PUBLIC_MANIFEST.soleAuthor}</strong>{' '}
         (GitHub:{' '}
         <a
           href="https://github.com/Alhibb"
@@ -38,14 +46,13 @@ import { PUBLIC_MANIFEST } from '@/lib/evidence/data';
         >
           Alhibb
         </a>
-        ).
+        ). I started AgentConform and do this research on my own. I am not backed by an institution,
+        and this project does not certify any agent as secure.
       </p>
       <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
-        AgentConform is conducted independently and does not claim institutional endorsement or security
-        certification. Its strategic direction is{' '}
-        <strong>{PUBLIC_MANIFEST.strategy}</strong>: contributing reproducible repair cases, agent-specific
-        collectors, and a versioned evidence projection layer while reusing existing upstream assertion
-        engines such as the OWASP Agent Security Regression Harness.
+        My approach is <strong>{PUBLIC_MANIFEST.strategy}</strong>: instead of building a brand-new
+        assertion engine from scratch, I write permission-change test cases and reuse the existing
+        OWASP Agent Security Regression Harness to evaluate the logs.
       </p>
     </section>
 

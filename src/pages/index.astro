@@ -40,9 +40,9 @@ const structuredData = {
           <p class="meta-label" style="color: var(--brand-primary);">Independent AI safety research</p>
           <h1 class="text-balance">Do AI agents respect the permissions we give them?</h1>
           <p class="text-base sm:text-lg leading-relaxed max-w-xl" style="color: var(--ink-secondary);">
-            An AI coding agent can read, edit or run code on your behalf. AgentConform tests what happens when a person changes its permissions.
-            It checks whether the new rule takes effect, existing restrictions stay in place, and the
-            agent can still do the work it is allowed to do.
+            An AI coding agent can read, edit or run code on your behalf. I run AgentConform to test
+            what happens when you change one of those permissions. I check whether the new rule
+            actually works and whether the other rules stay the same.
           </p>
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a href="#experiments" class="inline-flex items-center justify-center rounded-md px-5 py-2.5 text-sm font-semibold"
@@ -71,12 +71,12 @@ const structuredData = {
         How can you know that the agent really follows those instructions?
       </p>
       <p class="mt-3 text-base leading-relaxed" style="color: var(--ink-secondary);">
-        A saved setting alone does not prove the restriction is enforced. AgentConform runs controlled
-        tests using harmless actions in isolated environments, then checks what actually happened.
-        This helps AI safety researchers and developers assess human control at the tool-permission layer.
+        A saved setting alone does not prove the restriction is enforced. I test this in safe,
+        separated test folders using harmless actions. Then I check what the agent actually did,
+        instead of trusting what the settings file says.
       </p>
       <a href={withBase('/lab')} class="mt-4 inline-block text-sm font-semibold underline underline-offset-4"
-        style="color: var(--brand-primary);">Try the permission repair demonstration</a>
+        style="color: var(--brand-primary);">Try the permission change demonstration</a>
     </div>
   </section>
 
@@ -86,7 +86,7 @@ const structuredData = {
         <div class="max-w-3xl">
           <h2>Experiments conducted</h2>
           <p class="mt-3 text-base leading-relaxed" style="color: var(--ink-secondary);">
-            Seven experiments with Codex and Goose.
+            Seven experiments I ran with two AI coding agents, Codex and Goose.
           </p>
         </div>
         <a href={withBase('/methodology')} class="text-sm font-semibold underline underline-offset-4" style="color: var(--brand-primary);">Read the research methodology</a>
@@ -116,16 +116,17 @@ const structuredData = {
         <p class="mt-3 text-base leading-relaxed" style="color: var(--ink-secondary);">
           I compare an agent's behaviour before and after a permission change. I also use
           deliberately incorrect changes to check that the tests can identify unexpected behaviour.
-          Evidence includes independently observed tool calls, approvals and harmless side effects.
+          Evidence comes from what the agent actually runs, when it asks for approval, and harmless
+          changes left in the test folder.
         </p>
         <a href={withBase('/methodology')} class="mt-4 inline-block text-sm font-semibold underline underline-offset-4" style="color: var(--brand-primary);">Read the methodology</a>
       </div>
       <div>
         <h2>What comes next</h2>
         <p class="mt-3 text-base leading-relaxed" style="color: var(--ink-secondary);">
-          I am studying additional repair cases and whether a common evidence format makes
-          independent tests easier to integrate. The detailed technical hypothesis and prior work
-          are available in the research overview.
+          I am testing more cases where one permission changes. I am also checking whether a shared
+          way of recording test logs makes it easier for other researchers to run the same checks.
+          My full research question and background reading are in the research overview.
         </p>
         <p class="mt-3 text-sm leading-relaxed" style="color: var(--ink-muted);">
           The research repository is currently private.

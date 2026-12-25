@@ -107,7 +107,7 @@ export default function HeroRepairDiagram() {
               New: ask first
             </text>
             <text x="252" y="206" fill="var(--ink-muted)" fontSize="9.5" fontFamily="var(--font-mono)">
-              delete &amp; read untouched
+              Delete and read stay the same
             </text>
           </g>
 
@@ -129,7 +129,7 @@ export default function HeroRepairDiagram() {
           <g>
             <rect x="444" y="42" width="184" height="216" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.25" />
             <text x="458" y="68" fill="var(--ink-primary)" fontSize="12" fontWeight="700" fontFamily="var(--font-display)">
-              Expected Behaviour
+              Expected behaviour
             </text>
             <text x="458" y="85" fill="var(--ink-muted)" fontSize="10" fontFamily="var(--font-mono)">
               checks to perform

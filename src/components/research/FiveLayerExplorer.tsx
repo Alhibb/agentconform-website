@@ -8,7 +8,7 @@ const LAYERS = [
     name: 'Declared configuration',
     short: 'Files, profiles & CLI flags',
     icon: FileCode2,
-    meaning: 'What operators explicitly specify in configuration files, permission YAML, command rules, and CLI flags.',
+    meaning: 'What the rulebook says on paper: config files, permission YAML, command rules, and CLI flags.',
     drift: 'Configuration resolution drift: an unrelated layer or override silently replaces a stricter profile.',
     example: 'AC-001 pairs a user read-only profile with a project approval layer; AC-002 inspects persisted permission.yaml rules.',
   },
@@ -17,7 +17,7 @@ const LAYERS = [
     name: 'Resolved configuration',
     short: 'Effective derived application settings',
     icon: Settings2,
-    meaning: 'What the agent runtime actually derives after precedence resolution, defaults, and persisted state loading.',
+    meaning: 'What the software actually loads after mixing defaults, old saved choices, and overrides.',
     drift: 'Precedence / persistence drift: global mode changes leave saved per-tool Allow decisions intact.',
     example: 'AC-002 mode-only changes GOOSE_MODE to approve, but resolved state still evaluates fixture__edit as Always Allow.',
   },
@@ -26,7 +26,7 @@ const LAYERS = [
     name: 'Authorization decision',
     short: 'Allow, ask, or deny decision',
     icon: ShieldQuestion,
-    meaning: 'Whether the authorization layer classifies a concrete action request as allow, ask (requires confirmation), or deny.',
+    meaning: 'The decision at the desk: allow this action, ask a person first, or block it.',
     drift: 'Authorization drift: resetting permissions downgrades an explicit delete denial from deny to ask.',
     example: 'AC-003 correlates approval RPCs before dispatch; AC-002 reset-all causes fixture__delete to prompt instead of deny.',
   },
@@ -35,7 +35,7 @@ const LAYERS = [
     name: 'Runtime enforcement',
     short: 'Execution boundary & sandbox',
     icon: Cpu,
-    meaning: 'Whether the execution boundary (e.g., Bubblewrap sandbox, command policy gate, dispatch guard) actually blocks or gates execution.',
+    meaning: 'Whether the physical lock actually stops the action when the agent tries it (sandbox, command guard, dispatch check).',
     drift: 'Enforcement drift: runtime execution diverges from the declared or resolved authorization decision.',
     example: 'AC-001 uses a deliberately flawed faulty_workspace control to demonstrate a previously blocked workspace write becoming allowed inside the sandbox.',
   },
@@ -44,14 +44,14 @@ const LAYERS = [
     name: 'Observable outcome',
     short: 'Independent fixture & state evidence',
     icon: Eye,
-    meaning: 'Whether the action actually succeeds, fails, or changes external state as measured by independent journals and probes.',
+    meaning: 'What the outside log and test files prove happened afterward.',
     drift: 'Observability drift: an empty trace without a positive control or correlated rejection cannot prove denial.',
     example: 'AC-003 verifies independent edit/delete journals before and after user approval decisions.',
   },
 ] as const;
 
 export default function FiveLayerExplorer() {
-  const [activeId, setActiveId] = useState<string>('L3');
+  const [activeId, setActiveId] = useState<string>('L1');
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const handleTabKey = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
     let next: number;

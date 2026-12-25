@@ -21,13 +21,29 @@ const countDecision = (decision: string) => PUBLIC_MANIFEST.literature.filter((r
       </p>
       <h1>Literature Register &amp; Prior Art</h1>
       <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
-        The historical screening register dated 26 November 2026 logged 20 unique records (16 included,
-        including 3 official documentation records; 3 excluded; 1 deferred). The approved public subset
-        below contains {PUBLIC_MANIFEST.literature.length} records: {countDecision('included')} included,
-        {countDecision('contextual')} contextual, {countDecision('excluded')} excluded and {countDecision('deferred')} deferred.
-        Bibliographic title and year corrections do not change the historical screening decisions.
+        I checked how AgentConform relates to existing work across policy tools and agent
+        evaluations. On 26 November 2026, my initial register logged 20 unique records (16 included,
+        including 3 official documentation records; 3 excluded; 1 deferred). The public subset
+        below shows {PUBLIC_MANIFEST.literature.length} of them ({countDecision('included')} included,
+        {countDecision('contextual')} contextual, {countDecision('excluded')} excluded, and{' '}
+        {countDecision('deferred')} deferred). I later corrected a few titles and years without
+        changing those original decisions.
       </p>
     </header>
+
+    <section class="surface-card p-6 space-y-2">
+      <h2 class="text-base font-semibold">What is different here</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        Policy checkers such as Cedar, OPA, and Margrave inspect policy rules on their own, so they
+        cannot confirm what a live coding agent actually executes. Prompt-injection benchmarks such as
+        AgentDojo and AgentHarm test how an agent handles hostile inputs. Code-repair benchmarks focus
+        on patching bugs in source code. I built AgentConform around a narrower question: after
+        someone edits a coding agent permission setting, does the running agent enforce the change
+        without dropping unrelated denials or breaking allowed actions? Where existing assertions
+        already cover a check, I reuse the OWASP Agent Security Regression Harness instead of
+        writing a new engine.
+      </p>
+    </section>
 
     <!-- Exploratory vs Systematic Review Banner -->
     <section
@@ -36,10 +52,10 @@ const countDecision = (decision: string) => PUBLIC_MANIFEST.literature.filter((r
     >
       <h2 class="text-sm font-semibold">Screening Status: Exploratory Sample (Full Systematic Review Open)</h2>
       <p class="mt-1.5 text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">
-        This register is an <strong>initial structured screening sample</strong>, not a PRISMA-compliant
-        systematic review. Full database exports (ACM DL, IEEE Xplore, arXiv, OpenAlex), independent dual
-        screening, full-text extraction, and quality appraisal remain outstanding. Third-party reported
-        statistics are attributed to their originating papers and are not AgentConform measurements.
+        This list is an early screening sample, not a full systematic review. I have not yet
+        completed full database exports, a second independent reviewer pass, full-text extraction,
+        or quality appraisal. Any numbers quoted in the notes come from the original papers, not
+        from my runs.
       </p>
       <div class="mt-3 flex flex-wrap gap-3 text-xs font-medium">
         <a href={withBase('/approved-data/literature-sample.json')} download class="underline" style="color: var(--brand-primary);">
@@ -62,10 +78,9 @@ const countDecision = (decision: string) => PUBLIC_MANIFEST.literature.filter((r
       <div>
         <h2>Qualitative Capability Matrix</h2>
         <p class="mt-1 text-sm" style="color: var(--ink-secondary);">
-          Recovered qualitative assessment from <code>research/literature/competitor-matrix.csv</code>.
-          Labels (<code>primary</code>, <code>related</code>, <code>not established</code>) are qualitative
-          judgments, not numerical similarity scores or independently executed benchmark results.
-          AgentConform&apos;s row reflects proposed scope.
+          This table summarizes my qualitative reading from <code>research/literature/competitor-matrix.csv</code>.
+          The labels reflect scope rather than test scores. The AgentConform row describes planned
+          scope, and I have not run these other tools on the same cases.
         </p>
       </div>
 

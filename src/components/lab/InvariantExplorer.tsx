@@ -37,6 +37,10 @@ export default function InvariantExplorer() {
   const [actions, setActions] = useState<InvariantActionInput[]>(INITIAL_SCENARIO);
 
   const evalResult = evaluateInvariantScenario(actions);
+  const preserveActions = actions.filter((a) => a.role === 'preserve');
+  const knownPreserveCount = preserveActions.filter(
+    (a) => a.before !== 'unknown' && a.after !== 'unknown',
+  ).length;
 
   const updateAction = (id: string, field: 'before' | 'after', value: PermissionOutcome) => {
     setActions((prev) =>
@@ -166,15 +170,15 @@ export default function InvariantExplorer() {
 
         <div className="mt-5 grid gap-3 sm:grid-cols-4 text-xs tabular-nums" role="status" aria-live="polite">
           <div className="border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
-            <div style={{ color: 'var(--ink-muted)' }}>Known pairs in S</div>
-            <div className="mt-1 text-lg font-bold">{evalResult.knownCount} / {actions.length}</div>
+            <div style={{ color: 'var(--ink-muted)' }}>Checked rules (S)</div>
+            <div className="mt-1 text-lg font-bold">{knownPreserveCount} / {preserveActions.length}</div>
           </div>
           <div className="border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
-            <div style={{ color: 'var(--ink-muted)' }}>Preservation drift |D<sub>S</sub>|</div>
+            <div style={{ color: 'var(--ink-muted)' }}>Broken rules |D<sub>S</sub>|</div>
             <div className="mt-1 text-lg font-bold">{evalResult.violatedPreservationActions.length}</div>
           </div>
           <div className="border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
-            <div style={{ color: 'var(--ink-muted)' }}>Unknown checks |U<sub>S</sub>|</div>
+            <div style={{ color: 'var(--ink-muted)' }}>Missing checks |U<sub>S</sub>|</div>
             <div className="mt-1 text-lg font-bold">{evalResult.unknownPreservationActions.length}</div>
           </div>
           <div

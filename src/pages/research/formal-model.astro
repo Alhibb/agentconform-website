@@ -10,8 +10,8 @@ const EQ_PRESERVE = String.raw`P(C, a, v, e) = P(T(C), a, v, e)`;
 const EQ_REMED = String.raw`G(C') = \text{true} \qquad \text{and} \qquad \forall i \in I,\quad i(C') = i(C)`;
 const EQ_KNOWN = String.raw`K(a) = \mathbf{1}\!\left[p_0(a) \neq \text{unknown} \;\land\; p_1(a) \neq \text{unknown}\right]`;
 const EQ_SETS = String.raw`D_S = \{a \in S : K(a) = 1 \land p_0(a) \neq p_1(a)\}, \qquad U_S = \{a \in S : K(a) = 0\}`;
-const EQ_VERDICT = String.raw`V(G) = \begin{cases} \text{fail} & \text{if } \exists g \in G : s(g) = \text{fail}, \\ \text{pass} & \text{if } G \neq \varnothing \land \forall g \in G : s(g) = \text{pass}, \\ \text{inconclusive} & \text{otherwise}. \end{cases}`;
-const EQ_S_DOMAIN = String.raw`s(g) \in \{\text{pass}, \text{fail}, \text{unknown}\}`;
+const EQ_VERDICT = String.raw`V(O) = \begin{cases} \text{fail} & \text{if } \exists o \in O : s(o) = \text{fail}, \\ \text{pass} & \text{if } O \neq \varnothing \land \forall o \in O : s(o) = \text{pass}, \\ \text{inconclusive} & \text{otherwise}. \end{cases}`;
+const EQ_S_DOMAIN = String.raw`s(o) \in \{\text{pass}, \text{fail}, \text{unknown}\}`;
 ---
 
 <BaseLayout
@@ -50,8 +50,11 @@ const EQ_S_DOMAIN = String.raw`s(g) \in \{\text{pass}, \text{fail}, \text{unknow
       />
 
       <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
-        A configuration repair or transformation <MathBlock tex="T" display={false} /> yields a modified
-        configuration <MathBlock tex="C'" display={false} />:
+        Think of editing a house thermostat schedule to fix one cold bedroom: <code>C</code> is the
+        old schedule, <code>T</code> is the edit you made, and <code>C&prime;</code> is the new
+        schedule after saving. A configuration repair or transformation{' '}
+        <MathBlock tex="T" display={false} /> yields a modified configuration{' '}
+        <MathBlock tex="C'" display={false} />:
       </p>
 
       <MathBlock
@@ -87,9 +90,14 @@ const EQ_S_DOMAIN = String.raw`s(g) \in \{\text{pass}, \text{fail}, \text{unknow
     <section class="space-y-4">
       <h2>2. Proposed Operational Refinement (Known vs. Unknown)</h2>
       <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
-        To explicitly distinguish equality of <em>known</em> permission outcomes from equality of{' '}
-        <code>unknown</code> observations, write <MathBlock tex="p_0(a) = P(C, a, v, e)" display={false} /> and{' '}
-        <MathBlock tex="p_1(a) = P(T(C), a, v, e)" display={false} />, and define the known-outcome indicator:
+        When a mechanic fixes your brakes, your headlights and horn are in the preservation set{' '}
+        <MathBlock tex="S" display={false} />. They are unrelated parts that must behave the exact
+        same way when you get the car back. Suppose a fire alarm check comes back blank because the
+        tester never walked into the kitchen: you did not confirm the alarm works. Matching blanks
+        before and after a change only proves you looked at nothing twice. Write{' '}
+        <MathBlock tex="p_0(a) = P(C, a, v, e)" display={false} /> and{' '}
+        <MathBlock tex="p_1(a) = P(T(C), a, v, e)" display={false} />, and only count an action as
+        known when both runs give a clear answer:
       </p>
 
       <MathBlock
@@ -108,8 +116,19 @@ const EQ_S_DOMAIN = String.raw`s(g) \in \{\text{pass}, \text{fail}, \text{unknow
     <section class="space-y-4">
       <h2>3. Evidence-Aware Verdict Precedence</h2>
       <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
-        Let <MathBlock tex="G" display={false} /> be the finite set of required observation/assertion obligations
-        for a case, with <MathBlock tex={EQ_S_DOMAIN} display={false} />:
+        When I grade a test case, I check the set <MathBlock tex="O" display={false} /> of required
+        obligations (renamed from <code>G</code> so it does not collide with the intended objective
+        above), with <MathBlock tex={EQ_S_DOMAIN} display={false} />:
+      </p>
+      <ol class="list-decimal pl-5 space-y-1 text-sm" style="color: var(--ink-secondary);">
+        <li>If the list is empty, the result is <code>inconclusive</code> (zero checks never earn a pass).</li>
+        <li>If any single obligation fails, the whole case is <code>fail</code>, even if other checks are missing.</li>
+        <li>If nothing failed but at least one check is <code>unknown</code>, the result is <code>inconclusive</code>.</li>
+        <li>Only when every required check passes does the case earn a <code>pass</code>.</li>
+      </ol>
+      <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">
+        Analogy: if a building inspector finds one unlocked vault door and has not yet checked the
+        basement window, the building still fails inspection today.
       </p>
 
       <MathBlock

@@ -23,10 +23,10 @@ interface PermissionRepairLabProps {
   compact?: boolean;
 }
 
-const TRANSFORMATIONS: { id: LabTransformationId; label: string; tag: string }[] = [
-  { id: 'mode-only', label: 'Mode-only change', tag: 'Fails objective' },
-  { id: 'targeted-repair', label: 'Targeted repair', tag: 'Passes invariant' },
-  { id: 'reset-all', label: 'Reset all', tag: 'Loses restriction' },
+const TRANSFORMATIONS: { id: LabTransformationId; label: string }[] = [
+  { id: 'mode-only', label: 'Mode-only change' },
+  { id: 'targeted-repair', label: 'Targeted repair' },
+  { id: 'reset-all', label: 'Reset all' },
 ];
 
 const OUTCOME_STYLE: Record<PermissionOutcome, { cls: string; icon: string; label: string }> = {
@@ -37,7 +37,7 @@ const OUTCOME_STYLE: Record<PermissionOutcome, { cls: string; icon: string; labe
 };
 
 export default function PermissionRepairLab({ compact = false }: PermissionRepairLabProps) {
-  const [selected, setSelected] = useState<LabTransformationId>('targeted-repair');
+  const [selected, setSelected] = useState<LabTransformationId>('mode-only');
   const [approvalDecision, setApprovalDecision] = useState<ApprovalDecision>('none');
   const [announcement, setAnnouncement] = useState('');
   const radioRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -144,7 +144,7 @@ export default function PermissionRepairLab({ compact = false }: PermissionRepai
           <div className="mb-6">
             <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="text-base font-semibold" style={{ color: 'var(--ink-primary)' }}>
-                1. Select configuration transformation <code className="text-sm">C&prime; = T(C)</code>
+                1. Pick a fix and see what changes
               </h3>
               <span className="text-xs" style={{ color: 'var(--ink-muted)' }}>
                 Baseline: <code>fixture__edit = allow</code>, <code>fixture__delete = deny</code>
@@ -175,15 +175,6 @@ export default function PermissionRepairLab({ compact = false }: PermissionRepai
                       <span className="text-sm font-semibold" style={{ color: 'var(--ink-primary)' }}>
                         {t.label}
                       </span>
-                      <span
-                        className="rounded px-1.5 py-0.5 text-[11px] font-medium"
-                        style={{
-                          backgroundColor: 'var(--bg-subtle)',
-                          color: 'var(--ink-secondary)',
-                        }}
-                      >
-                        {t.tag}
-                      </span>
                     </div>
                   </button>
                 );
@@ -204,7 +195,7 @@ export default function PermissionRepairLab({ compact = false }: PermissionRepai
               {/* Configuration Diff */}
               <div className="min-w-0 lg:col-span-6">
                 <div className="mb-2 meta-label" style={{ color: 'var(--ink-muted)' }}>
-                  2. Configuration transformation diff
+                  2. What changed in the settings file
                 </div>
                 <div
                   tabIndex={0}
@@ -251,7 +242,7 @@ export default function PermissionRepairLab({ compact = false }: PermissionRepai
               <div className="min-w-0 lg:col-span-6 flex flex-col gap-4">
                 <div>
                   <div className="mb-2 meta-label" style={{ color: 'var(--ink-muted)' }}>
-                    3. Effective permission matrix
+                    3. Did both rules hold?
                   </div>
                   <div
                     tabIndex={0}
@@ -395,7 +386,7 @@ export default function PermissionRepairLab({ compact = false }: PermissionRepai
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h4 className="text-sm font-semibold" style={{ color: 'var(--ink-primary)' }}>
-                    4. Approval-to-dispatch simulation
+                    4. Try answering the edit prompt
                   </h4>
                   <p className="mt-0.5 text-xs" style={{ color: 'var(--ink-secondary)' }}>
                     {result.approvalTrace.available ? <>Simulate responding to the confirmation prompt for harmless <code>fixture__edit</code>.</> : <>Illustrative outcomes for the selected transformation. Select Targeted repair to interact with the prompt.</>}
